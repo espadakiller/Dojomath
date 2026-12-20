@@ -24,7 +24,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-[#b88a3b]/25 bg-[#fbf7f0]/92 backdrop-blur-xl">
+    <header className="fixed top-0 z-50 w-full border-b border-[#b88a3b]/25 bg-[#f1e4d1]/92 backdrop-blur-xl">
       <nav
         className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8 lg:py-4"
         aria-label="Navigation principale"
@@ -76,7 +76,7 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#b88a3b]/25 bg-[#fbf7f0] px-5 py-5 md:hidden"
+          className="border-t border-[#b88a3b]/25 bg-[#f1e4d1] px-5 py-5 md:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-2">
             {links.map((link) => {

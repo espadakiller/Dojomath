@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className={styles.lesson}>
           <div>
             <p className={styles.label}>Extrait de cours · 4e</p>
-            <h2>Pourquoi le 5 <em>change-t-il de signe ?</em></h2>
+            <h2>Pourquoi le 5 <em>change‑t‑il de signe ?</em></h2>
             <p className="mt-5 text-lg leading-8">C’est souvent là que l’élève hésite. En cours, on écrit chaque opération des deux côtés de l’égalité. Puis on essaie avec d’autres nombres, sans aide.</p>
             <Link className="mt-5 inline-block font-semibold text-[#ffe0ac] underline underline-offset-4" href="/ressources/equations-premier-degre">Continuer avec les exercices corrigés</Link>
           </div>

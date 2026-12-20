@@ -2,7 +2,7 @@
   overflow: clip;
 }
 .sample {
-  background: #123d36;
+  background: #6f1022;
   color: #fffaf0;
   position: relative;
   isolation: isolate;
@@ -30,7 +30,7 @@
   font-weight: 650;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #ffda92;
+  color: #f6d69d;
 }
 .lesson h2, .teacher h2 {
   margin-top: 1.4rem;
@@ -43,7 +43,7 @@
 .lesson em, .teacher em {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
-  color: #ffdfa2;
+  color: #f6d69d;
   letter-spacing: -.055em;
 }
 .board { padding: .5rem; }
@@ -53,7 +53,7 @@
 }
 .equation span {
   position: relative;
-  color: #ffdfa2;
+  color: #f6d69d;
   display: inline-block;
 }
 .equation span::before {
@@ -66,28 +66,28 @@
   pointer-events: none;
 }
 .board details {
-  background: #123d368f;
+  background: #44081855;
   transition: background .3s;
 }
 .board details:hover { background: #ffffff19; }
 .board details[open] p { animation: answer .35s ease-out; }
 .board summary { list-style: none; }
 .board summary::-webkit-details-marker { display: none; }
-.board summary::after { content: "+"; float: right; color: #ffdfa2; font-size: 1.25rem; line-height: 1; }
+.board summary::after { content: "+"; float: right; color: #f6d69d; font-size: 1.25rem; line-height: 1; }
 .board details[open] summary::after { content: "−"; }
 @keyframes answer {
   from { opacity: 0; transform: translateY(-.5rem); }
 }
 
 .pricing { padding: clamp(4rem, 8vw, 8rem) 5% 0; }
-.teacher .label, .teacher em { color: #76142c; }
+.teacher .label, .teacher em { color: #6f1022; }
 .teacher p:not(.label) { color: #55453f; line-height: 1.7; font-size: 1.1rem; margin-top: 1.25rem; }
 .teacher a {
   margin-top: 1.6rem;
   display: inline-flex;
   align-items: center;
   gap: .6rem;
-  color: #76142c;
+  color: #6f1022;
   border-bottom: 1px solid;
   padding-bottom: .35rem;
   font-weight: 600;

@@ -1,0 +1,51 @@
+.stage {
+  width: min(105%, 78svh, 42rem);
+  margin: 0 auto;
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+}
+.stage::before, .stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.stage::before {
+  inset: -10%;
+  background: radial-gradient(closest-side, #fff5e3eb, #fff3e09e 58%, transparent);
+}
+.stage::after {
+  inset: 91% 14% -2%;
+  background: radial-gradient(closest-side, #4b1b0c49, #77371217 54%, transparent);
+  filter: blur(5px);
+}
+.instrument {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.instrument:not([data-ready]) {
+  background: url("/astrolabe.webp") center / contain no-repeat;
+}
+@media (max-width: 899px) {
+  .stage { width: min(100%, 53svh, 30rem); margin-block: .6rem 1.8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage { animation: arrival 1.15s cubic-bezier(.15,.83,.3,1) backwards; }
+  .instrument { animation: suspension 7s ease-in-out infinite; }
+  .stage::after { animation: shadow 7s ease-in-out infinite; }
+  @keyframes arrival {
+    from { opacity: 0; transform: scale(.85) rotate(-13deg); }
+  }
+  @keyframes suspension {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.2%); }
+  }
+  @keyframes shadow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .68; transform: scaleX(.86); }
+  }
+}

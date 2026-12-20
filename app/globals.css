@@ -24,7 +24,7 @@ html {
 body {
   overflow-x: hidden;
   margin: 0;
-  background: #fbf7f0;
+  background: #f1e4d1;
   color: #171313;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-feature-settings:
@@ -37,22 +37,47 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background: url("/dojomath-logo-mark.png") center top / 144px auto repeat;
-  opacity: 0.055;
+  background-image: url("/dojomath-logo-mark.png");
+  background-position: 2rem 2rem;
+  background-repeat: repeat;
+  background-size: 118px auto;
+  filter: saturate(1.35) contrast(1.04) brightness(1.03) opacity(0.78);
+  opacity: 0.18;
 }
 
-@media (max-width: 640px) {
-  body::before { background-size: 104px auto; }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(184, 138, 59, 0.12), transparent 24%),
+    radial-gradient(circle at 78% 28%, rgba(111, 16, 34, 0.07), transparent 22%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size:
+    720px 720px,
+    840px 840px,
+    42px 42px,
+    42px 42px;
+  opacity: 0.18;
+}
+
+.logo-mark-spin {
+  animation: logo-mark-rotate 18s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes logo-mark-rotate {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  header a[aria-label="DojoMath"] img:first-child {
-    transition: transform 650ms cubic-bezier(.22,.75,.22,1);
-  }
-  header a[aria-label="DojoMath"]:is(:hover, :focus-visible) img:first-child {
-    transform: rotate(360deg);
-  }
   @supports (animation-timeline: scroll()) {
     .reading-progress {
       display: block;
@@ -90,7 +115,7 @@ h3,
 
 .clean-bg,
 .premium-gradient {
-  background: #fbf7f0;
+  background: #f1e4d1;
 }
 
 .text-gradient {
@@ -111,6 +136,8 @@ h3,
   html {
     scroll-behavior: auto;
   }
+
+  .logo-mark-spin { animation: none; }
 
   *,
   *::before,
