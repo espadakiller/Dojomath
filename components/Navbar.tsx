@@ -71,6 +71,7 @@ export default function Navbar() {
           {isOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </nav>
+      <span className="reading-progress" aria-hidden="true" />
 
       {isOpen && (
         <div

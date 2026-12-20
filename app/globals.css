@@ -33,6 +33,43 @@ body {
   text-rendering: geometricPrecision;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url("/dojomath-logo-mark.png") center top / 144px auto repeat;
+  opacity: 0.055;
+}
+
+@media (max-width: 640px) {
+  body::before { background-size: 104px auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header a[aria-label="DojoMath"] img:first-child {
+    transition: transform 650ms cubic-bezier(.22,.75,.22,1);
+  }
+  header a[aria-label="DojoMath"]:is(:hover, :focus-visible) img:first-child {
+    transform: rotate(360deg);
+  }
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      display: block;
+      height: 2px;
+      margin-bottom: -2px;
+      transform-origin: left;
+      background: linear-gradient(90deg, #671126, #c7943d);
+      animation: reading linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes reading {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
 h1,
 h2,
 h3,
@@ -75,13 +112,12 @@ h3,
     scroll-behavior: auto;
   }
 
-
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }
