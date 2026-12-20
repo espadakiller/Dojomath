@@ -10,7 +10,7 @@ export const pricingPlans = [
   {
     id: "liberte",
     title: "Liberté",
-    badge: "Le plus basique",
+    badge: "À la séance",
     price: "30 €/h",
     description: "Une séance simple et flexible, sans engagement.",
     duration: "1h",
@@ -27,7 +27,7 @@ export const pricingPlans = [
     title: "Progression",
     badge: "Suivi renforcé",
     price: "110 €/mois",
-    description: "4h par mois avec suivi régulier et accompagnement renforcé.",
+    description: "4 h par mois, soit 27,50 € par heure. Vous économisez 10 € par rapport à quatre séances à l’unité.",
     duration: "4h par mois",
     features: [
       "4h de cours par mois",

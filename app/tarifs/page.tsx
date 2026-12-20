@@ -14,12 +14,12 @@ export default function TarifsPage() {
   return (
     <main className="px-5 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
-        <SectionTitle level="h1" label="Tarifs" title="Des prix affichés avant le paiement" description="Les cours sont individuels. Le détail du paiement, ponctuel ou récurrent, est présenté avant la validation sur Stripe." />
+        <SectionTitle level="h1" label="Tarifs" title="Quel rythme pour vos cours de maths ?" description="Les cours sont individuels. Le détail du paiement, ponctuel ou récurrent, est présenté avant la validation sur Stripe." />
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {pricingPlans.map((plan) => (
             <div id={plan.id} key={plan.id} className="scroll-mt-32">
-              <PricingCard title={plan.title} price={plan.price} description={plan.description} features={[...plan.features]} link="/reservation" badge={plan.badge} highlighted={"highlighted" in plan ? plan.highlighted : false} ctaLabel="Voir les créneaux" />
+              <PricingCard title={plan.title} price={plan.price} description={plan.description} features={[...plan.features]} link={`/reservation?plan=${plan.id}`} badge={plan.badge} highlighted={"highlighted" in plan ? plan.highlighted : false} ctaLabel="Voir les créneaux" />
             </div>
           ))}
         </div>

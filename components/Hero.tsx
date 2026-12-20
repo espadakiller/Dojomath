@@ -1,169 +1,45 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { BadgeCheck, CalendarDays, ShieldCheck, Video } from "lucide-react";
-
-const railImages = [
-  "/hero-rail/rail-01.png",
-  "/hero-rail/rail-02.png",
-  "/hero-rail/rail-03.png",
-  "/hero-rail/rail-04.png",
-  "/hero-rail/rail-05.png",
-  "/hero-rail/rail-06.png",
-  "/hero-rail/rail-07.png",
-  "/hero-rail/rail-08.png",
-  "/hero-rail/rail-09.png",
-  "/hero-rail/rail-10.png",
-] as const;
-
-const facts = [
-  { icon: BadgeCheck, text: "Enseignant certifié" },
-  { icon: Video, text: "Cours individuel en visio" },
-  { icon: ShieldCheck, text: "Sans engagement dès 30 €/h" },
-];
-
-function ImageTicker({
-  direction,
-  className = "",
-}: {
-  direction: "left" | "right";
-  className?: string;
-}) {
-  const sequence = direction === "left" ? [...railImages].reverse() : railImages;
-  const images = [...sequence, ...sequence];
-
-  return (
-    <div
-      aria-hidden="true"
-      className={`hero-ticker hero-ticker-${direction} ${className}`}
-    >
-      <div className="hero-ticker-track">
-        {images.map((src, index) => (
-          <div className="hero-ticker-tile" key={`${direction}-${index}`}>
-            <Image
-              src={src}
-              alt=""
-              width={180}
-              height={128}
-              quality={65}
-              sizes="156px"
-              className="h-full w-full object-cover"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+import { ArrowRight, BadgeCheck, CalendarDays, NotebookPen, Video } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative z-10 overflow-hidden px-6 pb-20 pt-28 sm:pb-24 sm:pt-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="mx-auto flex w-full max-w-[38rem] flex-col items-start lg:mx-0">
-          <motion.p
-            className="inline-flex min-h-11 items-center rounded-full border border-[#b88a3b]/35 bg-[#fffaf3]/90 px-5 text-sm font-semibold uppercase tracking-[0.14em] text-[#6f1022] shadow-sm"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            Mathématiques · Collège · Lycée · Supérieur
-          </motion.p>
-
-          <motion.h1
-            className="mt-6 max-w-[38rem] text-4xl font-semibold leading-[1.08] text-[#171313] sm:text-5xl lg:text-6xl"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-          >
-            Cours particuliers de maths en ligne
-          </motion.h1>
-
-          <motion.p
-            className="mt-6 max-w-2xl text-lg leading-8 text-[#554c47]"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16 }}
-          >
-            Un enseignant certifié pour comprendre, retrouver une méthode et
-            préparer les contrôles. Première séance : 30 € pour une heure,
-            sans engagement.
-          </motion.p>
-
-          <motion.ul
-            className="mt-7 grid gap-3 text-sm font-semibold text-[#4a3c36] sm:grid-cols-2"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22 }}
-          >
-            {facts.map((fact) => (
-              <li key={fact.text} className="flex items-center gap-2">
-                <fact.icon className="text-[#6f1022]" size={18} />
-                {fact.text}
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.div
-            className="mt-9 flex w-full max-w-[34rem] flex-col gap-4 sm:flex-row"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.28 }}
-          >
-            <Link
-              href="/reservation"
-              className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#6f1022] px-7 py-4 text-center text-sm font-semibold text-[#fffaf3] shadow-lg shadow-[#6f1022]/15 transition hover:scale-[1.02] hover:bg-[#8a1730]"
-            >
-              <CalendarDays size={18} />
-              Voir les créneaux
-            </Link>
-            <Link
-              href="/contact"
-              className="flex min-h-14 items-center justify-center rounded-full border border-[#b88a3b]/45 bg-[#fffaf3] px-7 py-4 text-center text-sm font-semibold text-[#171313] transition hover:border-[#6f1022] hover:text-[#6f1022]"
-            >
-              Poser une question
-            </Link>
-          </motion.div>
+    <>
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pt-28 pb-14 sm:px-8 md:pt-36 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-40 lg:pb-20">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#76152b] uppercase sm:text-sm">
+            <Video size={19} /> Cours particuliers en visio
+          </p>
+          <h1 className="mt-5 text-[clamp(2.6rem,6vw,5.25rem)] leading-[1.04] font-semibold tracking-[-0.065em] text-[#271d1a]">
+            Les maths,<br /> enfin <em className="relative font-serif font-normal tracking-[-0.055em] text-[#79152b]">claires.
+              <svg aria-hidden="true" viewBox="0 0 220 16" className="absolute -bottom-1 left-0 w-full fill-[#dfa441]"><path d="M1 13 Q85 -8 216 9 Q221 13 211 12 Q115 5 5 16Z"/></svg>
+            </em>
+          </h1>
+          <p className="mt-7 max-w-[31rem] text-lg leading-relaxed text-[#574d48] sm:text-xl">
+            Du collège au supérieur, je reprends avec votre enfant ce qui bloque, puis il refait un exercice seul pour vérifier qu’il a compris.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/reservation?plan=liberte" className="inline-flex items-center gap-3 rounded-full bg-[#76152b] px-6 py-4 font-semibold text-white transition hover:bg-[#521020]">Voir les créneaux <ArrowRight size={19} /></Link>
+            <Link href="/contact" className="py-2 font-semibold text-[#76152b] underline underline-offset-5">Poser une question</Link>
+          </div>
+          <p className="mt-4 text-sm text-[#594e49]"><strong>30 € pour 1 h</strong> · En individuel, sans engagement</p>
         </div>
-
-        <motion.div
-          className="relative mx-auto min-h-[560px] w-full max-w-[42rem] sm:min-h-[610px]"
-          initial={false}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.24, duration: 0.65 }}
-        >
-          <div className="absolute inset-x-[-1.5rem] bottom-0 top-0 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-            <ImageTicker direction="right" className="top-3 sm:top-6" />
-            <ImageTicker direction="left" className="bottom-3 sm:bottom-7" />
+        <div className="relative mx-2 lg:mx-0">
+          <div className="absolute inset-0 translate-x-2 translate-y-2 rotate-3 rounded-[2rem] border-2 border-[#dba44d]" />
+          <Image src="/hero-rail/rail-02.png" width={960} height={820} preload sizes="(min-width:1024px) 46vw, 95vw" alt="Élève travaillant sur son cahier devant un cours en visio" className="relative aspect-[1.45] w-full rounded-[2rem] object-cover lg:aspect-[1.16]" />
+          <div className="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-xl shadow-black/10 lg:-left-8">
+            <BadgeCheck className="text-[#76152b]" size={32} />
+            <p className="text-sm leading-6 text-[#574d48]"><strong className="block text-base text-[#291e1a]">Professeur certifié</strong>Plus de 5 ans de cours particuliers</p>
           </div>
-
-          <div className="absolute inset-0 z-10 flex items-center">
-            <div className="relative w-full overflow-hidden rounded-[2rem] bg-[#fffaf3] p-3 shadow-2xl shadow-[#6f1022]/12 ring-1 ring-[#b88a3b]/30">
-              <Image
-                src="/hero.jpg"
-                alt="Élève travaillant les mathématiques dans un espace calme"
-                width={900}
-                height={650}
-                priority
-                quality={72}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="h-[430px] w-full rounded-[1.45rem] object-cover sm:h-[520px]"
-              />
-
-              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-[#b88a3b]/30 bg-[#fffaf3]/95 p-5 shadow-xl backdrop-blur sm:left-auto sm:w-[20rem]">
-                <p className="text-sm font-semibold text-[#6f1022]">
-                  Une séance concrète
-                </p>
-                <p className="mt-2 text-sm leading-6 text-[#554c47]">
-                  Diagnostic du blocage, explication guidée, exercices puis
-                  points à retravailler : le déroulé est annoncé avant de payer.
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        </div>
+      </section>
+      <div className="bg-[#641327] text-[#fffaf3]">
+        <div className="mx-auto grid max-w-6xl gap-5 px-7 py-7 sm:grid-cols-3">
+          {([[CalendarDays, "Revoir les bases", "/remise-a-niveau-maths"], [NotebookPen, "Réviser le brevet", "/preparation-brevet-maths"], [BadgeCheck, "Préparer le bac", "/preparation-bac-maths"]] as const).map(([Icon, title, href]) => (
+            <Link key={href} href={href} className="group flex items-center gap-3 font-semibold sm:justify-center"><Icon className="shrink-0 text-[#ffd893]" />{title}<ArrowRight size={17} className="transition group-hover:translate-x-1" /></Link>
+          ))}
+        </div>
       </div>
-    </section>
+    </>
   );
 }

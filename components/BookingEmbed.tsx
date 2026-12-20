@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
-  BadgeCheck,
   CalendarDays,
   Check,
   ChevronLeft,
@@ -23,7 +23,6 @@ import {
   bookingPlanRules,
   bookingsOverlap,
   formatDateLabel,
-  getBookingDays,
   getSlotsForPlan,
   type BookingRecord,
 } from "@/lib/booking";
@@ -40,12 +39,6 @@ const levels = [
   "Supérieur",
   "Remise à niveau",
 ];
-
-const planBadges = {
-  liberte: "Le plus basique",
-  progression: "Le plus choisi",
-  stage: "Vacances scolaires uniquement",
-} satisfies Record<PlanId, string>;
 
 type AccountResponse =
   | { ok: true; account: PublicAccount | null; message?: string }
@@ -65,10 +58,6 @@ type OccupiedSlot = {
   time: string;
   durationHours?: number;
 };
-
-function firstAvailableDate(planId: PlanId, days: string[]) {
-  return days.find((day) => getSlotsForPlan(planId, day).length > 0) ?? days[0];
-}
 
 function getPlan(planId: PlanId) {
   return pricingPlans.find((plan) => plan.id === planId) ?? pricingPlans[0];
@@ -93,7 +82,7 @@ function getBookingStatusLabel(status: BookingRecord["status"]) {
   return labels[status];
 }
 
-const daysPerPage = 12;
+const daysPerPage = 6;
 
 type ApiFailure = { ok: false; message: string };
 
@@ -116,26 +105,33 @@ async function apiRequest<T extends { ok: boolean }>(
   }
 }
 
-export default function BookingEmbed() {
-  const days = useMemo(() => getBookingDays(), []);
+export default function BookingEmbed({ initialPlan, days, availability }: {
+  initialPlan: PlanId;
+  days: string[];
+  availability?: Record<string, Record<string, string[]>>;
+}) {
+  function firstDate(plan: PlanId) {
+    return days.find(day => availability?.[plan]?.[day]?.length) ??
+      days.find(day => getSlotsForPlan(plan, day).length) ?? days[0];
+  }
   const [account, setAccount] = useState<PublicAccount | null>(null);
   const [authMode, setAuthMode] = useState<"signup" | "login">("signup");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [selectedPlanId, setSelectedPlanId] = useState<PlanId>("progression");
+  const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(initialPlan);
   const [selectedDate, setSelectedDate] = useState(() =>
-    firstAvailableDate("progression", days),
+    firstDate(initialPlan),
   );
   const [selectedSlot, setSelectedSlot] = useState("");
-  const [dayPage, setDayPage] = useState(0);
+  const [dayPage, setDayPage] = useState(() => Math.floor(days.indexOf(selectedDate) / daysPerPage));
   const [studentName, setStudentName] = useState("");
   const [level, setLevel] = useState("3e");
   const [topic, setTopic] = useState("");
   const [notes, setNotes] = useState("");
   const [bookings, setBookings] = useState<BookingRecord[]>([]);
-  const [occupiedSlots, setOccupiedSlots] = useState<OccupiedSlot[]>([]);
+  const [occupiedSlots, setOccupiedSlots] = useState<OccupiedSlot[] | null>(null);
   const [reschedulingBookingId, setReschedulingBookingId] = useState<
     string | null
   >(null);
@@ -171,16 +167,6 @@ export default function BookingEmbed() {
   const paymentHref = account
     ? getPaymentHref(selectedPlan.stripeHref, account, selectedPlanId)
     : "";
-  const progressSteps = [
-    { label: "Compte", done: Boolean(account) },
-    { label: "Heures", done: hasEnoughTokens },
-    { label: "Créneau", done: Boolean(selectedSlot) },
-    {
-      label: "Infos",
-      done: Boolean(studentName.trim() && level && topic.trim()),
-    },
-  ];
-
   async function loadBookings() {
     const data = await apiRequest<{
       ok: boolean;
@@ -235,9 +221,10 @@ export default function BookingEmbed() {
 
   function selectPlan(planId: PlanId) {
     setSelectedPlanId(planId);
-    setSelectedDate(firstAvailableDate(planId, days));
+    const date = firstDate(planId);
+    setSelectedDate(date);
     setSelectedSlot("");
-    setDayPage(0);
+    setDayPage(Math.floor(days.indexOf(date) / daysPerPage));
   }
 
   async function submitAccount() {
@@ -290,6 +277,9 @@ export default function BookingEmbed() {
     }
 
     setAccount(null);
+    setOccupiedSlots(null);
+    setReschedulingBookingId(null);
+    setSelectedSlot("");
     setBookings([]);
     setPassword("");
     setStatus("idle");
@@ -331,7 +321,7 @@ export default function BookingEmbed() {
     setBookings((current) => [data.booking, ...current]);
     setOccupiedSlots((current) => [
       { id: data.booking.id, date: data.booking.date, time: data.booking.time, durationHours: data.booking.durationHours },
-      ...current,
+      ...(current ?? []),
     ]);
     setStatus("success");
     setMessage("Créneau réservé. Le crédit d'heures a été débité du compte.");
@@ -391,7 +381,7 @@ export default function BookingEmbed() {
     );
     setOccupiedSlots((current) => [
       { id: data.booking.id, date: data.booking.date, time: data.booking.time, durationHours: data.booking.durationHours },
-      ...current.filter((slot) => slot.id !== data.booking.id),
+      ...(current ?? []).filter((slot) => slot.id !== data.booking.id),
     ]);
     setReschedulingBookingId(null);
     setSelectedSlot("");
@@ -454,24 +444,10 @@ export default function BookingEmbed() {
     password.trim() &&
     (authMode === "login" || (firstName.trim() && lastName.trim())) &&
     status !== "loading";
-  const canSubmit =
-    account &&
-    !reschedulingBooking &&
-    hasEnoughTokens &&
-    selectedSlot &&
-    studentName.trim() &&
-    level &&
-    topic.trim() &&
-    status !== "loading";
-  const canReschedule = Boolean(
-    reschedulingBooking &&
-    selectedSlot &&
-    status !== "loading" &&
-    (selectedDate !== reschedulingBooking.date ||
-      selectedSlot !== reschedulingBooking.time),
-  );
   const isSlotTaken = (time: string) =>
-    occupiedSlots.some(
+    occupiedSlots === null
+      ? !availability?.[selectedPlanId]?.[selectedDate]?.includes(time)
+      : occupiedSlots.some(
       (slot) =>
         slot.id !== reschedulingBookingId &&
         bookingsOverlap({ ...slot, durationHours: slot.durationHours ?? 1 }, {
@@ -479,43 +455,135 @@ export default function BookingEmbed() {
         }),
     );
 
+  const freeSlots = availableSlots.filter(time => !isSlotTaken(time));
+  const canSubmit =
+    account &&
+    !reschedulingBooking &&
+    hasEnoughTokens &&
+    selectedSlot && freeSlots.includes(selectedSlot) &&
+    studentName.trim() &&
+    level &&
+    topic.trim() &&
+    status !== "loading";
+  const canReschedule = Boolean(
+    reschedulingBooking &&
+    selectedSlot && freeSlots.includes(selectedSlot) &&
+    status !== "loading" &&
+    (selectedDate !== reschedulingBooking.date ||
+      selectedSlot !== reschedulingBooking.time),
+  );
   return (
-    <div className="glass mx-auto max-w-7xl rounded-[2rem] p-4 shadow-xl shadow-[#6f1022]/8 md:p-8">
-      <div className="mb-6 grid gap-3 md:grid-cols-[1fr_auto] md:items-center">
-        <div className="grid gap-2 sm:grid-cols-4">
-          {progressSteps.map((step, index) => (
-            <div
-              key={step.label}
-              className={`flex min-h-12 items-center gap-3 rounded-full border px-4 text-sm font-semibold ${
-                step.done
-                  ? "border-[#245447]/20 bg-[#f4fbf7] text-[#245447]"
-                  : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#645c58]"
-              }`}
-            >
-              <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs ${
-                  step.done
-                    ? "bg-[#245447] text-[#fffaf3]"
-                    : "bg-[#f1e5d5] text-[#6f1022]"
-                }`}
-              >
-                {step.done ? <Check size={15} /> : index + 1}
-              </span>
-              {step.label}
+    <div className="glass mx-auto max-w-7xl rounded-[2rem] p-2 shadow-xl shadow-[#6f1022]/8 md:p-8">
+      <label className="mb-5 block text-sm font-semibold">
+        Formule de cours
+        <select className="mt-2 block w-full rounded-xl border border-[#b88a3b]/40 bg-white p-3 text-base" value={selectedPlanId} disabled={Boolean(reschedulingBooking)} onChange={event => selectPlan(event.target.value as PlanId)}>
+          {pricingPlans.map(plan => <option key={plan.id} value={plan.id}>{plan.title} · {plan.price} · {plan.duration}</option>)}
+        </select>
+      </label>
+      <div className="mb-5 grid items-start gap-5 lg:grid-cols-2">
+        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[#171313]">
+                Calendrier
+              </h2>
+              <p className="mt-1 text-sm text-[#645c58]">
+                {selectedPlan.title} ·{" "}
+                {selectedRule.durationHours} h
+              </p>
             </div>
-          ))}
-        </div>
-        {account && (
-          <div className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#6f1022] px-5 text-sm font-semibold text-[#fffaf3] shadow-md shadow-[#6f1022]/15">
-            <BadgeCheck size={17} />
-            {account.tokens} h disponible
-            {account.tokens > 1 ? "s" : ""}
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={dayPage === 0}
+                onClick={() => setDayPage((current) => Math.max(current - 1, 0))}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b88a3b]/35 bg-[#fffaf6] text-[#6f1022] disabled:opacity-40"
+                aria-label="Semaine précédente"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                disabled={dayPage >= totalDayPages - 1}
+                onClick={() =>
+                  setDayPage((current) =>
+                    Math.min(current + 1, totalDayPages - 1),
+                  )
+                }
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b88a3b]/35 bg-[#fffaf6] text-[#6f1022] disabled:opacity-40"
+                aria-label="Semaine suivante"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
-        )}
-      </div>
 
-      <div className="mb-8 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-5 md:p-6">
+          <div className="grid grid-cols-3 gap-2">
+            {displayedDays.map((day) => {
+              const hasSlots = getSlotsForPlan(selectedPlanId, day).length > 0;
+              const active = selectedDate === day;
+
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  disabled={!hasSlots}
+                  onClick={() => {
+                    setSelectedDate(day);
+                    setSelectedSlot("");
+                  }}
+                  className={`min-h-12 rounded-xl border px-1 py-2 text-left transition ${
+                    active
+                      ? "border-[#6f1022] bg-[#6f1022] text-[#fffaf3]"
+                      : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#171313] hover:border-[#b88a3b]/70"
+                  } disabled:cursor-not-allowed disabled:opacity-35`}
+                >
+                  <span className="block text-xs font-semibold sm:text-sm">
+                    {formatDateLabel(day, "short")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-6">
+            <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#171313]">
+              <Clock size={17} />
+              {formatDateLabel(selectedDate, "long")} · {freeSlots.length}{" "}
+              créneau{freeSlots.length > 1 ? "x" : ""}
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {freeSlots.length === 0 && (
+                <p className="col-span-full text-sm" role="status">
+                  {!availability && occupiedSlots === null ? "Impossible de vérifier les disponibilités." : "Aucun horaire libre ce jour. Essayez une autre date."} <Link className="underline" href="/contact">Contacter le professeur</Link>
+                </p>
+              )}
+              {freeSlots.map((slot) => {
+                const taken = isSlotTaken(slot);
+                const active = selectedSlot === slot;
+
+                return (
+                  <button
+                    key={slot}
+                    type="button"
+                    disabled={taken}
+                    onClick={() => setSelectedSlot(slot)}
+                    className={`flex min-h-11 items-center justify-between rounded-xl border px-2 py-3 text-sm font-semibold transition ${
+                      active
+                        ? "border-[#6f1022] bg-[#6f1022] text-[#fffaf3]"
+                        : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#171313] hover:border-[#6f1022]"
+                    } disabled:cursor-not-allowed disabled:opacity-40`}
+                  >
+                    <span>{slot}</span>
+                    {taken ? "Pris" : `${selectedRule.durationHours} h`}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
           <div className="mb-5 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
               <User size={22} />
@@ -701,7 +769,9 @@ export default function BookingEmbed() {
           )}
         </section>
 
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-5 md:p-6">
+      </div>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
           <div className="mb-5 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
               <Coins size={22} />
@@ -716,47 +786,8 @@ export default function BookingEmbed() {
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3">
-            {pricingPlans.map((plan) => {
-              const active = selectedPlanId === plan.id;
-
-              return (
-                <button
-                  key={plan.id}
-                  type="button"
-                  disabled={Boolean(reschedulingBooking)}
-                  onClick={() => selectPlan(plan.id)}
-                  className={`flex min-h-[210px] flex-col rounded-[1.25rem] border p-4 text-left transition hover:-translate-y-1 ${
-                    active
-                      ? "border-[#6f1022] bg-[#6f1022] text-[#fffaf3] shadow-lg shadow-[#6f1022]/18"
-                      : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#171313] hover:border-[#b88a3b]/70"
-                  } disabled:cursor-not-allowed disabled:opacity-70`}
-                >
-                  <span
-                    className={`mb-4 flex min-h-11 w-full max-w-[10.75rem] items-center justify-center rounded-full border px-3 py-2 text-center text-[0.68rem] font-semibold uppercase leading-4 tracking-[0.12em] ${
-                      active
-                        ? "border-[#fffaf3]/30 text-[#f7dfb2]"
-                        : "border-[#b88a3b]/35 text-[#6f1022]"
-                    }`}
-                  >
-                    {planBadges[plan.id]}
-                  </span>
-                  <span className="block text-lg font-semibold">{plan.title}</span>
-                  <span className="mt-2 block text-2xl font-semibold">
-                    {plan.price}
-                  </span>
-                  <span
-                    className={`mt-3 block text-sm leading-5 ${
-                      active ? "text-[#fffaf3]/82" : "text-[#5b514c]"
-                    }`}
-                  >
-                    Réservation débitée selon la durée du cours.
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
+          <p className="font-semibold">{selectedPlan.title} · {selectedPlan.price}</p>
+          <p className="mt-1 text-sm">{selectedPlan.description}</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             {account ? (
               <a
@@ -788,111 +819,7 @@ export default function BookingEmbed() {
             règlement, les heures sont ajoutées automatiquement.
           </p>
         </section>
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-5 md:p-6">
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[#171313]">
-                Calendrier
-              </h2>
-              <p className="mt-1 text-sm text-[#645c58]">
-                Deux mois de disponibilités · {selectedPlan.title} ·{" "}
-                {selectedRule.durationHours} h
-                {selectedRule.durationHours > 1 ? "s" : ""}
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                disabled={dayPage === 0}
-                onClick={() => setDayPage((current) => Math.max(current - 1, 0))}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b88a3b]/35 bg-[#fffaf6] text-[#6f1022] disabled:opacity-40"
-                aria-label="Semaine précédente"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                disabled={dayPage >= totalDayPages - 1}
-                onClick={() =>
-                  setDayPage((current) =>
-                    Math.min(current + 1, totalDayPages - 1),
-                  )
-                }
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b88a3b]/35 bg-[#fffaf6] text-[#6f1022] disabled:opacity-40"
-                aria-label="Semaine suivante"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {displayedDays.map((day) => {
-              const hasSlots = getSlotsForPlan(selectedPlanId, day).length > 0;
-              const active = selectedDate === day;
-
-              return (
-                <button
-                  key={day}
-                  type="button"
-                  disabled={!hasSlots}
-                  onClick={() => {
-                    setSelectedDate(day);
-                    setSelectedSlot("");
-                  }}
-                  className={`min-h-20 rounded-[1.15rem] border px-3 py-3 text-left transition ${
-                    active
-                      ? "border-[#6f1022] bg-[#6f1022] text-[#fffaf3]"
-                      : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#171313] hover:border-[#b88a3b]/70"
-                  } disabled:cursor-not-allowed disabled:opacity-35`}
-                >
-                  <span className="block text-xs font-semibold uppercase tracking-[0.12em]">
-                    {formatDateLabel(day, "short").split(" ")[0]}
-                  </span>
-                  <span className="mt-2 block text-lg font-semibold">
-                    {formatDateLabel(day, "short").replace(".", "")}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-6">
-            <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#171313]">
-              <Clock size={17} />
-              {formatDateLabel(selectedDate, "long")} · {availableSlots.length}{" "}
-              créneau{availableSlots.length > 1 ? "x" : ""}
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {availableSlots.map((slot) => {
-                const taken = isSlotTaken(slot);
-                const active = selectedSlot === slot;
-
-                return (
-                  <button
-                    key={slot}
-                    type="button"
-                    disabled={taken}
-                    onClick={() => setSelectedSlot(slot)}
-                    className={`flex min-h-14 items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition ${
-                      active
-                        ? "border-[#6f1022] bg-[#6f1022] text-[#fffaf3]"
-                        : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#171313] hover:border-[#6f1022]"
-                    } disabled:cursor-not-allowed disabled:opacity-40`}
-                  >
-                    <span>{slot}</span>
-                    {taken ? "Pris" : `${selectedRule.durationHours} h`}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-5 md:p-6">
+        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
           <div className="mb-5 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
               <CalendarDays size={22} />
@@ -1053,7 +980,7 @@ export default function BookingEmbed() {
         </section>
       </div>
 
-      <section className="mt-5 rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-5 md:p-6">
+      <section className="mt-5 rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
         <div className="mb-5 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
             <Video size={22} />

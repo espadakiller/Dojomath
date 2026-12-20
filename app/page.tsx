@@ -1,70 +1,51 @@
 import { pageMetadata } from "@/lib/metadata";
-import Image from "next/image";
 import Link from "next/link";
 import { BookOpenCheck, Brain, CheckCircle2, GraduationCap, ShieldCheck, Target, Video } from "lucide-react";
 
-import AnimatedSection from "@/components/AnimatedSection";
 import CourseCard from "@/components/CourseCard";
 import FAQ from "@/components/FAQ";
 import Hero from "@/components/Hero";
 import PremiumButton from "@/components/PremiumButton";
 import PricingCard from "@/components/PricingCard";
 import SectionTitle from "@/components/SectionTitle";
-import StatsStrip from "@/components/StatsStrip";
 import { pricingPlans } from "@/lib/pricing";
 
 export const metadata = pageMetadata(
   "Cours particuliers de maths en ligne",
-  "Cours individuels de mathématiques en visio, du collège au supérieur, avec un enseignant certifié. Tarifs transparents dès 30 € par heure.",
+  "Cours individuels de mathématiques en visio, du collège au supérieur, avec un enseignant certifié. Une séance de 1 h à 30 € sans engagement.",
   "/",
 );
-
-const sessionSteps = [
-  { title: "Comprendre le besoin", text: "Niveau, chapitre, contrôle ou examen : l’objectif est précisé avant la séance." },
-  { title: "Expliquer clairement", text: "La notion est reprise avec des mots simples et un exemple entièrement guidé." },
-  { title: "Faire pratiquer", text: "L’élève résout des exercices choisis pour vérifier chaque étape." },
-  { title: "Donner une suite", text: "La séance se termine par les acquis, les erreurs à surveiller et la priorité suivante." },
-];
 
 export default function HomePage() {
   return (
     <main>
       <Hero />
 
-      <section className="px-5 py-16 md:py-24">
-        <AnimatedSection><StatsStrip /></AnimatedSection>
-      </section>
-
-      <section className="px-5 py-20">
-        <div className="mx-auto max-w-7xl">
-          <AnimatedSection>
-            <SectionTitle label="Méthode" title="Une séance utile dès la première heure" description="Pas de promesse magique : un diagnostic précis, des explications adaptées et une méthode que l’élève peut réutiliser seul." />
-          </AnimatedSection>
-
-          <div className="grid items-stretch gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-            <AnimatedSection>
-              <div className="h-full overflow-hidden rounded-[2rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 shadow-xl shadow-[#6f1022]/8">
-                <Image src="/section-images/method.jpg" alt="Cahier de mathématiques utilisé pendant une séance en ligne" width={960} height={600} quality={72} sizes="(min-width: 1024px) 52vw, 100vw" className="h-full min-h-[420px] w-full rounded-[1.5rem] object-cover" />
-              </div>
-            </AnimatedSection>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {sessionSteps.map((step, index) => (
-                <AnimatedSection key={step.title}>
-                  <article className="h-full rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-6 shadow-lg shadow-[#6f1022]/5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6f1022] font-semibold text-white">{index + 1}</span>
-                    <h3 className="mt-5 text-xl font-semibold">{step.title}</h3>
-                    <p className="mt-3 leading-7 text-[#645c58]">{step.text}</p>
-                  </article>
-                </AnimatedSection>
-              ))}
-            </div>
-          </div>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:py-24">
+        <div>
+          <p className="text-sm font-bold tracking-widest text-[#76152b] uppercase">Extrait de cours · 4e</p>
+          <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Pourquoi le 5 change-t-il de signe ?</h2>
+          <p className="mt-5 text-lg leading-8 text-[#574d48]">C’est souvent là que l’élève hésite. En cours, on écrit chaque opération des deux côtés de l’égalité. Puis on essaie avec d’autres nombres, sans aide.</p>
+          <Link className="mt-5 inline-block font-semibold text-[#76152b] underline underline-offset-4" href="/ressources/equations-premier-degre">Continuer avec les exercices corrigés</Link>
+        </div>
+        <div className="rounded-3xl bg-[#193f37] p-7 text-white sm:p-10">
+          <p className="font-serif text-4xl italic">3x + 5 = 20</p>
+          <p className="mt-6 text-lg">Quelle opération permet d’isoler 3x ?</p>
+          {[
+            ["Soustraire 5 des deux côtés", "Exact ! On obtient 3x + 5 − 5 = 20 − 5, donc 3x = 15. On divise les deux côtés par 3 et on trouve x = 5."],
+            ["Ajouter 5 des deux côtés", "L’égalité reste vraie, mais on obtient 3x + 10 = 25. Pour faire disparaître le + 5, essaie l’opération inverse."],
+          ].map(([choice, explanation]) => (
+            <details key={choice} name="equation" className="mt-3 rounded-xl border border-white/35 px-4 open:bg-white/10">
+              <summary className="cursor-pointer py-4 font-medium">{choice}</summary>
+              <p className="pb-4 leading-7 text-[#fff1ce]">{explanation}</p>
+            </details>
+          ))}
         </div>
       </section>
 
-      <section className="px-5 py-20">
+      <section className="px-5 py-10">
         <div className="mx-auto max-w-7xl">
-          <AnimatedSection><SectionTitle label="Accompagnements" title="Une page claire pour chaque objectif" description="Consultez le contenu, le déroulement et les réponses aux questions avant de réserver." /></AnimatedSection>
+          <SectionTitle label="Accompagnements" title="Que souhaitez-vous travailler ?" description="Consultez le contenu, le déroulement et les réponses aux questions avant de réserver." />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <CourseCard href="/cours-maths-college-en-ligne" icon={Brain} title="Collège" description="6e à 3e, bases, méthode, contrôles et préparation au brevet." />
             <CourseCard href="/cours-maths-lycee-en-ligne" icon={GraduationCap} title="Lycée" description="Seconde, spécialité mathématiques, complémentaires et expertes." />
@@ -76,19 +57,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 py-20">
+      <section className="px-5 py-10">
         <div className="mx-auto max-w-7xl">
-          <AnimatedSection><SectionTitle label="Tarifs" title="Des prix affichés avant de créer un compte" description="Cours individuel dès 30 € par heure. Le paiement est traité par Stripe et les conditions sont consultables avant l’achat." /></AnimatedSection>
+          <SectionTitle label="Tarifs" title="Une heure ou un suivi régulier ?" description="Pour un premier cours, choisissez Liberté. Si vous prévoyez quatre heures dans le mois, la formule Progression vous fait économiser 10 €." />
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {pricingPlans.map((plan) => (
-              <PricingCard key={plan.id} title={plan.title} price={plan.price} description={plan.description} features={[...plan.features]} link={plan.detailHref} badge={plan.badge} highlighted={"highlighted" in plan ? plan.highlighted : false} />
+              <PricingCard key={plan.id} title={plan.title} price={plan.price} description={plan.description} features={[...plan.features]} ctaLabel="Voir les créneaux" link={`/reservation?plan=${plan.id}`} badge={plan.badge} highlighted={"highlighted" in plan ? plan.highlighted : false} />
             ))}
           </div>
           <p className="mt-6 text-center text-sm text-[#645c58]">Avant tout paiement, consultez les <Link className="font-semibold text-[#6f1022] underline" href="/conditions-generales-de-vente">conditions générales de vente</Link>.</p>
         </div>
       </section>
 
-      <section className="px-5 py-20">
+      <section className="px-5 py-10">
         <div className="mx-auto max-w-6xl rounded-[2rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-7 shadow-xl shadow-[#6f1022]/8 md:p-12">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
             <div>
@@ -105,7 +86,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 py-20">
+      <section className="px-5 py-10">
         <div className="mx-auto max-w-5xl rounded-[2rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-5 shadow-xl shadow-[#6f1022]/8 md:p-10">
           <SectionTitle label="FAQ" title="Les réponses avant de réserver" />
           <FAQ />
@@ -113,16 +94,16 @@ export default function HomePage() {
       </section>
 
       <section className="px-5 py-24">
-        <AnimatedSection>
+
           <div className="glass mx-auto max-w-4xl rounded-[2rem] p-10 text-center shadow-xl shadow-[#6f1022]/8">
-            <h2 className="text-4xl font-semibold tracking-[-0.05em] text-[#171313] md:text-5xl">Vous savez exactement ce qui sera travaillé ?</h2>
+            <h2 className="text-4xl font-semibold tracking-[-0.05em] text-[#171313] md:text-5xl">Quel chapitre vous pose problème ?</h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-[#645c58]">Choisissez un créneau et décrivez le chapitre ou le contrôle. Si vous hésitez sur la formule, posez d’abord votre question.</p>
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
               <PremiumButton href="/reservation">Voir les créneaux</PremiumButton>
               <PremiumButton href="/contact" variant="secondary">Poser une question</PremiumButton>
             </div>
           </div>
-        </AnimatedSection>
+
       </section>
     </main>
   );

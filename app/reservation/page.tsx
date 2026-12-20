@@ -1,40 +1,39 @@
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
-import { CalendarDays, CreditCard, ShieldCheck, UserRound } from "lucide-react";
 
+import { pricingPlans } from "@/lib/pricing";
+import { readBookings } from "@/lib/booking-store";
+import { bookingsOverlap, getBookingDays, getSlotsForPlan, bookingPlanRules } from "@/lib/booking";
 import BookingEmbed from "@/components/BookingEmbed";
-import SectionTitle from "@/components/SectionTitle";
 
 export const metadata = pageMetadata("Réserver un cours de maths en ligne", "Consultez les disponibilités, choisissez une formule et réservez votre cours individuel de mathématiques en visio.", "/reservation");
 
-const steps = [
-  { icon: CalendarDays, title: "Choisir", text: "Sélectionnez la formule et consultez les créneaux disponibles." },
-  { icon: UserRound, title: "Créer le compte", text: "Le compte conserve les heures achetées, les réservations et le lien visio." },
-  { icon: CreditCard, title: "Payer", text: "Stripe traite le paiement et crédite les heures correspondant à la formule." },
-  { icon: ShieldCheck, title: "Confirmer", text: "Choisissez le créneau final et recevez la confirmation par e-mail." },
-];
 
-export default function ReservationPage() {
+
+export default async function ReservationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ plan?: string }>;
+}) {
+  const { plan } = await searchParams;
+  const initialPlan = pricingPlans.find(item => item.id === plan)?.id ?? "liberte";
+  const days = getBookingDays();
+  const records = await readBookings().catch(() => null);
+  const busy = records?.filter(item => item.status !== "cancelled" && days.includes(item.date));
+  // Send only open times to visitors. No booking or account identifiers.
+  const availability = busy && Object.fromEntries(pricingPlans.map(({ id }) => [
+    id, Object.fromEntries(days.map(date => [
+      date, getSlotsForPlan(id, date).filter(time => !busy.some(item =>
+        bookingsOverlap(item, { date, time, durationHours: bookingPlanRules[id].durationHours })
+      )),
+    ])),
+  ]));
   return (
-    <main className="px-5 pb-24 pt-36">
+    <main className="px-3 pb-24 pt-24 sm:px-5 md:pt-32">
       <div className="mx-auto max-w-7xl">
-        <SectionTitle level="h1" label="Réservation" title="Consultez les créneaux avant de payer" description="Le parcours comprend un compte, l’achat d’un crédit d’heures puis la confirmation du créneau. Toutes les étapes sont visibles ci-dessous." />
-
-        <section className="mb-8 grid gap-4 md:grid-cols-4">
-          {steps.map((step, index) => (
-            <article key={step.title} className="rounded-2xl border border-[#b88a3b]/25 bg-[#fffaf3] p-5">
-              <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6f1022] text-white"><step.icon size={20} /></span><span className="text-sm font-semibold text-[#6f1022]">Étape {index + 1}</span></div>
-              <h2 className="mt-4 text-xl font-semibold">{step.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#645c58]">{step.text}</p>
-            </article>
-          ))}
-        </section>
-
-        <div className="mb-8 rounded-2xl border border-[#245447]/20 bg-[#f4fbf7] p-5 text-sm leading-7 text-[#245447]">
-          <strong>Avant de continuer :</strong> les cours sont individuels et réalisés en visio. Le paiement est traité par Stripe. Les règles de déplacement, d’annulation et de rétractation figurent dans les <Link className="font-semibold underline" href="/conditions-generales-de-vente">conditions générales de vente</Link>.
-        </div>
-
-        <BookingEmbed />
+        <h1 className="px-2 text-3xl font-semibold tracking-tight sm:text-5xl">Choisissez votre cours de maths</h1>
+        <p className="my-4 px-2 leading-7 text-[#574d48]">Horaires de Paris · Cours individuel en visio. Le créneau reste libre jusqu’à votre confirmation après paiement. <Link className="font-semibold underline" href="/conditions-generales-de-vente">Conditions de vente</Link></p>
+        <BookingEmbed key={initialPlan} initialPlan={initialPlan} days={days} availability={availability} />
 
         <section className="mt-10 grid gap-5 lg:grid-cols-2">
           <div className="glass rounded-[2rem] p-6 md:p-8">

@@ -10,7 +10,7 @@ export default function Logo() {
         width={152}
         height={132}
         priority
-        className="logo-mark-spin h-12 w-auto object-contain md:h-[52px] lg:h-14"
+        className="h-12 max-[360px]:h-9 w-auto object-contain md:h-[52px] lg:h-14"
       />
       <Image
         src="/dojomath-wordmark.png"
@@ -18,7 +18,7 @@ export default function Logo() {
         width={263}
         height={72}
         priority
-        className="w-[108px] max-w-none object-contain md:w-[116px] lg:w-[132px]"
+        className="w-[108px] max-[360px]:w-[84px] max-w-none object-contain md:w-[116px] lg:w-[132px]"
       />
     </Link>
   );

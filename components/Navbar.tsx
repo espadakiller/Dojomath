@@ -24,7 +24,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-[#b88a3b]/25 bg-[#f1e4d1]/92 backdrop-blur-xl">
+    <header className="fixed top-0 z-50 w-full border-b border-[#b88a3b]/25 bg-[#fbf7f0]/92 backdrop-blur-xl">
       <nav
         className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8 lg:py-4"
         aria-label="Navigation principale"
@@ -42,7 +42,7 @@ export default function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={`rounded-full px-3 py-2.5 text-sm font-semibold transition duration-200 lg:px-4 lg:text-base ${
                   active
-                    ? "bg-[#fffaf3] text-[#6f1022] shadow-sm"
+                    ? "text-[#6f1022] underline underline-offset-8 decoration-2"
                     : "text-[#4a3c36] hover:bg-[#fffaf3]/75 hover:text-[#6f1022]"
                 }`}
               >
@@ -59,6 +59,7 @@ export default function Navbar() {
           </Link>
         </div>
 
+        <Link href="/reservation" className="ml-auto mr-2 rounded-full bg-[#6f1022] px-3 py-3 text-sm font-semibold text-white md:hidden">Réserver</Link>
         <button
           type="button"
           className="flex h-11 w-11 items-center justify-center rounded-full border border-[#b88a3b]/30 bg-[#fffaf3] text-[#171313] md:hidden"
@@ -74,7 +75,7 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#b88a3b]/25 bg-[#f1e4d1] px-5 py-5 md:hidden"
+          className="border-t border-[#b88a3b]/25 bg-[#fbf7f0] px-5 py-5 md:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-2">
             {links.map((link) => {
