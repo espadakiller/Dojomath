@@ -105,8 +105,10 @@ async function apiRequest<T extends { ok: boolean }>(
   }
 }
 
-export default function BookingEmbed({ initialPlan, days, availability }: {
+export default function BookingEmbed({ initialPlan, initialLevel = "3e", initialTopic = "", days, availability }: {
   initialPlan: PlanId;
+  initialLevel?: string;
+  initialTopic?: string;
   days: string[];
   availability?: Record<string, Record<string, string[]>>;
 }) {
@@ -127,8 +129,8 @@ export default function BookingEmbed({ initialPlan, days, availability }: {
   const [selectedSlot, setSelectedSlot] = useState("");
   const [dayPage, setDayPage] = useState(() => Math.floor(days.indexOf(selectedDate) / daysPerPage));
   const [studentName, setStudentName] = useState("");
-  const [level, setLevel] = useState("3e");
-  const [topic, setTopic] = useState("");
+  const [level, setLevel] = useState(initialLevel);
+  const [topic, setTopic] = useState(initialTopic);
   const [notes, setNotes] = useState("");
   const [bookings, setBookings] = useState<BookingRecord[]>([]);
   const [occupiedSlots, setOccupiedSlots] = useState<OccupiedSlot[] | null>(null);

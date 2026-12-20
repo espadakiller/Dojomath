@@ -1,4 +1,4 @@
-.hero, .courses {
+.hero {
   --ink: #171313;
   --accent: #6f1022;
   color: var(--ink);
@@ -8,13 +8,7 @@
   max-width: 1440px;
   margin: auto;
   padding-inline: 5%;
-}
-.hero { padding-top: 88px; }
-.courses {
-  grid-template-columns: .9fr 1.1fr;
-  gap: 6%;
-  padding-block: 4rem 7rem;
-  scroll-margin-top: 5rem;
+  padding-top: 88px;
 }
 
 .intro {
@@ -27,7 +21,7 @@
   justify-content: center;
   padding-block: 4rem;
 }
-.intro::before, .program::before {
+.intro::before {
   position: absolute;
   content: "";
   inset: -10%;
@@ -99,8 +93,8 @@
   background: #57091b;
 }
 .actions a:last-child { padding: .6rem 0; border-bottom: 1px solid; }
-.actions svg, .program svg { transition: transform .3s; }
-.actions a:hover svg, .extra:hover svg { transform: translateX(4px); }
+.actions svg { transition: transform .3s; }
+.actions a:hover svg { transform: translateX(4px); }
 .price { margin-top: 1.1rem; color: #66544a; font-size: .9rem; }
 .price strong { color: var(--ink); }
 .explore {
@@ -118,49 +112,6 @@
   .explore { display: flex; }
 }
 
-.program {
-  position: relative;
-  isolation: isolate;
-  grid-column: 1;
-  grid-row: 1;
-}
-.program h2 { margin-bottom: 1.6rem; }
-.program > div { border-top: 1px solid #6f10222e; }
-.program > div a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: .5rem;
-  min-height: clamp(108px, 14svh, 140px);
-  padding: 1rem 0;
-  border-bottom: 1px solid #6f10222e;
-  font-size: clamp(2.4rem, 4vw, 3.8rem);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -.05em;
-  transition: padding .4s, color .4s;
-}
-.program small {
-  display: block;
-  font-size: 1rem;
-  margin-top: .6rem;
-  line-height: 1.4;
-  color: #55453f;
-  letter-spacing: normal;
-  font-weight: 400;
-}
-.program > div svg { width: .68em; height: .68em; flex-shrink: 0; }
-.program > div a:is(:hover, :focus-visible) { color: var(--accent); padding-left: 1.25rem; }
-.program > div a:is(:hover, :focus-visible) svg { transform: rotate(45deg); }
-.extra {
-  color: #6f1022;
-  margin-top: 2rem;
-  display: inline-flex;
-  align-items: center;
-  gap: .8rem;
-  font-weight: 600;
-}
-
 @media (max-width: 899px) {
   .hero { display: block; padding: 78px 6% 0; }
   .intro {
@@ -174,15 +125,6 @@
   .actions { margin-top: 1.2rem; font-size: .94rem; gap: .75rem 1.3rem; }
   .actions a:first-child { padding: .92rem 1.25rem; gap: .5rem; }
   .price { margin-top: .75rem; font-size: .82rem; }
-  .courses {
-    grid-template-columns: 1fr;
-    max-width: 42rem;
-    gap: 3rem;
-    padding: 2rem 6% 4rem;
-  }
-  .program { grid-row: 2; }
-  .program > div a { min-height: 100px; }
-  .program small { font-size: .9rem; }
 }
 @media (max-width: 430px) {
   .intro { padding-top: 1.5rem; }
@@ -205,8 +147,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .explore svg { animation: nudge 1.3s ease-in-out 3; }
-  @keyframes nudge { 50% { transform: translateY(5px); } }
   .title b, .title em { animation: lift .85s cubic-bezier(.16,.84,.19,1) backwards; }
   .title em { animation-delay: .11s; }
   .intro .lead, .actions, .price { animation: enter .75s .2s ease-out backwards; }

@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 
 import { pricingPlans } from "@/lib/pricing";
+import { courses } from "@/lib/learning";
 import { readBookings } from "@/lib/booking-store";
 import { bookingsOverlap, getBookingDays, getSlotsForPlan, bookingPlanRules } from "@/lib/booking";
 import BookingEmbed from "@/components/BookingEmbed";
@@ -13,9 +14,11 @@ export const metadata = pageMetadata("Réserver un cours de maths en ligne", "Co
 export default async function ReservationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ plan?: string }>;
+  searchParams: Promise<{ plan?: string; niveau?: string }>;
 }) {
-  const { plan } = await searchParams;
+  const { plan, niveau } = await searchParams;
+  const course = courses.find(item => item.slug === niveau);
+  const initialLevel = course?.group === "Supérieur" ? "Supérieur" : course?.label;
   const initialPlan = pricingPlans.find(item => item.id === plan)?.id ?? "liberte";
   const days = getBookingDays();
   const records = await readBookings().catch(() => null);
@@ -33,7 +36,7 @@ export default async function ReservationPage({
       <div className="mx-auto max-w-7xl">
         <h1 className="px-2 text-3xl font-semibold tracking-tight sm:text-5xl">Choisissez votre cours de maths</h1>
         <p className="my-4 px-2 leading-7 text-[#574d48]">Horaires de Paris · Cours individuel en visio. Le créneau reste libre jusqu’à votre confirmation après paiement. <Link className="font-semibold underline" href="/conditions-generales-de-vente">Conditions de vente</Link></p>
-        <BookingEmbed key={initialPlan} initialPlan={initialPlan} days={days} availability={availability} />
+        <BookingEmbed key={`${initialPlan}-${course?.slug ?? ""}`} initialPlan={initialPlan} initialLevel={initialLevel} initialTopic={course?.group === "Supérieur" ? course.label : ""} days={days} availability={availability} />
 
         <section className="mt-10 grid gap-5 lg:grid-cols-2">
           <div className="glass rounded-[2rem] p-6 md:p-8">

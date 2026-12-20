@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
+import { faces } from "@/lib/learning";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck, Calculator, GraduationCap, RefreshCcw, Target } from "lucide-react";
 
@@ -25,7 +26,20 @@ export default function CoursPage() {
   return (
     <main className="px-5 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
-        <SectionTitle level="h1" label="Cours" title="Choisissez l’accompagnement adapté au besoin réel" description="Chaque page présente le public concerné, les objectifs, le déroulement et les réponses aux questions fréquentes." />
+        <SectionTitle level="h1" label="Cours" title="Choisissez votre parcours" description="Retrouvez un exercice corrigé pour chaque niveau et des sujets pour préparer le brevet ou le bac." />
+
+        <nav className="mb-12 grid gap-6 border-y border-[#6f1022]/20 py-8 sm:grid-cols-2 lg:grid-cols-4" aria-label="Parcours par niveau">
+          {faces.map(face => (
+            <div key={face.title}>
+              <h2 className="text-xl font-semibold">{face.title}</h2>
+              <div className="mt-2 flex flex-wrap gap-x-4 text-[#6f1022]">
+                {face.links.map(link => (
+                  <Link key={link.href} href={link.href} className="py-2 font-semibold underline underline-offset-4">{link.label}</Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </nav>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {offers.map((offer) => <CourseCard key={offer.href} {...offer} />)}

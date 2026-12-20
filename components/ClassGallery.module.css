@@ -1,78 +1,82 @@
 .gallery {
+  container-type: inline-size;
   position: relative;
   min-width: 0;
-  grid-column: 2;
-  grid-row: 1;
-  --gap: clamp(.55rem, 1.25vw, .9rem);
+  display: flow-root;
+  width: min(100%, 35rem);
+  margin: auto;
 }
 
-.strip {
-  margin-inline: -4%;
+.arch {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 55cqw;
+  overflow: clip;
+  mask-image: linear-gradient(black 74%, transparent);
+}
+
+.arch img, .track img {
+  flex: none;
+  width: 21.5cqw;
+  height: 14cqw;
+  object-fit: cover;
+  border-radius: 2.4cqw;
+  border: 1px solid #b88a3b55;
+}
+/* The strip and the photo share a centre at (50%, 52cqw). */
+.arch img {
+  position: absolute;
+  top: 2cqw;
+  left: 39.25%;
+  transform-origin: 50% 50cqw;
+}
+
+.photo {
+  position: relative;
+  width: 67%;
+  margin: 18.5cqw auto 0;
+  aspect-ratio: .94;
+  border-radius: 50% 50% 5cqw 5cqw / 47% 47% 5cqw 5cqw;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 11% 89%, transparent);
+  border: 1px solid #b88a3b88;
+  box-shadow: 0 1.2rem 2.8rem #6f102228;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.45cqw solid #fffaf3;
+  border-radius: inherit;
+}
+.photo img { object-fit: cover; width: 100%; height: 100%; }
+.strip {
+  margin: 2cqw 5% 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent);
 }
 .track {
   display: flex;
-  gap: var(--gap);
+  gap: 2cqw;
   width: max-content;
-  animation: slide 28s linear infinite reverse;
-}
-.strip:last-child .track {
-  animation-duration: 22s;
-  animation-direction: normal;
-}
-.track img {
-  flex: none;
-  width: clamp(104px, 12vw, 156px);
-  height: clamp(76px, 9vw, 112px);
-  object-fit: cover;
-  border-radius: 1rem;
-  border: 1px solid #b88a3b55;
-}
-.photo {
-  position: relative;
-  z-index: 1;
-  margin: -.9rem 0;
-  border-radius: 2rem;
-  border: 1px solid #b88a3b55;
-  padding: clamp(.45rem, .9vw, .75rem);
-  background: #fffaf3;
-  box-shadow: 0 1.2rem 2.8rem #6f102228;
-}
-.photo img {
-  width: 100%;
-  aspect-ratio: 1.36;
-  object-fit: cover;
-  border-radius: 1.4rem;
-}
-.photo button {
-  position: absolute;
-  right: 1.45rem;
-  bottom: 1.45rem;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: #fffaf3;
-  border: 1px solid #fffaf380;
-  border-radius: 50%;
-  background: #27171599;
-  cursor: pointer;
-}
-.photo button:is(:hover, :focus-visible) {
-  background: #6f1022;
-  outline-color: #fffaf3;
-}
-.gallery[data-paused="true"] .track { animation-play-state: paused; }
-@keyframes slide {
-  to { transform: translateX(calc(-50% - var(--gap) / 2)); }
 }
 
-@media (max-width: 899px) {
-  .gallery { grid-column: 1; }
-  .photo { margin-block: -.6rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
-  .photo button { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .arch img { animation: orbit 46s linear infinite; }
+  .track { animation: slide 38s linear infinite; }
+  @keyframes orbit {
+    to { transform: rotate(1turn); }
+  }
+  @keyframes slide {
+    to { transform: translateX(calc(-50% - 1cqw)); }
+  }
+  @supports (animation-timeline: view()) {
+    .photo img {
+      animation: zoom linear both;
+      animation-timeline: view();
+    }
+    @keyframes zoom {
+      from { transform: scale(1.16); }
+      to { transform: scale(1); }
+    }
+  }
 }

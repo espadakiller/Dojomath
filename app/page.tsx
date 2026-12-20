@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import ClassGallery from "@/components/ClassGallery";
 import styles from "./page.module.css";
 import FAQ from "@/components/FAQ";
 import Hero from "@/components/Hero";
@@ -21,27 +21,14 @@ export default function HomePage() {
     <main className={styles.home}>
       <Hero />
 
-      <section className={styles.sample}>
-        <div className={styles.lesson}>
-          <div>
-            <p className={styles.label}>Extrait de cours · 4e</p>
-            <h2>Pourquoi le 5 <em>change‑t‑il de signe ?</em></h2>
-            <p className="mt-5 text-lg leading-8">C’est souvent là que l’élève hésite. En cours, on écrit chaque opération des deux côtés de l’égalité. Puis on essaie avec d’autres nombres, sans aide.</p>
-            <Link className="mt-5 inline-block font-semibold text-[#ffe0ac] underline underline-offset-4" href="/ressources/equations-premier-degre">Continuer avec les exercices corrigés</Link>
-          </div>
-          <div className={styles.board}>
-            <p className={styles.equation}>3x <span>+ 5</span> = 20</p>
-            <p className="mt-6 text-lg">Quelle opération permet d’isoler 3x ?</p>
-            {[
-              ["Soustraire 5 des deux côtés", "Exact ! On obtient 3x + 5 − 5 = 20 − 5, donc 3x = 15. On divise les deux côtés par 3 et on trouve x = 5."],
-              ["Ajouter 5 des deux côtés", "L’égalité reste vraie, mais on obtient 3x + 10 = 25. Pour faire disparaître le + 5, essaie l’opération inverse."],
-            ].map(([choice, explanation]) => (
-              <details key={choice} name="equation" className="mt-3 rounded-xl border border-white/35 px-4 open:bg-white/10">
-                <summary className="cursor-pointer py-4 font-medium">{choice}</summary>
-                <p className="pb-4 leading-7 text-[#fff1ce]">{explanation}</p>
-              </details>
-            ))}
-          </div>
+      <section className={styles.teacher}>
+        <ClassGallery />
+        <div>
+          <p className={styles.label}>Votre professeur</p>
+          <h2>Un enseignant certifié, <em>à vos côtés.</em></h2>
+          <p>J’enseigne au collège et je donne des cours particuliers depuis plus de cinq ans. J’ai obtenu une licence de mathématiques à Strasbourg et un master enseignement à Dijon, après un DUT en génie civil.</p>
+          <p>En début de séance, je demande à l’élève de me montrer où il s’est arrêté. On reprend cette étape ensemble, puis je lui propose un autre exercice pour qu’il puisse refaire le raisonnement seul.</p>
+          <Link href="/contact">Me poser une question <ArrowUpRight size={19} /></Link>
         </div>
       </section>
 
@@ -54,19 +41,6 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-6 text-center text-sm text-[#645c58]">Avant tout paiement, consultez les <Link className="font-semibold text-[#6f1022] underline" href="/conditions-generales-de-vente">conditions générales de vente</Link>.</p>
-        </div>
-      </section>
-
-      <section className={styles.teacher}>
-        <div className={styles.photo}>
-          <Image src="/hero-rail/rail-02.png" width={960} height={820} sizes="(max-width: 760px) 95vw, 40vw" alt="Un élève travaille sur son cahier pendant une séance en visio" />
-        </div>
-        <div>
-          <p className={styles.label}>Votre professeur</p>
-          <h2>Un enseignant certifié, <em>à vos côtés.</em></h2>
-          <p>J’enseigne au collège et je donne des cours particuliers depuis plus de cinq ans. J’ai obtenu une licence de mathématiques à Strasbourg et un master enseignement à Dijon, après un DUT en génie civil.</p>
-          <p>En début de séance, je demande à l’élève de me montrer où il s’est arrêté. On reprend cette étape ensemble, puis je lui propose un autre exercice pour qu’il puisse refaire le raisonnement seul.</p>
-          <Link href="/contact">Me poser une question <ArrowUpRight size={19} /></Link>
         </div>
       </section>
 

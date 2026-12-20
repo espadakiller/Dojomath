@@ -1,3 +1,5 @@
+import { courses, exams } from "@/lib/learning";
+
 export const siteConfig = {
   name: "DojoMath",
   url: "https://www.domaths.fr",
@@ -19,6 +21,8 @@ export const siteConfig = {
 export const publicPages = [
   "",
   "/cours",
+  ...courses.map(({ slug }) => `/cours/${slug}`),
+  ...exams.map(({ slug }) => `/annales/${slug}`),
   "/tarifs",
   "/reservation",
   "/contact",

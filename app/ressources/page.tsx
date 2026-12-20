@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { exams } from "@/lib/learning";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -21,7 +22,7 @@ export default function ResourcesPage() {
       <div className="mx-auto max-w-6xl">
         <Breadcrumbs items={[{ label: "Ressources", href: "/ressources" }]} />
         <header className="max-w-3xl">
-          <p className="eyebrow text-[#6f1022]">Collège · Sans compte</p>
+          <p className="eyebrow text-[#6f1022]">Collège et lycée · Sans compte</p>
           <h1 className="mt-4 text-4xl font-semibold leading-tight text-[#171313] md:text-5xl">Exercices de maths corrigés et fiches gratuites</h1>
           <p className="mt-5 text-lg leading-8 text-[#554c47]">Une notion, un exemple expliqué et des exercices pour vérifier que la méthode est comprise. Les corrections sont accessibles directement sur chaque fiche.</p>
         </header>
@@ -34,6 +35,12 @@ export default function ResourcesPage() {
               <Link href={resource.href} className="mt-auto inline-flex items-center gap-2 self-start font-semibold text-[#6f1022]">Lire la fiche et les corrections <ArrowRight size={17} aria-hidden="true" /></Link>
             </article>
           ))}
+        </section>
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">Annales de mathématiques</h2>
+          <div className="mt-5 flex flex-wrap gap-6 font-semibold text-[#6f1022]">
+            {exams.map(exam => <Link key={exam.slug} className="underline underline-offset-4" href={`/annales/${exam.slug}`}>{exam.title}</Link>)}
+          </div>
         </section>
         <section className="mt-12 border-t border-[#b88a3b]/30 pt-8">
           <h2 className="text-2xl font-semibold">Besoin d’un accompagnement individuel ?</h2>

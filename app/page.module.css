@@ -1,38 +1,24 @@
 .home {
   overflow: clip;
 }
-.sample {
-  background: #6f1022;
-  color: #fffaf0;
-  position: relative;
-  isolation: isolate;
-}
-.sample::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/dojomath-logo-mark.png") 89% center / min(60vw, 680px) auto no-repeat;
-  filter: brightness(0) invert(1);
-  opacity: .055;
-}
-.lesson, .teacher {
+
+.teacher {
   display: grid;
   align-items: center;
   grid-template-columns: 1fr 1fr;
   gap: clamp(2rem, 6vw, 6rem);
   margin: auto;
   max-width: 1330px;
-  padding: clamp(4rem, 9vw, 9rem) 6%;
+  padding: clamp(3rem, 6vw, 6rem) 6% 1rem;
 }
 .label {
   font-size: .85rem;
   font-weight: 650;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #f6d69d;
+  color: #6f1022;
 }
-.lesson h2, .teacher h2 {
+.teacher h2 {
   margin-top: 1.4rem;
   font-size: clamp(2.6rem, 5vw, 4.7rem);
   font-weight: 600;
@@ -40,47 +26,14 @@
   letter-spacing: -.065em;
   text-wrap: balance;
 }
-.lesson em, .teacher em {
+.teacher em {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
-  color: #f6d69d;
+  color: #6f1022;
   letter-spacing: -.055em;
-}
-.board { padding: .5rem; }
-.equation {
-  font: italic clamp(3rem, 5.9vw, 5.75rem)/1.2 Georgia, serif;
-  letter-spacing: -.04em;
-}
-.equation span {
-  position: relative;
-  color: #f6d69d;
-  display: inline-block;
-}
-.equation span::before {
-  content: "";
-  position: absolute;
-  inset: .03em -.18em -.07em;
-  border: 2px solid;
-  border-radius: 50%;
-  transform: rotate(-13deg);
-  pointer-events: none;
-}
-.board details {
-  background: #44081855;
-  transition: background .3s;
-}
-.board details:hover { background: #ffffff19; }
-.board details[open] p { animation: answer .35s ease-out; }
-.board summary { list-style: none; }
-.board summary::-webkit-details-marker { display: none; }
-.board summary::after { content: "+"; float: right; color: #f6d69d; font-size: 1.25rem; line-height: 1; }
-.board details[open] summary::after { content: "−"; }
-@keyframes answer {
-  from { opacity: 0; transform: translateY(-.5rem); }
 }
 
 .pricing { padding: clamp(4rem, 8vw, 8rem) 5% 0; }
-.teacher .label, .teacher em { color: #6f1022; }
 .teacher p:not(.label) { color: #55453f; line-height: 1.7; font-size: 1.1rem; margin-top: 1.25rem; }
 .teacher a {
   margin-top: 1.6rem;
@@ -92,45 +45,22 @@
   padding-bottom: .35rem;
   font-weight: 600;
 }
-.photo {
-  border-radius: 48% 48% 1.5rem 1.5rem;
-  overflow: hidden;
-  aspect-ratio: .94;
-}
-.photo img { object-fit: cover; width: 100%; height: 100%; }
+
 .closing { padding: 3rem 5% 7rem; }
 @media (max-width: 760px) {
-  .lesson, .teacher { grid-template-columns: 1fr; }
-  .photo { aspect-ratio: 1.25; border-radius: 1.5rem; }
-  .board { padding: 0; }
-  .lesson h2, .teacher h2 { font-size: clamp(2.25rem, 9vw, 3.75rem); }
+  .teacher { grid-template-columns: 1fr; }
+  .teacher h2 { font-size: clamp(2.25rem, 9vw, 3.75rem); }
   .pricing h2 { font-size: 2.45rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .lesson > div, .teacher > div, .pricing h2, .closing > div {
+    .teacher > div, .pricing h2, .closing > div {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
-    .photo img {
-      animation: zoom linear both;
-      animation-timeline: view();
-    }
-    .equation span::before {
-      animation: circle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 42%;
-    }
   }
   @keyframes rise {
     from { transform: translateY(36px); opacity: .3; }
-  }
-  @keyframes zoom {
-    from { transform: scale(1.23); }
-    to { transform: scale(1); }
-  }
-  @keyframes circle {
-    from { transform: rotate(38deg) scale(1.6); opacity: 0; }
   }
 }
