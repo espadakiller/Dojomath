@@ -18,6 +18,7 @@ import {
   XCircle,
 } from "lucide-react";
 
+import styles from "./BookingEmbed.module.css";
 import { getAccountName, type PublicAccount } from "@/lib/accounts";
 import {
   bookingPlanRules,
@@ -474,25 +475,35 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
     (selectedDate !== reschedulingBooking.date ||
       selectedSlot !== reschedulingBooking.time),
   );
+  const steps = [
+    { id: "creneau", label: "Créneau", done: !!selectedSlot && freeSlots.includes(selectedSlot) },
+    { id: "compte", label: "Compte", done: !!account },
+    { id: "credit", label: "Crédit", done: hasEnoughTokens || !!reschedulingBooking },
+    { id: "confirmation", label: "Détails", done: !!reschedulingBooking || Boolean(studentName.trim() && level && topic.trim()) },
+  ];
+  const currentStep = steps.find(step => !step.done);
+
   return (
-    <div className="glass mx-auto max-w-7xl rounded-[2rem] p-2 shadow-xl shadow-[#6f1022]/8 md:p-8">
-      <label className="mb-5 block text-sm font-semibold">
-        Formule de cours
-        <select className="mt-2 block w-full rounded-xl border border-[#b88a3b]/40 bg-white p-3 text-base" value={selectedPlanId} disabled={Boolean(reschedulingBooking)} onChange={event => selectPlan(event.target.value as PlanId)}>
-          {pricingPlans.map(plan => <option key={plan.id} value={plan.id}>{plan.title} · {plan.price} · {plan.duration}</option>)}
-        </select>
-      </label>
+    <div className={styles.booking}>
+      <nav className={styles.progress} aria-label="Étapes de réservation">
+        {steps.map((step, index) => (
+          <a
+            key={step.id}
+            href={`#${step.id}`}
+            data-done={step.done}
+            aria-current={currentStep === step ? "step" : undefined}
+          >
+            <span>{step.done ? <Check size={17} aria-label="Terminé" /> : index + 1}</span>
+            {step.label}
+          </a>
+        ))}
+      </nav>
       <div className="mb-5 grid items-start gap-5 lg:grid-cols-2">
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[#171313]">
-                Calendrier
-              </h2>
-              <p className="mt-1 text-sm text-[#645c58]">
-                {selectedPlan.title} ·{" "}
-                {selectedRule.durationHours} h
-              </p>
+        <section id="creneau" className={styles.card}>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <span className={styles.icon}><CalendarDays size={21} /></span>
+              <h2 className={styles.title}>Calendrier</h2>
             </div>
             <div className="flex gap-2">
               <button
@@ -520,6 +531,12 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
             </div>
           </div>
 
+          <label className="mb-4 block text-sm font-semibold">
+            Formule de cours
+            <select className="mt-2 block w-full rounded-xl border border-[#b88a3b]/40 bg-white p-3 text-base" value={selectedPlanId} disabled={Boolean(reschedulingBooking)} onChange={event => selectPlan(event.target.value as PlanId)}>
+              {pricingPlans.map(plan => <option key={plan.id} value={plan.id}>{plan.title} · {plan.price} · {plan.duration}</option>)}
+            </select>
+          </label>
           <div className="grid grid-cols-3 gap-2">
             {displayedDays.map((day) => {
               const hasSlots = getSlotsForPlan(selectedPlanId, day).length > 0;
@@ -529,6 +546,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                 <button
                   key={day}
                   type="button"
+                  aria-pressed={active}
                   disabled={!hasSlots}
                   onClick={() => {
                     setSelectedDate(day);
@@ -561,23 +579,17 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                 </p>
               )}
               {freeSlots.map((slot) => {
-                const taken = isSlotTaken(slot);
                 const active = selectedSlot === slot;
-
                 return (
                   <button
                     key={slot}
                     type="button"
-                    disabled={taken}
+                    aria-pressed={active}
                     onClick={() => setSelectedSlot(slot)}
-                    className={`flex min-h-11 items-center justify-between rounded-xl border px-2 py-3 text-sm font-semibold transition ${
-                      active
-                        ? "border-[#6f1022] bg-[#6f1022] text-[#fffaf3]"
-                        : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#171313] hover:border-[#6f1022]"
-                    } disabled:cursor-not-allowed disabled:opacity-40`}
+                    className={styles.slot}
                   >
                     <span>{slot}</span>
-                    {taken ? "Pris" : `${selectedRule.durationHours} h`}
+                    {active ? <Check size={18} /> : <small>{selectedRule.durationHours} h</small>}
                   </button>
                 );
               })}
@@ -585,23 +597,23 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
           </div>
         </section>
 
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
+        <section id="compte" className={`${styles.card} ${styles.account}`}>
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
+            <div className={styles.icon}>
               <User size={22} />
             </div>
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[#171313]">
+              <h2 className={styles.title}>
                 Compte DojoMath
               </h2>
               <p className="mt-1 text-sm text-[#645c58]">
-                Identifiez-vous avec un email et un mot de passe.
+                {account ? "Votre solde et vos cours sont liés à ce compte." : "Créez un compte ou retrouvez vos heures et vos cours."}
               </p>
             </div>
           </div>
 
           {account && (
-            <div className="rounded-[1.35rem] border border-[#245447]/20 bg-[#f4fbf7] p-5 text-[#171313] shadow-sm shadow-[#245447]/8">
+            <div className="rounded-[1.2rem] border border-[#245447]/20 bg-white/80 p-5 text-[#171313]">
               <div className="mb-4 inline-flex min-h-9 items-center gap-2 rounded-full bg-[#245447] px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#fffaf3]">
                 <Check size={16} />
                 Connecté
@@ -655,7 +667,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
 
           {!account && (
             <>
-              <div className="mb-5 grid grid-cols-2 gap-2 rounded-full border border-[#b88a3b]/25 bg-[#fffaf6] p-1">
+              <div className={styles.tabs}>
                 {(["signup", "login"] as const).map((mode) => (
                   <button
                     key={mode}
@@ -665,11 +677,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                       setMessage("");
                       setAuthNotice(null);
                     }}
-                    className={`min-h-10 rounded-full px-4 text-sm font-semibold transition ${
-                      authMode === mode
-                        ? "bg-[#6f1022] text-[#fffaf3]"
-                        : "text-[#6f1022] hover:bg-[#fffaf3]"
-                    }`}
+                    aria-pressed={authMode === mode}
                   >
                     {mode === "signup" ? "Créer un compte" : "Se connecter"}
                   </button>
@@ -756,12 +764,12 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                 </p>
               )}
 
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-5">
                 <button
                   type="button"
                   disabled={!canCreateAccount}
                   onClick={submitAccount}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#6f1022] px-6 py-3 text-sm font-semibold text-[#fffaf3] transition hover:scale-[1.02] hover:bg-[#8a1730] disabled:cursor-not-allowed disabled:opacity-50"
+                  className={styles.action}
                 >
                   <Check size={18} />
                   {authMode === "signup" ? "Créer le compte" : "Se connecter"}
@@ -772,14 +780,14 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
         </section>
 
       </div>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
+      <div className={styles.finish} data-history={bookings.length > 0}>
+        <section id="credit" className={styles.card}>
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
+            <div className={styles.icon}>
               <Coins size={22} />
             </div>
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[#171313]">
+              <h2 className={styles.title}>
                 Crédit d&apos;heures
               </h2>
               <p className="mt-1 text-sm text-[#645c58]">
@@ -790,44 +798,39 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
 
           <p className="font-semibold">{selectedPlan.title} · {selectedPlan.price}</p>
           <p className="mt-1 text-sm">{selectedPlan.description}</p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-5">
             {account ? (
               <a
                 href={paymentHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/40 bg-[#fffaf6] px-6 py-3 text-sm font-semibold text-[#6f1022] transition hover:scale-[1.02] hover:border-[#6f1022]"
+                className={styles.action}
               >
                 <CreditCard size={18} />
-                Paiement {selectedPlan.title}
+                Payer la formule {selectedPlan.title}
               </a>
             ) : (
               <button
                 type="button"
                 disabled
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/25 bg-[#fffaf6] px-6 py-3 text-sm font-semibold text-[#645c58] opacity-70"
+                className={styles.action}
               >
                 <ShieldCheck size={18} />
                 Connectez-vous pour payer
               </button>
             )}
-            <div className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#6f1022] px-6 py-3 text-center text-sm font-semibold text-[#fffaf3]">
-              <Coins size={18} />
-              Crédit automatique après paiement
-            </div>
           </div>
           <p className="mt-3 text-sm leading-6 text-[#645c58]">
-            Le paiement est lié au compte connecté. Dès que Stripe confirme le
-            règlement, les heures sont ajoutées automatiquement.
+            Dès que Stripe confirme le paiement, les heures sont ajoutées à votre compte. Vous pouvez ensuite confirmer votre créneau.
           </p>
         </section>
-        <section className="rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
+        <section id="confirmation" className={styles.card}>
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
+            <div className={styles.icon}>
               <CalendarDays size={22} />
             </div>
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[#171313]">
+              <h2 className={styles.title}>
                 Réservation
               </h2>
               <p className="mt-1 text-sm text-[#645c58]">
@@ -863,23 +866,22 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
             </div>
           )}
 
-          <div className="mb-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3">
+          <div className="mb-5 grid grid-cols-3 gap-2">
+            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6f1022]">
                 Formule
               </p>
               <p className="mt-1 font-semibold text-[#171313]">{selectedPlan.title}</p>
             </div>
-            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3">
+            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6f1022]">
-                Coût
+                Durée
               </p>
               <p className="mt-1 font-semibold text-[#171313]">
                 {selectedRule.durationHours} h
-                {selectedRule.durationHours > 1 ? "s" : ""}
               </p>
             </div>
-            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3">
+            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6f1022]">
                 Solde
               </p>
@@ -953,7 +955,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               className={`mt-4 rounded-xl px-4 py-3 text-sm font-semibold ${
                 status === "error"
                   ? "border border-[#d14f72]/25 bg-[#fffaf6] text-[#6f1022]"
-                  : "border border-[#b88a3b]/25 bg-[#fffaf6] text-[#245447]"
+                  : "border border-[#b88a3b]/25 bg-[#f4fbf7] text-[#245447]"
               }`}
             >
               {message}
@@ -964,7 +966,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
             type="button"
             disabled={reschedulingBooking ? !canReschedule : !canSubmit}
             onClick={reschedulingBooking ? submitReschedule : submitBooking}
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#6f1022] px-6 py-3 text-sm font-semibold text-[#fffaf3] transition hover:scale-[1.02] hover:bg-[#8a1730] disabled:cursor-not-allowed disabled:opacity-50"
+            className={`mt-5 ${styles.action}`}
           >
             <Check size={18} />
             {status === "loading"
@@ -980,147 +982,146 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                     : "Confirmer le créneau"}
           </button>
         </section>
-      </div>
-
-      <section className="mt-5 rounded-[1.5rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-3 md:p-6">
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6f1022] text-[#fffaf3]">
-            <Video size={22} />
+        <section className={styles.card}>
+          <div className="mb-5 flex items-center gap-3">
+            <div className={styles.icon}>
+              <Video size={22} />
+            </div>
+            <div>
+              <h2 className={styles.title}>
+                Mes réservations
+              </h2>
+              <p className="mt-1 text-sm text-[#645c58]">
+                {account ? "Retrouvez vos cours et vos liens de connexion." : "Connectez-vous pour retrouver vos cours et vos liens de visio."}
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[#171313]">
-              Mes réservations
-            </h2>
-            <p className="mt-1 text-sm text-[#645c58]">
-              Les créneaux liés au compte actif apparaissent ici.
-            </p>
-          </div>
-        </div>
 
-        {bookings.length > 0 ? (
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {bookings.slice(0, 6).map((booking) => (
-              <article
-                key={booking.id}
-                className="rounded-[1.15rem] border border-[#b88a3b]/25 bg-[#fffaf6] p-4"
-              >
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  <p className="font-semibold text-[#171313]">{booking.planTitle}</p>
-                  <span className="rounded-full bg-[#6f1022] px-3 py-1 text-xs font-semibold text-[#fffaf3]">
-                    {getBookingStatusLabel(booking.status)}
-                  </span>
-                </div>
-                <p className="flex items-center gap-2 text-sm text-[#645c58]">
-                  <CalendarDays size={16} />
-                  {formatDateLabel(booking.date, "long")} · {booking.time}
-                </p>
-                <p className="mt-2 flex items-center gap-2 text-sm text-[#645c58]">
-                  <Video size={16} />
-                  {booking.studentName} · {booking.level}
-                </p>
-                <p className="mt-3 text-sm font-medium text-[#171313]">
-                  {booking.topic}
-                </p>
-                {cancellingBookingId === booking.id && (
-                  <div className="mt-4 rounded-xl border border-[#b88a3b]/30 bg-white p-3">
-                    <label className="block">
-                      <span className="mb-2 block text-xs font-semibold text-[#171313]">
-                        Motif de l’annulation
-                      </span>
-                      <textarea
-                        value={cancellationReason}
-                        onChange={(event) =>
-                          setCancellationReason(event.target.value)
-                        }
-                        rows={3}
-                        maxLength={800}
-                        className="w-full resize-none rounded-lg border border-[#b88a3b]/30 bg-[#fffaf6] px-3 py-2 text-sm text-[#171313] outline-none transition focus:border-[#6f1022]"
-                        placeholder="Expliquez brièvement votre demande..."
-                      />
-                    </label>
-                    <div className="mt-3 grid grid-cols-2 gap-2">
+          {bookings.length > 0 ? (
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {bookings.slice(0, 6).map((booking) => (
+                <article
+                  key={booking.id}
+                  className="rounded-[1.15rem] border border-[#b88a3b]/25 bg-[#fffaf6] p-4"
+                >
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <p className="font-semibold text-[#171313]">{booking.planTitle}</p>
+                    <span className="rounded-full bg-[#6f1022] px-3 py-1 text-xs font-semibold text-[#fffaf3]">
+                      {getBookingStatusLabel(booking.status)}
+                    </span>
+                  </div>
+                  <p className="flex items-center gap-2 text-sm text-[#645c58]">
+                    <CalendarDays size={16} />
+                    {formatDateLabel(booking.date, "long")} · {booking.time}
+                  </p>
+                  <p className="mt-2 flex items-center gap-2 text-sm text-[#645c58]">
+                    <Video size={16} />
+                    {booking.studentName} · {booking.level}
+                  </p>
+                  <p className="mt-3 text-sm font-medium text-[#171313]">
+                    {booking.topic}
+                  </p>
+                  {cancellingBookingId === booking.id && (
+                    <div className="mt-4 rounded-xl border border-[#b88a3b]/30 bg-white p-3">
+                      <label className="block">
+                        <span className="mb-2 block text-xs font-semibold text-[#171313]">
+                          Motif de l’annulation
+                        </span>
+                        <textarea
+                          value={cancellationReason}
+                          onChange={(event) =>
+                            setCancellationReason(event.target.value)
+                          }
+                          rows={3}
+                          maxLength={800}
+                          className="w-full resize-none rounded-lg border border-[#b88a3b]/30 bg-[#fffaf6] px-3 py-2 text-sm text-[#171313] outline-none transition focus:border-[#6f1022]"
+                          placeholder="Expliquez brièvement votre demande..."
+                        />
+                      </label>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCancellingBookingId(null);
+                            setCancellationReason("");
+                            setChangeStatus(null);
+                          }}
+                          className="min-h-10 rounded-full border border-[#b88a3b]/35 px-3 text-xs font-semibold text-[#645c58] transition hover:border-[#6f1022]"
+                        >
+                          Retour
+                        </button>
+                        <button
+                          type="button"
+                          disabled={
+                            cancellationReason.trim().length < 3 ||
+                            status === "loading"
+                          }
+                          onClick={() => requestBookingCancellation(booking.id)}
+                          className="min-h-10 rounded-full bg-[#6f1022] px-3 text-xs font-semibold text-[#fffaf3] transition hover:bg-[#8a1730] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          Confirmer
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  {changeStatus?.bookingId === booking.id && (
+                    <p
+                      className={`mt-3 rounded-xl border px-3 py-2 text-xs font-semibold ${
+                        changeStatus.type === "error"
+                          ? "border-[#d14f72]/25 bg-white text-[#6f1022]"
+                          : "border-[#245447]/20 bg-[#f4fbf7] text-[#245447]"
+                      }`}
+                    >
+                      {changeStatus.message}
+                    </p>
+                  )}
+                  {!["cancel_requested", "reschedule_requested", "cancelled"].includes(
+                    booking.status,
+                  ) && (
+                    <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                      <button
+                        type="button"
+                        onClick={() => startReschedule(booking)}
+                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/35 bg-white px-3 text-xs font-semibold text-[#6f1022] transition hover:border-[#6f1022]"
+                      >
+                        <RefreshCw size={14} />
+                        Déplacer
+                      </button>
                       <button
                         type="button"
                         onClick={() => {
-                          setCancellingBookingId(null);
+                          setCancellingBookingId(booking.id);
                           setCancellationReason("");
                           setChangeStatus(null);
                         }}
-                        className="min-h-10 rounded-full border border-[#b88a3b]/35 px-3 text-xs font-semibold text-[#645c58] transition hover:border-[#6f1022]"
+                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/35 bg-white px-3 text-xs font-semibold text-[#6f1022] transition hover:border-[#6f1022]"
                       >
-                        Retour
-                      </button>
-                      <button
-                        type="button"
-                        disabled={
-                          cancellationReason.trim().length < 3 ||
-                          status === "loading"
-                        }
-                        onClick={() => requestBookingCancellation(booking.id)}
-                        className="min-h-10 rounded-full bg-[#6f1022] px-3 text-xs font-semibold text-[#fffaf3] transition hover:bg-[#8a1730] disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        Confirmer
+                        <XCircle size={14} />
+                        Annuler
                       </button>
                     </div>
-                  </div>
-                )}
-                {changeStatus?.bookingId === booking.id && (
-                  <p
-                    className={`mt-3 rounded-xl border px-3 py-2 text-xs font-semibold ${
-                      changeStatus.type === "error"
-                        ? "border-[#d14f72]/25 bg-white text-[#6f1022]"
-                        : "border-[#245447]/20 bg-[#f4fbf7] text-[#245447]"
-                    }`}
-                  >
-                    {changeStatus.message}
-                  </p>
-                )}
-                {!["cancel_requested", "reschedule_requested", "cancelled"].includes(
-                  booking.status,
-                ) && (
-                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => startReschedule(booking)}
-                      className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/35 bg-white px-3 text-xs font-semibold text-[#6f1022] transition hover:border-[#6f1022]"
+                  )}
+                  {booking.videoUrl && (
+                    <a
+                      href={booking.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#6f1022] px-4 text-sm font-semibold text-[#fffaf3] transition hover:scale-[1.02] hover:bg-[#8a1730]"
                     >
-                      <RefreshCw size={14} />
-                      Déplacer
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCancellingBookingId(booking.id);
-                        setCancellationReason("");
-                        setChangeStatus(null);
-                      }}
-                      className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/35 bg-white px-3 text-xs font-semibold text-[#6f1022] transition hover:border-[#6f1022]"
-                    >
-                      <XCircle size={14} />
-                      Annuler
-                    </button>
-                  </div>
-                )}
-                {booking.videoUrl && (
-                  <a
-                    href={booking.videoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#6f1022] px-4 text-sm font-semibold text-[#fffaf3] transition hover:scale-[1.02] hover:bg-[#8a1730]"
-                  >
-                    <Video size={16} />
-                    Rejoindre la visio
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-sm text-[#645c58]">
-            Aucune réservation pour ce compte.
-          </p>
-        )}
-      </section>
+                      <Video size={16} />
+                      Rejoindre la visio
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-sm text-[#645c58]">
+              {account ? "Aucune réservation pour ce compte." : "Après confirmation, votre cours apparaîtra ici."}
+            </p>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

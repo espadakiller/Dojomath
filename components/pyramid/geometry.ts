@@ -25,11 +25,11 @@ export function pyramidMesh() {
     tri.forEach((v, i) => vertices.push(...v, ...n, finish, light[i]));
   }
 
-  function frame(a: Triangle, b: Triangle, outside: number, inside: number) {
-    for (let i = 0; i < 3; i++) {
-      const j = (i + 1) % 3;
-      facet([a[i], a[j], b[j]], gold, [outside, outside, inside]);
-      facet([b[j], b[i], a[i]], gold, [inside, inside, outside]);
+  function frame(a: Point[], b: Point[], outside: number, inside: number, finish = gold) {
+    for (let i = 0; i < a.length; i++) {
+      const j = (i + 1) % a.length;
+      facet([a[i], a[j], b[j]], finish, [outside, outside, inside]);
+      facet([b[j], b[i], a[i]], finish, [inside, inside, outside]);
     }
   }
 
@@ -46,7 +46,7 @@ export function pyramidMesh() {
     }
 
     const leaf = well || level === 5;
-    const width = leaf ? (well ? 0.073 : 0.16) : 0.037;
+    const width = leaf ? (well ? 0.084 : 0.19) : 0.045;
     const rim = inset(width * 0.18, -width * 0.08);
     const edge = inset(width * 0.81, -width * 0.08);
     const inner = inset(width, 0);
@@ -62,7 +62,7 @@ export function pyramidMesh() {
       const wall = level >= 4 ? inner : inset(width + 0.019, 0.053);
       if (level < 4) frame(inner, wall, 0.78, 0.42);
       const glass = well && level === 1;
-      const tip = inset(1, glass ? 0.92 : 0.43)[0];
+      const tip = inset(1, glass ? 0.74 : 0.43)[0];
       for (let i = 0; i < 3; i++) {
         const panel: Triangle = [wall[i], wall[(i + 1) % 3], tip];
         if (glass) {
@@ -87,5 +87,25 @@ export function pyramidMesh() {
 
   const base: Point[] = [[-1, 0, 1], [1, 0, 1], [1, 0, -1], [-1, 0, -1]];
   base.forEach((p, i) => tile([[0, height, 0], p, base[(i + 1) % 4]], 0));
+
+  // The longer inscriptions sit inside the two lower triangles. The enamel
+  // follows exactly the slope of the square pyramid, including its gold bevel.
+  for (const x of [-0.49, 0.49]) {
+    function panel(inset: number, lift: number): Point[] {
+      function edge(y: number, side: number): Point {
+        const half = 0.46 - y / height - inset;
+        return [x + side * half, y, 1 - y / height + lift];
+      }
+      const high = 0.37 - inset, low = 0.092 + inset;
+      return [edge(high, -1), edge(low, -1), edge(low, 1), edge(high, 1)];
+    }
+    const edge = panel(0, 0.008), rim = panel(0.013, 0.021), inner = panel(0.024, 0.013);
+    frame(edge, rim, 0.56, 1.2, 3);
+    frame(rim, inner, 1.12, 0.45, 3);
+    const center: Point = [x, 0.231, 1 - 0.231 / height + 0.006];
+    for (let i = 0; i < inner.length; i++) {
+      facet([inner[i], inner[(i + 1) % inner.length], center], 4, [0.61, 0.78, 0.94]);
+    }
+  }
   return new Float32Array(vertices);
 }

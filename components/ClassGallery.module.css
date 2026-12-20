@@ -1,71 +1,48 @@
 .gallery {
   container-type: inline-size;
-  position: relative;
   min-width: 0;
-  display: flow-root;
   width: min(100%, 35rem);
   margin: auto;
 }
-
-.arch {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 55cqw;
-  overflow: clip;
-  mask-image: linear-gradient(black 74%, transparent);
-}
-
-.arch img, .track img {
-  flex: none;
-  width: 21.5cqw;
-  height: 14cqw;
-  object-fit: cover;
-  border-radius: 2.4cqw;
-  border: 1px solid #b88a3b55;
-}
-/* The strip and the photo share a centre at (50%, 52cqw). */
-.arch img {
-  position: absolute;
-  top: 2cqw;
-  left: 39.25%;
-  transform-origin: 50% 50cqw;
-}
-
-.photo {
-  position: relative;
-  width: 67%;
-  margin: 18.5cqw auto 0;
-  aspect-ratio: .94;
-  border-radius: 50% 50% 5cqw 5cqw / 47% 47% 5cqw 5cqw;
-  overflow: hidden;
-  border: 1px solid #b88a3b88;
-  box-shadow: 0 1.2rem 2.8rem #6f102228;
-}
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.45cqw solid #fffaf3;
-  border-radius: inherit;
-}
-.photo img { object-fit: cover; width: 100%; height: 100%; }
 .strip {
-  margin: 2cqw 5% 0;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent);
+  border-radius: 2.8cqw;
+  mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
 }
 .track {
   display: flex;
   gap: 2cqw;
   width: max-content;
 }
+.track img {
+  flex: none;
+  width: 23.5cqw;
+  height: 15.5cqw;
+  object-fit: cover;
+  border-radius: 2.8cqw;
+  border: 1px solid #b88a3b55;
+}
+.photo {
+  position: relative;
+  margin: 2cqw 0;
+  aspect-ratio: 1.48;
+  border-radius: 4.5cqw;
+  overflow: hidden;
+  border: 1px solid #b88a3b88;
+  box-shadow: 0 .85rem 2rem #6f10221a;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.25cqw solid #fffaf3;
+  border-radius: inherit;
+}
+.photo img { object-fit: cover; width: 100%; height: 100%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .arch img { animation: orbit 46s linear infinite; }
-  .track { animation: slide 38s linear infinite; }
-  @keyframes orbit {
-    to { transform: rotate(1turn); }
-  }
+  .track { animation: slide 38s linear infinite reverse; }
+  .strip:last-child .track { animation-direction: normal; animation-duration: 32s; }
   @keyframes slide {
     to { transform: translateX(calc(-50% - 1cqw)); }
   }
@@ -75,7 +52,7 @@
       animation-timeline: view();
     }
     @keyframes zoom {
-      from { transform: scale(1.16); }
+      from { transform: scale(1.13); }
       to { transform: scale(1); }
     }
   }

@@ -5,23 +5,23 @@ const photos = Array.from({ length: 10 }, (_, i) =>
   `/hero-rail/rail-${String(i + 1).padStart(2, "0")}.png`,
 );
 
+function PhotoStrip({ reverse = false }: { reverse?: boolean }) {
+  const sequence = reverse ? [...photos].reverse() : photos;
+  return (
+    <div className={styles.strip} aria-hidden="true">
+      <div className={styles.track}>
+        {[...sequence, ...sequence].map((src, index) => (
+          <Image key={index} src={src} alt="" width={180} height={128} quality={65} sizes="135px" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function ClassGallery() {
   return (
     <div className={styles.gallery}>
-      <div className={styles.arch} aria-hidden="true">
-        {photos.map((src, index) => (
-          <Image
-            key={src}
-            src={src}
-            alt=""
-            width={180}
-            height={128}
-            quality={65}
-            sizes="120px"
-            style={{ rotate: `${index * 360 / photos.length}deg` }}
-          />
-        ))}
-      </div>
+      <PhotoStrip />
       <div className={styles.photo}>
         <Image
           src="/hero.jpg"
@@ -29,16 +29,10 @@ export default function ClassGallery() {
           width={900}
           height={720}
           quality={72}
-          sizes="(max-width: 760px) 60vw, (max-width: 1320px) 29vw, 380px"
+          sizes="(max-width: 760px) 88vw, (max-width: 1320px) 41vw, 560px"
         />
       </div>
-      <div className={styles.strip} aria-hidden="true">
-        <div className={styles.track}>
-          {[...photos, ...photos].map((src, index) => (
-            <Image key={index} src={src} alt="" width={180} height={128} quality={65} sizes="120px" />
-          ))}
-        </div>
-      </div>
+      <PhotoStrip reverse />
     </div>
   );
 }

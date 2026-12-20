@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { faces as learningFaces } from "@/lib/learning";
 import { animatePyramid } from "./animate";
@@ -62,30 +62,15 @@ export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
           ))}
         </div>
       </div>
-      <div className={styles.stage} data-active={!!face}>
+      <div className={styles.stage} data-active={!!face} data-inlays={!!face && face.links.length < 4}>
         <canvas ref={canvas} aria-hidden="true" />
         <div className={styles.poster} aria-hidden="true" />
-        {!face && (
-          <>
-            {[0, 1].map(index => (
-              <button
-                key={index}
-                type="button"
-                aria-label={`Face ${faces[index].title}`}
-                tabIndex={-1}
-                className={styles.surface}
-                onClick={() => select(index)}
-              />
-            ))}
-          </>
-        )}
         <div id="parcours" ref={links} aria-live="polite">
           {face && (
             <div className={styles.choices} key={face.title} data-count={face.links.length} role="group" aria-label={face.title}>
               {face.links.map(({ href, label }) => (
                 <Link key={href} href={href} aria-label={label}>
                   {face.title === "Collège" ? <span>{label[0]}<sup>e</sup></span> : label}
-                  <ArrowUpRight aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -93,7 +78,7 @@ export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
         </div>
         {face && (
           <button type="button" className={styles.reset} onClick={reset} title="Vue d’ensemble" aria-label="Vue d’ensemble">
-            <RotateCcw size={19} />
+            <RotateCcw size={17} /> <span>Vue d’ensemble</span>
           </button>
         )}
       </div>
