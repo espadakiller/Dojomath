@@ -33,6 +33,7 @@ export default function EquationResourcePage() {
 
         <aside className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-[#6f1022]" aria-label="Pour continuer">
           <Link href="/ressources/calcul-fractions" className="underline underline-offset-4">Revoir le calcul des fractions</Link>
+          <Link href="/cours/4e" className="underline underline-offset-4">Calcul littéral en 4e</Link>
           <Link href="/cours-maths-college-en-ligne" className="underline underline-offset-4">Découvrir les cours au collège</Link>
         </aside>
         <section className="mt-8 rounded-[2rem] bg-[#6f1022] p-8 text-center text-[#fffaf3] md:p-10">

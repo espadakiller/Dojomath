@@ -25,7 +25,7 @@ async function getCourse({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const { slug, label, intro } = await getCourse(props);
   if (!chapters[slug]?.length) return upcomingMetadata(label, `/cours/${slug}`);
-  return pageMetadata(`Cours de maths en ${label} et exercices PDF gratuits`, intro, `/cours/${slug}`);
+  return pageMetadata(`Maths ${label} · Cours et exercices gratuits à télécharger en PDF`, intro, `/cours/${slug}`);
 }
 
 export default async function LevelPage(props: Props) {
@@ -42,7 +42,7 @@ export default async function LevelPage(props: Props) {
       <section className="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-[#6f1022]/20 pt-9">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Cours particulier en visio</h2>
-          <p className="mt-2 text-[#55453f]">30 € pour 1 h avec un enseignant · Sans engagement</p>
+          <p className="mt-2 text-[#55453f]">30 € pour 1 h avec un enseignant · <Link className="font-semibold underline" href="/tarifs">Comparer les tarifs</Link></p>
         </div>
         <Link className="inline-flex items-center gap-3 rounded-full bg-[#6f1022] px-6 py-4 font-semibold text-white" href={`/reservation?niveau=${course.slug}`}>
           Voir les créneaux <ArrowRight size={18} />

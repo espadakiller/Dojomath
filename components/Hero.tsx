@@ -14,14 +14,14 @@ export default function Hero() {
           <span><em>enfin claires.</em></span>
         </h1>
         <p className={styles.lead}>
-          De la 6e à la 3e, je reprends ce qui bloque avec votre enfant. Puis il résout un exercice seul pour vérifier qu’il a compris.
+          De la 6e à la 3e, je reprends avec votre enfant une difficulté précise en cours individuel. Il apprend à expliquer sa démarche et à refaire le calcul seul.
         </p>
         <div className={styles.actions}>
           <Link href="/reservation?plan=liberte">Voir les créneaux <ArrowRight size={20} /></Link>
-          <Link href="/contact">Poser une question</Link>
+          <Link href="#revisions">Réviser gratuitement</Link>
         </div>
-        <p className={styles.price}><strong>30 € pour 1 h</strong> · En individuel, sans engagement</p>
-        <Link href="/cours" className={styles.explore}>Tous les cours <ArrowUpRight size={16} /></Link>
+        <p className={styles.price}><strong>30 € pour 1 h</strong> · Sans engagement · <Link href="/tarifs" className="underline underline-offset-4">Tarifs</Link></p>
+        <Link href="/contact" className={styles.explore}>Poser une question <ArrowUpRight size={16} /></Link>
       </div>
       <Pyramid faces={faces} />
     </section>

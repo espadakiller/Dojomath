@@ -23,6 +23,22 @@ function load(filename) {
 
 const { pageMetadata } = load("lib/metadata.ts");
 const { publicPages, siteConfig } = load("lib/site.ts");
+const { guides, revisionSeason } = load("lib/revisions.ts");
+const { chapters } = load("lib/chapters.ts");
+assert.equal(revisionSeason(new Date("2027-01-03T22:59Z")), "Avant la reprise du 4 janvier");
+assert.equal(revisionSeason(new Date("2027-01-03T23:00Z")), "Reprendre le rythme en janvier");
+assert.equal(revisionSeason(new Date("2027-03-01T10:00Z")), "Révisions au collège");
+for (const guide of guides) {
+  const href = `/ressources/${guide.slug}`;
+  assert.ok(publicPages.includes(href));
+  assert.ok(fs.existsSync(`app${href}/page.tsx`));
+  assert.ok(fs.existsSync(`public/partage/${guide.slug}.png`));
+  for (const id of guide.documents) {
+    const file = `/fiches/${guide.grade}/${id}.pdf`;
+    assert.ok(chapters[guide.grade].some(ch => ch.documents.some(doc => doc.href === file)));
+    assert.ok(fs.existsSync(`public${file}`));
+  }
+}
 for (const page of publicPages) {
   const data = pageMetadata("Titre de la page", "Description propre à cette page", page);
   const url = new URL(page || "/", siteConfig.url).toString();
@@ -36,6 +52,10 @@ for (const page of publicPages) {
 const sitemap = load("app/sitemap.ts").default();
 assert.equal(new Set(sitemap.map(item => item.url)).size, publicPages.length);
 assert.ok(sitemap.some(item => item.url.endsWith("/ressources/calcul-fractions")));
+for (const url of ["/tarifs", "/cours/4e", "/cours/6e"]) {
+  assert.ok(sitemap.some(item => item.url === siteConfig.url + url));
+}
+assert.ok(!sitemap.some(item => /\?|\/annales\/|\/cours\/(?!4e$|6e$)/.test(item.url)));
 assert.ok(!sitemap.some(item => /\/(admin|api|paiement)(\/|$)/.test(item.url)));
 assert.ok(sitemap.every(item => item.lastModified === undefined));
 const robots = load("app/robots.ts").default();

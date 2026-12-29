@@ -1,3 +1,4 @@
+import { guides } from "@/lib/revisions";
 import { chapters } from "@/lib/chapters";
 import { courses } from "@/lib/learning";
 
@@ -31,7 +32,7 @@ export const publicPages = [
   "/remise-a-niveau-maths",
   "/ressources",
   "/ressources/equations-premier-degre",
-  "/ressources/calcul-fractions",
+  ...guides.map(({ slug }) => `/ressources/${slug}`),
   "/mentions-legales",
   "/confidentialite",
   "/conditions-generales-de-vente",

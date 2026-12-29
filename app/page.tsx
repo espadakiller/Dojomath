@@ -4,15 +4,18 @@ import { ArrowUpRight } from "lucide-react";
 import ClassGallery from "@/components/ClassGallery";
 import styles from "./page.module.css";
 import FAQ from "@/components/FAQ";
+import RevisionShelf from "@/components/RevisionShelf";
 import Hero from "@/components/Hero";
 import PremiumButton from "@/components/PremiumButton";
 import PricingCard from "@/components/PricingCard";
 import SectionTitle from "@/components/SectionTitle";
 import { pricingPlans } from "@/lib/pricing";
 
+export const revalidate = 21600;
+
 export const metadata = pageMetadata(
-  "Cours particuliers de maths en ligne",
-  "Cours individuels de mathématiques en visio, de la 6e à la 3e, avec un enseignant certifié. Une séance de 1 h à 30 € sans engagement.",
+  "Cours de maths en ligne au collège avec un prof certifié",
+  "De la 6e à la 3e, travaillez un chapitre en visio avec un professeur certifié. 30 € pour 1 h sans engagement. Fiches et exercices corrigés gratuits.",
   "/",
 );
 
@@ -20,6 +23,7 @@ export default function HomePage() {
   return (
     <main className={styles.home}>
       <Hero />
+      <RevisionShelf />
 
       <section className={styles.teacher}>
         <ClassGallery />
@@ -40,7 +44,7 @@ export default function HomePage() {
               <PricingCard key={plan.id} title={plan.title} price={plan.price} description={plan.description} features={[...plan.features]} ctaLabel="Voir les créneaux" link={`/reservation?plan=${plan.id}`} badge={plan.badge} highlighted={"highlighted" in plan ? plan.highlighted : false} />
             ))}
           </div>
-          <p className="mt-6 text-center text-sm text-[#645c58]">Avant tout paiement, consultez les <Link className="font-semibold text-[#6f1022] underline" href="/conditions-generales-de-vente">conditions générales de vente</Link>.</p>
+          <p className="mt-6 text-center text-sm text-[#645c58]"><Link href="/tarifs" className="font-semibold text-[#6f1022] underline">Comparer les tarifs des cours</Link> · Consultez les <Link className="font-semibold text-[#6f1022] underline" href="/conditions-generales-de-vente">conditions générales de vente</Link>.</p>
         </div>
       </section>
 

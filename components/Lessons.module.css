@@ -306,3 +306,7 @@
   .seal { top: 24%; width: 12%; }
   .ready a { padding-inline: .7rem; }
 }
+
+.focus { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 1.5rem .3rem -1rem; }
+.focus a { display: inline-flex; align-items: center; gap: .4rem; color: #6f1022; font-weight: 600; text-decoration: underline; text-underline-offset: .25rem; }
+.focus svg { flex: none; }

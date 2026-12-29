@@ -4,7 +4,7 @@ import { courses, faces } from "@/lib/learning";
 import { chapters } from "@/lib/chapters";
 import styles from "./Lessons.module.css";
 
-export default function LessonHeader({ level, resources = false }: { level?: string; resources?: boolean }) {
+export default function LessonHeader({ level }: { level?: string }) {
   const units = level ? chapters[level] : undefined;
   const count = units?.reduce((total, chapter) => total + chapter.documents.length, 0);
   return (
@@ -14,7 +14,7 @@ export default function LessonHeader({ level, resources = false }: { level?: str
         <p className={styles.kicker}><BookOpen size={17} /> Collège</p>
         <h1 className={level ? styles.gradeTitle : undefined}>
           {level ? <>Maths en <em>{level[0]}<sup>e</sup></em></>
-            : resources ? <>Fiches <em>de maths</em></> : <>Choisis <em>ta classe</em></>}
+            : <>Choisis <em>ta classe</em></>}
         </h1>
         <p className={styles.description}>
           {units ? `${units.length} chapitres et ${count} PDF à lire ou à télécharger sans compte.`
@@ -30,7 +30,15 @@ export default function LessonHeader({ level, resources = false }: { level?: str
           ))}
         </nav>
       </header>
-      {!level && !resources && (
+      {level && (
+        <nav className={styles.focus} aria-label="Fiches méthode">
+          <Link href={level === "4e" ? "/ressources/theoreme-pythagore-4e" : "/ressources/fractions-6e"}>
+            {level === "4e" ? "Pythagore en 4e" : "Les fractions en 6e"} · Exercices corrigés <ArrowUpRight size={16} />
+          </Link>
+          <Link href="/ressources/calcul-fractions">Additionner des fractions <ArrowUpRight size={16} /></Link>
+        </nav>
+      )}
+      {!level && (
         <nav className={styles.pathways} aria-label="Autres parcours">
           {faces.filter(face => face.title !== "Collège").map(({ title, links }) => (
             <section key={title} id={title === "Annales" ? "annales" : undefined}>
