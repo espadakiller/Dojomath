@@ -17,7 +17,6 @@ export default async function ReservationPage({
 }) {
   const { plan, niveau } = await searchParams;
   const course = courses.find(item => item.slug === niveau);
-  const initialLevel = course?.group === "Supérieur" ? "Supérieur" : course?.label;
   const initialPlan = pricingPlans.find(item => item.id === plan)?.id ?? "liberte";
   const days = getBookingDays();
   const records = await readBookings().catch(() => null);
@@ -45,7 +44,7 @@ export default async function ReservationPage({
             <p><strong>Horaires de Paris.</strong> Le créneau reste disponible pour les autres élèves jusqu’à votre confirmation. <Link className="font-semibold underline underline-offset-2" href="/conditions-generales-de-vente">Conditions de vente</Link></p>
           </div>
         </header>
-        <BookingEmbed key={`${initialPlan}-${course?.slug ?? ""}`} initialPlan={initialPlan} initialLevel={initialLevel} initialTopic={course?.group === "Supérieur" ? course.label : ""} days={days} availability={availability} />
+        <BookingEmbed key={`${initialPlan}-${course?.slug ?? ""}`} initialPlan={initialPlan} initialLevel={course?.label} days={days} availability={availability} />
 
         <section className="mt-10 grid gap-5 lg:grid-cols-2">
           <div className="glass rounded-[2rem] p-6 md:p-8">

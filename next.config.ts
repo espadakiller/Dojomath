@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  // Keep old bookmarks usable while only the collège library is published.
+  async redirects() {
+    return [
+      { source: "/annales/:path*", destination: "/ressources", permanent: false },
+      { source: "/cours/:niveau(seconde|premiere|terminale|analyse|algebre|probabilites)", destination: "/cours", permanent: false },
+      { source: "/cours-maths-lycee-en-ligne", destination: "/cours", permanent: false },
+      { source: "/preparation-bac-maths", destination: "/cours", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

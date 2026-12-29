@@ -1,18 +1,15 @@
 import { pageMetadata } from "@/lib/metadata";
-import { faces } from "@/lib/learning";
+import LessonHeader from "@/components/LessonHeader";
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Calculator, GraduationCap, RefreshCcw, Target } from "lucide-react";
+import { ArrowRight, Calculator, RefreshCcw, Target } from "lucide-react";
 
 import CourseCard from "@/components/CourseCard";
-import SectionTitle from "@/components/SectionTitle";
 
-export const metadata = pageMetadata("Cours de mathématiques en ligne", "Découvrez les cours individuels DojoMath pour le collège, le lycée, le brevet, le bac et la remise à niveau.", "/cours");
+export const metadata = pageMetadata("Cours de maths au collège de la 6e à la 3e", "Choisis ta classe pour réviser les maths gratuitement. Retrouve les cours et exercices en PDF en 6e et en 4e et un exercice corrigé pour chaque niveau.", "/cours");
 
 const offers = [
-  { href: "/cours-maths-college-en-ligne", icon: Calculator, title: "Collège", description: "6e à 3e : calcul, fractions, équations, fonctions, géométrie et brevet." },
-  { href: "/cours-maths-lycee-en-ligne", icon: GraduationCap, title: "Lycée", description: "Seconde, spécialité maths, options complémentaires et expertes." },
-  { href: "/preparation-brevet-maths", icon: Target, title: "Préparation brevet", description: "Diagnostic, exercices types, annales et méthode de rédaction." },
-  { href: "/preparation-bac-maths", icon: BookOpenCheck, title: "Préparation bac", description: "Automatismes, méthodes et entraînement sur les attendus de l’épreuve." },
+  { href: "/cours-maths-college-en-ligne", icon: Calculator, title: "Collège", description: "Travailler le calcul, les fractions, les équations et la géométrie de la 6e à la 3e." },
+  { href: "/preparation-brevet-maths", icon: Target, title: "Préparation brevet", description: "Apprendre à gérer son temps, résoudre les exercices types et rédiger ses réponses." },
   { href: "/remise-a-niveau-maths", icon: RefreshCcw, title: "Remise à niveau", description: "Reprendre les bases par étapes, sans jugement et selon un objectif concret." },
 ];
 
@@ -24,26 +21,15 @@ const promises = [
 
 export default function CoursPage() {
   return (
-    <main className="px-5 pb-24 pt-36">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle level="h1" label="Cours" title="Choisissez votre parcours" description="Retrouvez un exercice corrigé pour chaque niveau et des sujets pour préparer le brevet ou le bac." />
-
-        <nav className="mb-12 grid gap-6 border-y border-[#6f1022]/20 py-8 sm:grid-cols-2 lg:grid-cols-4" aria-label="Parcours par niveau">
-          {faces.map(face => (
-            <div key={face.title}>
-              <h2 className="text-xl font-semibold">{face.title}</h2>
-              <div className="mt-2 flex flex-wrap gap-x-4 text-[#6f1022]">
-                {face.links.map(link => (
-                  <Link key={link.href} href={link.href} className="py-2 font-semibold underline underline-offset-4">{link.label}</Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </nav>
-
+    <main className="px-4 pb-24 pt-24 sm:px-6 md:pt-32">
+      <div className="mx-auto max-w-6xl">
+        <LessonHeader />
+        <div className="mt-14 mb-7 border-t border-[#6f1022]/20 pt-9">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Cours particuliers en visio</h2>
+          <p className="mt-3 text-[#55453f]">30 € pour 1 h avec un enseignant · <Link href="/tarifs" className="font-semibold text-[#6f1022] underline underline-offset-4">Voir les tarifs</Link></p>
+        </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {offers.map((offer) => <CourseCard key={offer.href} {...offer} />)}
-          <CourseCard href="/ressources/equations-premier-degre" icon={BookOpenCheck} title="Tester la méthode" description="Consultez gratuitement un exemple de fiche avec exercice corrigé." />
         </div>
 
         <section className="mt-20 rounded-[2rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-7 shadow-xl shadow-[#6f1022]/8 md:p-10">

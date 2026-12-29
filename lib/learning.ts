@@ -1,7 +1,7 @@
-export const courses = [
+const catalog = [
   {
     group: "Collège", slug: "6e", label: "6e",
-    intro: "Passer d’un dessin à une fraction, comparer des décimaux et choisir la bonne opération dans un problème.",
+    intro: "Révise les nombres entiers, les fractions, les décimaux, le calcul mental et la géométrie avec les cours et exercices gratuits de 6e.",
     question: "Lina a lu les trois quarts d’un livre de 120 pages. Combien de pages lui reste-t-il à lire ?",
     answer: "Un quart du livre représente 120 ÷ 4 = 30 pages. Après en avoir lu trois quarts, il reste un quart, soit 30 pages.",
   },
@@ -13,7 +13,7 @@ export const courses = [
   },
   {
     group: "Collège", slug: "4e", label: "4e",
-    intro: "Mettre un problème en équation, utiliser les puissances et savoir quand appliquer le théorème de Pythagore.",
+    intro: "Révise les nombres relatifs, le théorème de Pythagore, le calcul littéral et les volumes avec les cours et exercices gratuits de 4e.",
     question: "Un rectangle mesure 6 cm sur 8 cm. Quelle est la longueur de sa diagonale ?",
     answer: "La diagonale est l’hypoténuse d’un triangle rectangle. Son carré vaut 6² + 8² = 100. Elle mesure donc 10 cm.",
   },
@@ -61,6 +61,8 @@ export const courses = [
   },
 ] as const;
 
+export const courses = catalog.filter(course => course.group === "Collège");
+
 export const exams = [
   {
     slug: "brevet", label: "Brevet",
@@ -81,11 +83,3 @@ export const exams = [
     ],
   },
 ] as const;
-
-export const faces = (["Collège", "Lycée", "Annales", "Supérieur"] as const).map(title => ({
-  title,
-  links: title === "Annales"
-    ? exams.map(({ label, slug }) => ({ label, href: `/annales/${slug}` }))
-    : courses.filter(course => course.group === title)
-      .map(({ label, slug }) => ({ label, href: `/cours/${slug}` })),
-}));

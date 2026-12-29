@@ -1,11 +1,11 @@
-import { courses, exams } from "@/lib/learning";
+import { courses } from "@/lib/learning";
 
 export const siteConfig = {
   name: "DojoMath",
   url: "https://www.domaths.fr",
   locale: "fr_FR",
   description:
-    "Cours particuliers de mathématiques en visio, du collège au supérieur, avec un enseignant certifié.",
+    "Cours particuliers de mathématiques en visio, de la 6e à la 3e, avec un enseignant certifié.",
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "dojomath.contact@gmail.com",
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME ?? "DojoMath",
@@ -22,14 +22,11 @@ export const publicPages = [
   "",
   "/cours",
   ...courses.map(({ slug }) => `/cours/${slug}`),
-  ...exams.map(({ slug }) => `/annales/${slug}`),
   "/tarifs",
   "/reservation",
   "/contact",
   "/cours-maths-college-en-ligne",
-  "/cours-maths-lycee-en-ligne",
   "/preparation-brevet-maths",
-  "/preparation-bac-maths",
   "/remise-a-niveau-maths",
   "/ressources",
   "/ressources/equations-premier-degre",

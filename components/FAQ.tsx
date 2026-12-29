@@ -26,7 +26,7 @@ const questions = [
   },
   {
     q: "Quels niveaux sont acceptés ?",
-    a: "Collège, lycée, préparation au brevet ou au bac, remise à niveau et premières années du supérieur, selon le besoin de l’élève.",
+    a: "Les cours s’adressent aux collégiens, de la 6e à la 3e, pour travailler un chapitre, reprendre les bases ou préparer le brevet.",
   },
 ];
 

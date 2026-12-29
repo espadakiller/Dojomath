@@ -4,7 +4,7 @@ import Logo from "@/components/Logo";
 import { siteConfig } from "@/lib/site";
 
 const mainLinks = [
-  { href: "/cours", label: "Cours" },
+  { href: "/cours", label: "Cours par niveau" },
   { href: "/tarifs", label: "Tarifs" },
   { href: "/ressources", label: "Exercices corrigés gratuits" },
   { href: "/reservation", label: "Réservation" },
@@ -24,8 +24,7 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-md leading-7 text-[#645c58]">
-            Cours individuels de mathématiques en visio, du collège au
-            supérieur, assurés par un enseignant certifié.
+            Cours individuels de mathématiques en visio, de la 6e à la 3e, assurés par un enseignant certifié.
           </p>
           <p className="mt-3 text-sm font-semibold text-[#6f1022]">
             Paiement traité par Stripe · Réservation sécurisée
@@ -44,7 +43,6 @@ export default function Footer() {
               </Link>
             ))}
             <Link href="/cours-maths-college-en-ligne" className="hover:text-[#6f1022]">Cours de maths au collège</Link>
-            <Link href="/cours-maths-lycee-en-ligne" className="hover:text-[#6f1022]">Cours de maths au lycée</Link>
           </div>
         </div>
 

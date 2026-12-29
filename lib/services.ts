@@ -9,7 +9,7 @@ export type ServiceContent = {
   faqs: Array<{ question: string; answer: string }>;
 };
 
-export const services: ServiceContent[] = [
+const catalog: ServiceContent[] = [
   {
     slug: "cours-maths-college-en-ligne",
     eyebrow: "Collège",
@@ -81,7 +81,7 @@ export const services: ServiceContent[] = [
     ],
     faqs: [
       { question: "Quand commencer ?", answer: "Quelques semaines permettent un travail plus progressif, mais une séance ponctuelle peut déjà clarifier les priorités." },
-      { question: "Travaillez-vous avec des annales ?", answer: "Oui, les exercices types et annales servent à appliquer la méthode dans les conditions de l’examen." },
+      { question: "Comment se préparer au brevet ?", answer: "Nous travaillons des exercices types en temps limité, puis nous reprenons ensemble le raisonnement et la rédaction." },
     ],
   },
   {
@@ -115,7 +115,7 @@ export const services: ServiceContent[] = [
     description:
       "Un parcours progressif pour reprendre les bases sans jugement et reconstruire une méthode de travail durable.",
     audience:
-      "Collégiens, lycéens, étudiants ou adultes qui reprennent les mathématiques après une période difficile ou une interruption.",
+      "Élèves qui reprennent les mathématiques après une période difficile ou une interruption.",
     goals: [
       "Repérer les prérequis réellement manquants",
       "Reprendre le calcul, les fractions et les équations",
@@ -134,6 +134,10 @@ export const services: ServiceContent[] = [
     ],
   },
 ];
+
+export const services = catalog.filter(({ slug }) =>
+  slug !== "cours-maths-lycee-en-ligne" && slug !== "preparation-bac-maths"
+);
 
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);

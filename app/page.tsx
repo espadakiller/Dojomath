@@ -12,7 +12,7 @@ import { pricingPlans } from "@/lib/pricing";
 
 export const metadata = pageMetadata(
   "Cours particuliers de maths en ligne",
-  "Cours individuels de mathématiques en visio, du collège au supérieur, avec un enseignant certifié. Une séance de 1 h à 30 € sans engagement.",
+  "Cours individuels de mathématiques en visio, de la 6e à la 3e, avec un enseignant certifié. Une séance de 1 h à 30 € sans engagement.",
   "/",
 );
 

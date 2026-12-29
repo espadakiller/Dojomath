@@ -34,10 +34,6 @@ const levels = [
   "5e",
   "4e",
   "3e",
-  "Seconde",
-  "Première",
-  "Terminale",
-  "Supérieur",
   "Remise à niveau",
 ];
 
@@ -932,7 +928,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               value={topic}
               onChange={(event) => setTopic(event.target.value)}
               className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
-              placeholder="Contrôle, chapitre, brevet, bac..."
+              placeholder="Contrôle, chapitre, brevet..."
             />
           </label>
 

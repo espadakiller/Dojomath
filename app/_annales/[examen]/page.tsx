@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { exams } from "@/lib/learning";
 import { pageMetadata } from "@/lib/metadata";
 
+// Page conservée hors des routes publiques pendant la pause des annales.
 type Props = { params: Promise<{ examen: string }> };
 
 export function generateStaticParams() {

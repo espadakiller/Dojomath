@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
           Cours particuliers de maths en ligne
         </div>
         <div style={{ display: "flex", marginTop: 36, fontSize: 30, color: "#5f514b" }}>
-          Collège · Lycée · Supérieur · Enseignant certifié
+          Collège · De la 6e à la 3e · Enseignant certifié
         </div>
       </div>
     ),
