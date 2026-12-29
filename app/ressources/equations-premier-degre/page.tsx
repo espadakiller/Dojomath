@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-export const metadata = pageMetadata("Résoudre une équation du premier degré - fiche méthode", "Une fiche méthode gratuite avec exemple et exercices corrigés pour résoudre une équation du premier degré.", "/ressources/equations-premier-degre");
+export const metadata = pageMetadata("Résoudre une équation du premier degré - fiche méthode", "Une fiche méthode gratuite avec un exemple guidé pour résoudre une équation du premier degré.", "/ressources/equations-premier-degre");
 
 export default function EquationResourcePage() {
   return (
@@ -29,22 +29,6 @@ export default function EquationResourcePage() {
             <p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={19} /> Vérification</p>
             <p className="mt-2">3 × 5 + 5 = 15 + 5 = 20. La solution est correcte.</p>
           </div>
-        </section>
-
-        <section className="mt-8 rounded-[2rem] border border-[#b88a3b]/25 bg-[#fffaf3] p-7 md:p-10">
-          <h2 className="text-3xl font-semibold tracking-[-0.04em]">À toi de jouer</h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-            {["2x + 7 = 19", "5x − 4 = 21", "4x + 3 = 2x + 13"].map((exercise, index) => (
-              <li key={exercise} className="rounded-2xl border border-[#b88a3b]/25 bg-[#fffaf6] p-5">
-                <span className="text-sm font-semibold text-[#6f1022]">Exercice {index + 1}</span>
-                <p className="mt-3 font-mono text-lg font-semibold">{exercise}</p>
-              </li>
-            ))}
-          </ol>
-          <details className="mt-6 rounded-2xl border border-[#b88a3b]/25 bg-[#fffaf6] p-5">
-            <summary className="cursor-pointer font-semibold text-[#6f1022]">Afficher les réponses</summary>
-            <p className="mt-4 leading-7 text-[#645c58]">1. x = 6 · 2. x = 5 · 3. x = 5. Pense à remplacer x dans l’équation de départ pour vérifier.</p>
-          </details>
         </section>
 
         <aside className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-[#6f1022]" aria-label="Pour continuer">

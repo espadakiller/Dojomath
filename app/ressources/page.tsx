@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
 );
 
 const resources = [
-  { href: "/ressources/equations-premier-degre", title: "Résoudre une équation du premier degré", topic: "Équations", text: "Isoler l’inconnue, vérifier la solution et s’entraîner sur trois équations corrigées." },
+  { href: "/ressources/equations-premier-degre", title: "Résoudre une équation du premier degré", topic: "Équations", text: "Isoler l’inconnue étape par étape et vérifier la solution dans l’équation de départ." },
   { href: "/ressources/calcul-fractions", title: "Additionner et soustraire des fractions", topic: "Fractions", text: "Trouver un dénominateur commun, simplifier et comprendre les erreurs fréquentes." },
 ];
 
@@ -29,7 +29,7 @@ export default function ResourcesPage() {
               <p className="flex items-center gap-2 text-sm font-semibold text-[#6f1022]"><BookOpen size={18} aria-hidden="true" />{resource.topic}</p>
               <h3 className="mt-4 text-2xl font-semibold leading-snug"><Link href={resource.href} className="hover:underline">{resource.title}</Link></h3>
               <p className="mb-6 mt-3 leading-7 text-[#554c47]">{resource.text}</p>
-              <Link href={resource.href} className="mt-auto inline-flex items-center gap-2 self-start font-semibold text-[#6f1022]">Lire la fiche et les corrections <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link href={resource.href} className="mt-auto inline-flex items-center gap-2 self-start font-semibold text-[#6f1022]">Lire la fiche <ArrowRight size={17} aria-hidden="true" /></Link>
             </article>
           ))}
         </section>

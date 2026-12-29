@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, Download, Search } from "lucide-react";
+import { ArrowUpRight, Bookmark, ChevronDown, Download, Search } from "lucide-react";
 import type { Chapter } from "@/lib/chapters";
+import LessonDiagram from "./LessonDiagram";
 import styles from "./Lessons.module.css";
 
 function normalize(text: string) {
@@ -36,7 +37,7 @@ export default function ChapterList({ chapters }: { chapters: Chapter[] }) {
           Aucun document trouvé. <button onClick={() => setQuery("")}>Afficher tous les chapitres</button>
         </div>
       )}
-      {items.map(({ index, title, lesson, example, documents }) => (
+      {items.map(({ index, title, method, lesson, diagram, formula, example, caution, documents }) => (
         <details className={styles.chapter} key={title + term} open={!!term || index === 0}>
           <summary>
             <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
@@ -46,9 +47,15 @@ export default function ChapterList({ chapters }: { chapters: Chapter[] }) {
           </summary>
           <div className={styles.body}>
             <div className={styles.note}>
-              <h3>À retenir</h3>
+              <p className={styles.kicker}><Bookmark size={15} aria-hidden="true" /> À retenir</p>
+              <h3>{method}</h3>
               <p>{lesson}</p>
-              <p className={styles.example}>{example}</p>
+              <figure className={styles.example}>
+                {diagram && <LessonDiagram diagram={diagram} />}
+                <figcaption>{formula}</figcaption>
+              </figure>
+              <p>{example}</p>
+              <p className={styles.caution}><strong>À surveiller</strong> {caution}</p>
             </div>
             <ul className={styles.files}>
               {documents.map(({ title, href, pages, kind }) => (

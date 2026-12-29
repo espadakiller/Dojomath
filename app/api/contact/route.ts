@@ -63,6 +63,17 @@ export async function POST(request: Request) {
     return jsonError("L'adresse email est invalide.", 400);
   }
 
+  // This campaign copies the site's own advert. Match the destination or
+  // the repeated advert from the two observed domains, not all parents' URLs.
+  const content = message.normalize("NFKC").replace(/\s+/g, " ").toLowerCase();
+  const campaignLink = /(?:^|[\s/:.])drshare\.online\/fr\/edu\/domaths\b/.test(content);
+  const campaignText = /@(?:probox|lemail)\.my\.id$/i.test(email)
+    && content.includes("des cours particuliers de maths en visio du collège au supérieur")
+    && content.includes("le déroulé des séances");
+  if (campaignLink || campaignText) {
+    return Response.json({ ok: true, sent: true });
+  }
+
   const text = [
     `Nom : ${name}`,
     `Email : ${email}`,

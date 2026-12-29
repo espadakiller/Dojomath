@@ -1,3 +1,4 @@
+import { chapters } from "@/lib/chapters";
 import { courses } from "@/lib/learning";
 
 export const siteConfig = {
@@ -21,7 +22,7 @@ export const siteConfig = {
 export const publicPages = [
   "",
   "/cours",
-  ...courses.map(({ slug }) => `/cours/${slug}`),
+  ...courses.filter(({ slug }) => chapters[slug]?.length).map(({ slug }) => `/cours/${slug}`),
   "/tarifs",
   "/reservation",
   "/contact",

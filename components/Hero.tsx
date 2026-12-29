@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
-import { courses } from "@/lib/learning";
+import { faces } from "@/lib/learning";
 import Pyramid from "./pyramid/Pyramid";
 import styles from "./Hero.module.css";
 
@@ -23,7 +23,7 @@ export default function Hero() {
         <p className={styles.price}><strong>30 € pour 1 h</strong> · En individuel, sans engagement</p>
         <Link href="/cours" className={styles.explore}>Tous les cours <ArrowUpRight size={16} /></Link>
       </div>
-      <Pyramid levels={courses.map(({ label, slug }) => ({ label, href: `/cours/${slug}` }))} />
+      <Pyramid faces={faces} />
     </section>
   );
 }

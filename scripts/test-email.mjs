@@ -65,6 +65,36 @@ assert.equal(sent.at(-1).reply_to, "dojomath.contact@gmail.com");
 env.TEACHER_EMAIL = savedTeacher;
 env.CONTACT_TO_EMAIL = savedContact;
 
+// Exercise the public contact form with a simulated delivery provider.
+const contact = load("app/api/contact/route.ts", {
+  "@/lib/email": email,
+  "@/lib/security": {
+    assertSameOrigin: () => null,
+    rateLimit: async () => null,
+    readJsonBody: async data => ({ ok: true, data }),
+    asBoundedText: value => value,
+    normalizeEmail: value => value,
+    isValidEmail: () => true,
+  },
+});
+const count = sent.length;
+const ad = "Des cours particuliers de maths en visio du collège au supérieur. Le déroulé des séances";
+for (const data of [
+  { email: account.email, message: "Annonce https://drshare.online/fr/edu/domaths" },
+  { email: "example@probox.my.id", message: ad },
+  { email: "example@lemail.my.id", message: ad },
+]) {
+  assert.equal((await contact.POST({ name: "Test", ...data })).status, 200);
+}
+assert.equal(sent.length, count);
+for (const address of [account.email, "example@lemail.my.id"]) {
+  assert.equal((await contact.POST({
+    name: "Parent", email: address, message: "Bonjour, proposez-vous des cours en visio ? https://example.invalid",
+  })).status, 200);
+  assert.equal(sent.at(-1).reply_to, address);
+}
+assert.equal(sent.length, count + 2);
+
 // Exercise the signup handler without creating accounts or sending real emails.
 let existing = false;
 const route = load("app/api/accounts/route.ts", {

@@ -57,9 +57,6 @@
   pointer-events: none;
 }
 .caption {
-  width: 92%;
-  cursor: pointer;
-  min-height: 36px;
   display: flex;
   align-items: center;
   gap: 1.2em;
@@ -76,25 +73,23 @@
   height: 1px;
   background: linear-gradient(90deg, transparent, #b0804f);
 }
-.caption svg { margin-left: -.8em; }
 .caption::after { transform: rotate(180deg); }
 .controls {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.controls a {
+.controls button {
   position: relative;
-  flex: 1;
-  text-align: center;
+  flex: auto;
   min-height: 48px;
   padding: .6rem 0;
-  font-size: clamp(1.15rem, 4.5cqw, 1.65rem);
+  font-size: clamp(.875rem, 4.1cqw, 1.4rem);
   font-weight: 580;
   letter-spacing: -.035em;
   cursor: pointer;
 }
-.controls a + a::before {
+.controls button + button::before {
   content: "";
   position: absolute;
   top: calc(50% - 2px);
@@ -104,7 +99,7 @@
   background: #b58a54;
   transform: rotate(45deg);
 }
-.controls a::after {
+.controls button::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -115,8 +110,8 @@
   transform: scaleX(0);
   transition: transform .3s;
 }
-.controls a:hover::after,
-.controls a:focus-visible::after { transform: scaleX(1); }
+.controls button[aria-expanded="true"]::after,
+.controls button:focus-visible::after { transform: scaleX(1); }
 
 
 .choices a, .reset {
@@ -150,6 +145,7 @@
 }
 .choices a:nth-last-child(2) { left: 28.95%; top: 82%; }
 .choices a:last-child { left: 71.05%; top: 82%; }
+.choices a[aria-label="Probabilités"] { font-size: 4cqw; }
 .choices[data-count="4"] a {
   font-family: Georgia, "Times New Roman", serif;
   width: 17%;
@@ -172,7 +168,7 @@
   outline-offset: -2px;
   box-shadow: inset 0 0 0 4px #6f1022;
 }
-.controls a:focus-visible, .reset:focus-visible {
+.controls button:focus-visible, .reset:focus-visible {
   outline: 2px solid #6f1022;
   outline-offset: 3px;
 }

@@ -5,7 +5,7 @@ import { ArrowRight, Calculator, RefreshCcw, Target } from "lucide-react";
 
 import CourseCard from "@/components/CourseCard";
 
-export const metadata = pageMetadata("Cours de maths au collège de la 6e à la 3e", "Choisis ta classe pour réviser les maths gratuitement. Retrouve les cours et exercices en PDF en 6e et en 4e et un exercice corrigé pour chaque niveau.", "/cours");
+export const metadata = pageMetadata("Cours de maths par niveau et annales", "Explore les parcours du collège, du lycée et du supérieur. Les cours et exercices de 6e et de 4e sont déjà accessibles gratuitement en PDF.", "/cours");
 
 const offers = [
   { href: "/cours-maths-college-en-ligne", icon: Calculator, title: "Collège", description: "Travailler le calcul, les fractions, les équations et la géométrie de la 6e à la 3e." },

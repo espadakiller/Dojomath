@@ -7,8 +7,12 @@ export type LessonFile = {
 
 export type Chapter = {
   title: string;
+  method: string;
   lesson: string;
+  diagram?: "segment" | "fractions" | "paralleles" | "triangle" | "translation";
+  formula: string;
   example: string;
+  caution: string;
   documents: LessonFile[];
 };
 
@@ -16,8 +20,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
   "6e": [
     {
       title: "Les nombres entiers naturels",
-      lesson: "Chaque chiffre a une valeur qui dépend de sa position. Pour comparer deux nombres de même longueur, on lit leurs chiffres de gauche à droite jusqu’à la première différence.",
-      example: "Dans 57 306, le 7 vaut 7 000. On a 57 306 > 56 930 car 7 milliers valent plus que 6 milliers.",
+      method: "Comparer deux entiers",
+      lesson: "Le nombre qui a le plus de chiffres est le plus grand. À longueur égale, compare les chiffres de gauche à droite.",
+      formula: "57 306 > 56 930",
+      example: "Les deux nombres ont 5 dizaines de milliers. Au rang des milliers, 7 dépasse 6. Tu peux t’arrêter là.",
+      caution: "Les trois derniers chiffres peuvent être trompeurs. Ici, 306 est plus petit que 930.",
       documents: [
         { kind: "Cours", title: "Lire, comparer et calculer avec les entiers", href: "/fiches/6e/01-lire-comparer-et-calculer-avec-les-entiers.pdf", pages: 6 },
         { kind: "Exercices", title: "Du tableau de numération aux opérations", href: "/fiches/6e/01-du-tableau-de-numeration-aux-operations.pdf", pages: 1 },
@@ -25,8 +32,12 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Premiers éléments de géométrie",
-      lesson: "Le segment [AB] a deux extrémités. La demi-droite [AB) part de A et passe par B. La droite (AB) se prolonge dans les deux sens.",
-      example: "Si C est entre A et B, alors AC + CB = AB. Avec AC = 3 cm et CB = 5 cm, on obtient AB = 8 cm.",
+      method: "Mesurer un segment",
+      lesson: "[AB] désigne le segment entre A et B. Sa longueur se note AB. Si C est sur [AB], les deux longueurs AC et CB s’additionnent.",
+      diagram: "segment",
+      formula: "AB = 3 + 5 = 8 cm",
+      example: "On parcourt 3 cm de A à C, puis 5 cm de C à B.",
+      caution: "Vérifie que C se trouve bien entre A et B avant d’additionner.",
       documents: [
         { kind: "Cours", title: "Points, droites, segments et longueurs", href: "/fiches/6e/02-points-droites-segments-et-longueurs.pdf", pages: 2 },
         { kind: "Exercices", title: "Tracer et nommer les objets géométriques", href: "/fiches/6e/02-tracer-et-nommer-les-objets-geometriques.pdf", pages: 1 },
@@ -35,8 +46,12 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Les fractions",
-      lesson: "Le dénominateur donne le nombre de parts égales dans une unité. Le numérateur indique combien de ces parts on prend.",
-      example: "Pour placer 5/4 sur une droite, partage chaque unité en quatre et avance de cinq graduations depuis zéro. Tu arrives à 1 + 1/4.",
+      method: "Lire une fraction",
+      lesson: "Le dénominateur indique en combien de parts égales on partage une unité. Le numérateur indique combien de parts on prend.",
+      diagram: "fractions",
+      formula: "5/4 = 4/4 + 1/4 = 1 + 1/4",
+      example: "Avec cinq quarts, tu remplis une unité entière et tu prends encore un quart de la suivante.",
+      caution: "Garde la même unité pour les deux partages. Une fraction peut dépasser 1.",
       documents: [
         { kind: "Cours", title: "Du partage au quotient", href: "/fiches/6e/03-du-partage-au-quotient.pdf", pages: 3 },
         { kind: "Activité", title: "Découvrir les fractions", href: "/fiches/6e/03-decouvrir-les-fractions.pdf", pages: 3 },
@@ -50,8 +65,12 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "La position des droites",
-      lesson: "Deux droites perpendiculaires se coupent à angle droit. Deux droites distinctes perpendiculaires à une même droite sont parallèles.",
-      example: "Si (d) et (f) sont toutes les deux perpendiculaires à (g), on peut conclure que (d) et (f) sont parallèles sans mesurer leur écart.",
+      method: "Démontrer que deux droites sont parallèles",
+      lesson: "Dans un plan, deux droites distinctes perpendiculaires à une même droite sont parallèles.",
+      diagram: "paralleles",
+      formula: "(d) ∥ (f)",
+      example: "Les angles droits montrent que (d) et (f) sont toutes les deux perpendiculaires à (g).",
+      caution: "Un dessin à main levée peut tromper. Cherche les angles droits codés ou donnés dans l’énoncé.",
       documents: [
         { kind: "Cours", title: "Droites sécantes, perpendiculaires et parallèles", href: "/fiches/6e/04-droites-secantes-perpendiculaires-et-paralleles.pdf", pages: 3 },
         { kind: "Exercices", title: "Vérifier et tracer des perpendiculaires", href: "/fiches/6e/04-verifier-et-tracer-des-perpendiculaires.pdf", pages: 1 },
@@ -62,8 +81,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Les nombres décimaux",
-      lesson: "Après la virgule, le premier chiffre représente les dixièmes, le deuxième les centièmes et le troisième les millièmes.",
-      example: "On peut écrire 4,7 sous la forme 4,70. On voit alors que 4,7 > 4,65, car 70 centièmes dépassent 65 centièmes.",
+      method: "Comparer des décimaux",
+      lesson: "Commence par les parties entières. Si elles sont égales, compare les dixièmes, puis les centièmes, et ainsi de suite.",
+      formula: "4,7 = 4,70 > 4,65",
+      example: "Les deux nombres ont 4 unités. Le premier a 7 dixièmes et le second en a 6.",
+      caution: "Un chiffre de plus après la virgule ne rend pas un nombre plus grand.",
       documents: [
         { kind: "Cours", title: "Fractions décimales et écriture à virgule", href: "/fiches/6e/05-fractions-decimales-et-ecriture-a-virgule.pdf", pages: 2 },
         { kind: "Exercices", title: "Passer d’une écriture à l’autre", href: "/fiches/6e/05-passer-dune-ecriture-a-lautre.pdf", pages: 1 },
@@ -72,8 +94,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Les stratégies de calcul mental",
-      lesson: "Pour additionner plusieurs nombres, regroupe ceux qui donnent une dizaine ou un nombre entier. Pour multiplier par 5, tu peux multiplier par 10 puis diviser par 2.",
-      example: "8,5 + 12,7 + 1,5 = (8,5 + 1,5) + 12,7 = 10 + 12,7 = 22,7.",
+      method: "Calculer mentalement",
+      lesson: "Dans une somme, tu peux changer l’ordre des termes pour former des nombres entiers et simplifier le calcul.",
+      formula: "8,5 + 12,7 + 1,5 = 22,7",
+      example: "Regroupe 8,5 et 1,5 pour obtenir 10. Il reste à ajouter 12,7.",
+      caution: "En présence d’une multiplication, respecte les priorités. Dans 8 + 2 × 5, calcule 2 × 5 en premier.",
       documents: [
         { kind: "Cours", title: "Calcul mental et priorités opératoires", href: "/fiches/6e/06-calcul-mental-et-priorites-operatoires.pdf", pages: 4 },
         { kind: "Exercices", title: "Multiplier et diviser par 10, 100 ou 1 000", href: "/fiches/6e/06-multiplier-et-diviser-par-10-100-ou-1-000.pdf", pages: 1 },
@@ -88,8 +113,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
   "4e": [
     {
       title: "Les nombres relatifs",
-      lesson: "Le produit ou le quotient de deux nombres non nuls de même signe est positif. S’ils sont de signes contraires, il est négatif.",
-      example: "Dans (−3) × 4 × (−2), il y a deux facteurs négatifs. Le produit est donc positif et vaut 24.",
+      method: "Trouver le signe d’un produit",
+      lesson: "Dans un produit sans facteur nul, compte les facteurs négatifs. Un nombre pair donne un produit positif, un nombre impair donne un produit négatif.",
+      formula: "(−3) × 4 × (−2) = 24",
+      example: "Les deux signes négatifs se compensent. Pour la valeur, calcule 3 × 4 × 2.",
+      caution: "Cette règle concerne les produits. Pour une somme, (−3) + (−2) vaut −5.",
       documents: [
         { kind: "Cours", title: "Les quatre opérations sur les relatifs", href: "/fiches/4e/01-les-quatre-operations-sur-les-relatifs.pdf", pages: 2 },
         { kind: "Exercices", title: "Réviser le classement et les opérations", href: "/fiches/4e/01-reviser-le-classement-et-les-operations.pdf", pages: 1 },
@@ -103,8 +131,12 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Le théorème de Pythagore",
-      lesson: "Dans un triangle rectangle, le carré de la longueur de l’hypoténuse est égal à la somme des carrés des longueurs des deux autres côtés. L’hypoténuse est le côté opposé à l’angle droit.",
-      example: "Si ABC est rectangle en A, avec AB = 3 cm et AC = 4 cm, alors BC² = 3² + 4² = 25. Donc BC = 5 cm.",
+      method: "Choisir la bonne opération",
+      lesson: "Dans un triangle rectangle, le carré de l’hypoténuse est la somme des carrés des deux autres côtés. L’hypoténuse est en face de l’angle droit.",
+      diagram: "triangle",
+      formula: "BC² = 3² + 4² = 25",
+      example: "ABC est rectangle en A. Pour retrouver la longueur BC, prends la racine carrée de 25. On obtient 5 cm.",
+      caution: "Pour chercher un côté de l’angle droit, soustrais les carrés. Par exemple, AB² = BC² − AC².",
       documents: [
         { kind: "Cours", title: "Théorème de Pythagore et racines carrées", href: "/fiches/4e/02-theoreme-de-pythagore-et-racines-carrees.pdf", pages: 4 },
         { kind: "Activité", title: "Découvrir la relation entre les trois carrés", href: "/fiches/4e/02-decouvrir-la-relation-entre-les-trois-carres.pdf", pages: 1 },
@@ -122,8 +154,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Le repérage dans un pavé droit",
-      lesson: "Pour repérer un point dans l’espace, on lit d’abord son abscisse, puis son ordonnée et enfin son altitude. Chaque coordonnée correspond à un axe du repère.",
-      example: "Pour placer M(3 ; 2 ; 1), pars de l’origine et avance de 3 unités selon le premier axe, de 2 selon le deuxième puis de 1 selon le troisième.",
+      method: "Lire trois coordonnées",
+      lesson: "Dans un pavé droit muni d’un repère, lis dans l’ordre l’abscisse, l’ordonnée et l’altitude. Chaque axe a sa propre graduation.",
+      formula: "M(3 ; 2 ; 1)",
+      example: "Depuis l’origine, avance de 3 unités selon le premier axe, de 2 selon le deuxième puis monte de 1 selon le troisième.",
+      caution: "L’ordre compte. M(3 ; 2 ; 1) et N(2 ; 3 ; 1) ont la même altitude mais occupent deux positions différentes.",
       documents: [
         { kind: "Cours", title: "Se repérer dans l’espace", href: "/fiches/4e/03-se-reperer-dans-lespace.pdf", pages: 2 },
         { kind: "Fiche", title: "La leçon à compléter", href: "/fiches/4e/03-la-lecon-a-completer.pdf", pages: 2 },
@@ -134,8 +169,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Les nombres rationnels",
-      lesson: "Un nombre rationnel est le quotient de deux entiers, avec un dénominateur non nul. Pour comparer deux fractions, on peut les écrire avec le même dénominateur positif.",
-      example: "5/7 = 30/42. Comme 30 < 31, on obtient 5/7 < 31/42.",
+      method: "Comparer deux fractions",
+      lesson: "Pour comparer deux fractions, écris-les avec le même dénominateur positif. Tu peux alors comparer les numérateurs.",
+      formula: "5/7 = 30/42 < 31/42",
+      example: "Pour passer de 7 à 42, multiplie par 6. Multiplie aussi 5 par 6 pour conserver la même fraction.",
+      caution: "Modifier seulement le dénominateur change la valeur de la fraction.",
       documents: [
         { kind: "Cours", title: "Fractions et nombres rationnels", href: "/fiches/4e/04-fractions-et-nombres-rationnels.pdf", pages: 2 },
         { kind: "Exercices", title: "Reconnaître des écritures égales", href: "/fiches/4e/04-reconnaitre-des-ecritures-egales.pdf", pages: 1 },
@@ -144,8 +182,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Le calcul littéral · Première partie",
-      lesson: "Une lettre représente un nombre. Le signe × peut être omis entre un nombre et une lettre. Pour évaluer une expression, remplace chaque occurrence de la lettre par la même valeur, entre parenthèses si elle est négative.",
-      example: "Un cahier coûte x euros. Trois cahiers et un stylo à 2 € coûtent 3x + 2. Pour x = 4, le prix est 3 × 4 + 2 = 14 €.",
+      method: "Remplacer une lettre",
+      lesson: "Une lettre représente un nombre. Pour calculer la valeur d’une expression, remplace chaque occurrence de la lettre par ce nombre.",
+      formula: "3x + 2 = 3 × (−4) + 2",
+      example: "Pour x = −4, le produit vaut −12. En ajoutant 2, on trouve −10.",
+      caution: "3x signifie 3 × x. Pense aux parenthèses quand tu remplaces x par un nombre négatif.",
       documents: [
         { kind: "Exercices", title: "Simplifier une écriture et remplacer les lettres", href: "/fiches/4e/05-simplifier-une-ecriture-et-remplacer-les-lettres.pdf", pages: 1 },
         { kind: "Exercices", title: "Produire et comparer des expressions", href: "/fiches/4e/05-produire-et-comparer-des-expressions.pdf", pages: 1 },
@@ -155,8 +196,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Les volumes",
-      lesson: "Le volume d’un prisme droit ou d’un cylindre se calcule en multipliant l’aire de la base par la hauteur. Pour une pyramide ou un cône, on divise ce produit par trois.",
-      example: "Une pyramide de base carrée de côté 4 cm et de hauteur 9 cm a un volume de (4 × 4 × 9) ÷ 3 = 48 cm³.",
+      method: "Calculer le volume d’une pyramide",
+      lesson: "Multiplie l’aire de la base par la hauteur de la pyramide, puis divise le résultat par 3.",
+      formula: "V = (4 × 4 × 9) ÷ 3 = 48 cm³",
+      example: "Une base carrée de côté 4 cm a une aire de 16 cm². Avec 9 cm de hauteur, le volume vaut le tiers de 144 cm³.",
+      caution: "La hauteur est perpendiculaire à la base. Ne la confonds pas avec une arête latérale.",
       documents: [
         { kind: "Cours", title: "Aires, conversions et volumes de solides", href: "/fiches/4e/06-aires-conversions-et-volumes-de-solides.pdf", pages: 5 },
         { kind: "Fiche", title: "Les formules usuelles", href: "/fiches/4e/06-les-formules-usuelles.pdf", pages: 1 },
@@ -167,8 +211,11 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Le calcul littéral · Deuxième partie",
-      lesson: "Deux expressions sont équivalentes si elles donnent le même résultat pour toutes les valeurs possibles des lettres. On peut le prouver en les réduisant. Un seul contre-exemple suffit pour montrer qu’elles ne sont pas équivalentes.",
-      example: "5x + 4 + 3x = 8x + 4 pour tout x. En revanche, pour x = 2, 8x + 4 vaut 20 et 12x vaut 24.",
+      method: "Réduire une expression",
+      lesson: "Regroupe les termes qui ont la même partie littérale. Additionne leurs coefficients et conserve la partie littérale.",
+      formula: "5x + 4 + 3x = 8x + 4",
+      example: "Cinq fois x et trois fois x donnent huit fois x. Le nombre 4 reste à part.",
+      caution: "8x + 4 et 12x ne sont pas équivalents. Pour x = 2, on obtient 20 et 24.",
       documents: [
         { kind: "Cours", title: "Expressions équivalentes, sommes et produits", href: "/fiches/4e/07-expressions-equivalentes-sommes-et-produits.pdf", pages: 2 },
         { kind: "Exercices", title: "Réduire des expressions littérales", href: "/fiches/4e/07-reduire-des-expressions-litterales.pdf", pages: 1 },
@@ -178,8 +225,12 @@ export const chapters: Partial<Record<string, Chapter[]>> = {
     },
     {
       title: "Les translations",
-      lesson: "Une translation fait glisser chaque point d’une figure dans la même direction, dans le même sens et sur la même distance. Pour construire l’image d’un polygone, déplace chaque sommet puis relie les points dans le même ordre.",
-      example: "Si le déplacement de A vers B fait trois carreaux vers la droite et deux vers le haut, applique ce déplacement à M pour obtenir son image M′. La longueur MM′ est égale à AB.",
+      method: "Construire une image par translation",
+      lesson: "Pour chaque sommet, reproduis le même déplacement, dans la même direction, le même sens et sur la même distance.",
+      diagram: "translation",
+      formula: "MM′ = AB",
+      example: "Pour aller de A à B, avance de 3 carreaux vers la droite puis de 2 vers le haut. Repars de M et répète ce trajet pour placer M′.",
+      caution: "La distance seule ne suffit pas. Vérifie aussi la direction et le sens des deux flèches.",
       documents: [
         { kind: "Exercices", title: "Repérer les images par translation", href: "/fiches/4e/08-reperer-les-images-par-translation.pdf", pages: 1 },
         { kind: "Exercices", title: "Construire l’image de points et de figures", href: "/fiches/4e/08-construire-limage-de-points-et-de-figures.pdf", pages: 1 },
