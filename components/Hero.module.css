@@ -57,7 +57,7 @@
   background: linear-gradient(to right, transparent, #ad7d42a6);
 }
 .actions::after { transform: rotate(180deg); }
-.actions a, .actions button {
+.actions a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,12 +76,7 @@
 }
 .actions svg { width: 1.28em; height: 1.28em; stroke-width: 1.65; }
 .actions a:is(:hover, :focus-visible) { color: #fffaf3; background: var(--wine); }
-.actions button:disabled {
-  border-color: #78574273;
-  color: #725549;
-  background: #fff8eb61;
-  cursor: default;
-}
+
 
 @media (min-width: 1024px) and (max-height: 780px) {
   .hero { padding-top: 6.9rem; row-gap: 1rem; }
@@ -114,7 +109,7 @@
 }
 @media (max-width: 760px) {
   .actions { gap: clamp(.35rem, 1.9vw, .9rem); }
-  .actions a, .actions button {
+  .actions a {
     flex-direction: column;
     padding: .8rem 0;
     gap: .42rem;

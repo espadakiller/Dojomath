@@ -14,8 +14,8 @@ export default function TarifsPage() {
   return (
     <main className="px-5 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
-        <Breadcrumbs items={[{ label: "Tarifs", href: "/tarifs" }]} />
-        <h1 className="mb-9 text-center text-5xl font-semibold tracking-tight md:text-6xl">Tarifs</h1>
+        <Breadcrumbs items={[{ label: "Cours particuliers", href: "/tarifs" }]} />
+        <h1 className="sr-only">Cours particuliers de maths en ligne</h1>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {pricingPlans.map((plan) => (

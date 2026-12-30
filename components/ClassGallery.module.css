@@ -6,7 +6,7 @@
 }
 .strip {
   overflow: hidden;
-  border-radius: 2.8cqw;
+  border-radius: 1cqw;
   mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
 }
 .track {
@@ -19,23 +19,23 @@
   width: 23.5cqw;
   height: 15.5cqw;
   object-fit: cover;
-  border-radius: 2.8cqw;
+  border-radius: 1cqw;
   border: 1px solid #b88a3b55;
 }
 .photo {
   position: relative;
   margin: 2cqw 0;
   aspect-ratio: 1.48;
-  border-radius: 4.5cqw;
+  border-radius: 1.65cqw;
   overflow: hidden;
   border: 1px solid #b88a3b88;
-  box-shadow: 0 .85rem 2rem #6f10221a;
+  box-shadow: 0 .85rem 2rem #091d1855;
 }
 .photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1.25cqw solid #fffaf3;
+  border: .8cqw solid #fff9e9;
   border-radius: inherit;
 }
 .photo img { object-fit: cover; width: 100%; height: 100%; }

@@ -1,11 +1,20 @@
 import Link from "next/link";
+import localFont from "next/font/local";
 import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import ClassGallery from "@/components/ClassGallery";
+import ChalkWriting from "@/components/ChalkWriting";
 import styles from "./page.module.css";
 import FAQ from "@/components/FAQ";
 import Hero from "@/components/Hero";
 import { pricingPlans } from "@/lib/pricing";
+
+const chalk = localFont({
+  src: [
+    { path: "./fonts/caveat-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/caveat-latin-600-normal.woff2", weight: "600" },
+  ],
+});
 
 export const metadata = pageMetadata(
   "Cours de maths en ligne au collège avec un prof certifié",
@@ -20,12 +29,11 @@ export default function HomePage() {
 
       <section className={styles.teacher}>
         <ClassGallery />
-        <div>
-          <p className={styles.label}>Votre professeur</p>
-          <h2>Un enseignant certifié, <em>à vos côtés.</em></h2>
-          <p>J’enseigne au collège et je donne des cours particuliers depuis plus de cinq ans. Après un DUT en génie civil, j’ai fait une licence de maths à Strasbourg puis un master en enseignement à Dijon.</p>
-          <p>Pour commencer, je demande à l’élève de me montrer où il s’est arrêté. On reprend cette étape ensemble. Ensuite, je lui propose un autre exercice pour voir s’il arrive à le faire seul.</p>
-        </div>
+        <ChalkWriting className={`${styles.writing} ${chalk.className}`}>
+          <h2><span>Un enseignant certifié,</span>{" "}<span>à vos côtés.</span></h2>
+          <p>J’enseigne les maths au collège et je donne des cours particuliers depuis plus de cinq ans.</p>
+          <p>En cours, on part de ton cahier. Tu me montres où tu as bloqué, on reprend ensemble, puis c’est toi qui m’expliques la suite.</p>
+        </ChalkWriting>
       </section>
 
       <div className={styles.practical}>

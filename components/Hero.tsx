@@ -13,7 +13,7 @@ export default function Hero() {
           <span>ceinture noire</span>{" "}
           <em>en mathématiques.</em>
         </h1>
-        <p>Sur DojoMath, tu peux suivre des cours de maths en ligne avec un professeur certifié, à la séance, au mois ou en stage pendant les vacances.</p>
+        <p>Sur DojoMath, tu peux suivre des cours de maths en ligne avec un professeur certifié, selon tes besoins et tes exigences.</p>
       </div>
       <Pyramid faces={faces} />
       <nav className={styles.actions} aria-label="Accès rapides">
@@ -25,10 +25,10 @@ export default function Hero() {
           <BookOpen aria-hidden="true" />
           <span>Réviser gratuitement</span>
         </Link>
-        <button type="button" disabled title="Bientôt disponible">
+        <Link href="/tester-son-niveau">
           <Gamepad2 aria-hidden="true" />
           <span>Apprendre en jouant</span>
-        </button>
+        </Link>
       </nav>
     </section>
   );
