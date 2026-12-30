@@ -30,9 +30,10 @@ export default function HomePage() {
       <section className={styles.teacher}>
         <ClassGallery />
         <ChalkWriting className={`${styles.writing} ${chalk.className}`}>
-          <h2><span>Un enseignant certifié,</span>{" "}<span>à vos côtés.</span></h2>
-          <p>J’enseigne les maths au collège et je donne des cours particuliers depuis plus de cinq ans.</p>
-          <p>En cours, on part de ton cahier. Tu me montres où tu as bloqué, on reprend ensemble, puis c’est toi qui m’expliques la suite.</p>
+          <h2><span>Une méthode adaptée</span>{" "}<span>à chaque élève.</span></h2>
+          <p>DojoMath a été créé par un professeur de mathématiques diplômé. Il enseigne depuis cinq ans et donne des cours particuliers depuis huit ans.</p>
+          <p>Quand un élève rencontre une difficulté, on commence toujours par regarder le cours qu’il est en train de faire en classe. Ensuite, si c’est nécessaire, on revient doucement sur les bases des années précédentes.</p>
+          <p>Aidons nos enfants à regagner confiance en eux&nbsp;!</p>
         </ChalkWriting>
       </section>
 
