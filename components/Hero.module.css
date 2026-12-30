@@ -59,13 +59,6 @@
   padding-bottom: .14em;
 }
 
-.lead {
-  max-width: 29rem;
-  font-size: clamp(1.05rem, 1.36vw, 1.22rem);
-  line-height: 1.6;
-  color: #55453f;
-  text-wrap: pretty;
-}
 .actions {
   display: flex;
   gap: 1rem 1.75rem;
@@ -121,7 +114,6 @@
     margin: auto;
   }
   .title { font-size: min(14.2vw, 5.85rem); margin: 1rem 0; }
-  .lead { font-size: 1.03rem; }
   .actions { margin-top: 1.2rem; font-size: .94rem; gap: .75rem 1.3rem; }
   .actions a:first-child { padding: .92rem 1.25rem; gap: .5rem; }
   .price { margin-top: .75rem; font-size: .82rem; }
@@ -132,7 +124,6 @@
   .actions { font-size: .85rem; gap: .4rem .8rem; }
   .actions a:first-child { padding: .88rem .9rem; }
   .actions a:first-child svg { width: 16px; }
-  .lead { font-size: .98rem; line-height: 1.5; }
 }
 @media (max-width: 360px) {
   .price { font-size: .75rem; }
@@ -149,7 +140,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .title b, .title em { animation: lift .85s cubic-bezier(.16,.84,.19,1) backwards; }
   .title em { animation-delay: .11s; }
-  .intro .lead, .actions, .price { animation: enter .75s .2s ease-out backwards; }
+  .actions, .price { animation: enter .75s .2s ease-out backwards; }
   @keyframes lift {
     from { transform: translateY(105%) rotate(4deg); }
   }

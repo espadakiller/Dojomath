@@ -9,7 +9,6 @@ export default function RevisionShelf() {
     <section className={styles.shelf} id="revisions" aria-labelledby="titre-revisions">
       <p className={styles.eyebrow}><Clock3 size={17} /> {revisionSeason(new Date())}</p>
       <h2 id="titre-revisions">15 minutes pour <em>réviser.</em></h2>
-      <p>Choisis une notion. Regarde le schéma, suis le calcul, puis vérifie ta réponse avec le corrigé.</p>
       <div className={styles.grid}>
         {guides.map(guide => (
           <Link className={styles.tile} href={`/ressources/${guide.slug}`} key={guide.slug}>

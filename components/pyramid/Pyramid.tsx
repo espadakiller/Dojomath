@@ -77,8 +77,8 @@ export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
           )}
         </div>
         {face && (
-          <button type="button" className={styles.reset} onClick={reset} title="Vue d’ensemble" aria-label="Vue d’ensemble">
-            <RotateCcw size={17} /> <span>Vue d’ensemble</span>
+          <button type="button" className={styles.reset} onClick={reset} aria-label="Réinitialiser la pyramide">
+            <RotateCcw size={17} />
           </button>
         )}
       </div>

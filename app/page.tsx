@@ -38,7 +38,7 @@ export default function HomePage() {
 
       <section className={styles.pricing}>
         <div className="mx-auto max-w-7xl">
-          <SectionTitle label="Tarifs" title="Une heure ou un suivi régulier ?" description="Pour un premier cours, choisissez Liberté. Si vous prévoyez quatre heures dans le mois, la formule Progression vous fait économiser 10 €." />
+          <SectionTitle label="Tarifs" title="Une heure ou un suivi régulier ?" />
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {pricingPlans.map((plan) => (
               <PricingCard key={plan.id} title={plan.title} price={plan.price} description={plan.description} features={[...plan.features]} ctaLabel="Voir les créneaux" link={`/reservation?plan=${plan.id}`} badge={plan.badge} highlighted={"highlighted" in plan ? plan.highlighted : false} />
@@ -59,7 +59,6 @@ export default function HomePage() {
 
           <div className="glass mx-auto max-w-4xl rounded-[2rem] p-10 text-center shadow-xl shadow-[#6f1022]/8">
             <h2 className="text-4xl font-semibold tracking-[-0.05em] text-[#171313] md:text-5xl">Quel chapitre vous pose problème ?</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-[#645c58]">Choisissez un créneau et décrivez le chapitre ou le contrôle. Si vous hésitez sur la formule, posez d’abord votre question.</p>
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
               <PremiumButton href="/reservation">Voir les créneaux</PremiumButton>
               <PremiumButton href="/contact" variant="secondary">Poser une question</PremiumButton>

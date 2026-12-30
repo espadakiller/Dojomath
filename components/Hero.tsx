@@ -13,9 +13,6 @@ export default function Hero() {
           <span><b>Les maths,</b></span>{" "}
           <span><em>enfin claires.</em></span>
         </h1>
-        <p className={styles.lead}>
-          De la 6e à la 3e, je reprends avec votre enfant une difficulté précise en cours individuel. Il apprend à expliquer sa démarche et à refaire le calcul seul.
-        </p>
         <div className={styles.actions}>
           <Link href="/reservation?plan=liberte">Voir les créneaux <ArrowRight size={20} /></Link>
           <Link href="#revisions">Réviser gratuitement</Link>

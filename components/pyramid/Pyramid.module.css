@@ -125,12 +125,11 @@
 .reset {
   top: 4%;
   right: 3%;
-  gap: .45em;
-  font-size: clamp(.78rem, 2.45cqw, .97rem);
-  font-weight: 600;
+  width: 44px;
+  border-radius: 50%;
   color: #692032;
 }
-.reset:hover { text-decoration: underline; text-underline-offset: .3em; }
+.reset:hover { background: #6f102210; }
 .choices a {
   left: 50%;
   top: 59.7%;
@@ -173,10 +172,6 @@
   outline-offset: 3px;
 }
 
-@container (max-width: 26rem) {
-  .reset { width: 44px; }
-  .reset span { display: none; }
-}
 @media (max-width: 899px) {
   .pyramid { width: min(100%, 31rem); margin-block: .6rem 2rem; }
 }

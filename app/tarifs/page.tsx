@@ -4,7 +4,6 @@ import { Check, ShieldCheck, X } from "lucide-react";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PricingCard from "@/components/PricingCard";
-import SectionTitle from "@/components/SectionTitle";
 import { comparisonRows, pricingPlans, type PlanId } from "@/lib/pricing";
 
 export const metadata = pageMetadata("Tarifs des cours particuliers de maths en ligne dès 30 €", "1 h à 30 € sans engagement, 4 h par mois à 110 € ou 3 h de stage à 75 € pendant les vacances. Comparez les cours individuels au collège.", "/tarifs");
@@ -16,7 +15,7 @@ export default function TarifsPage() {
     <main className="px-5 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
         <Breadcrumbs items={[{ label: "Tarifs", href: "/tarifs" }]} />
-        <SectionTitle level="h1" label="Tarifs" title="Combien coûte un cours de maths en ligne ?" description="Une heure individuelle en visio coûte 30 €. Pour quatre séances dans le mois, la formule à 110 € revient à 27,50 € par heure. Le stage de vacances de 3 h coûte 75 €." />
+        <h1 className="mb-9 text-center text-5xl font-semibold tracking-tight md:text-6xl">Tarifs</h1>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {pricingPlans.map((plan) => (
@@ -26,7 +25,7 @@ export default function TarifsPage() {
           ))}
         </div>
 
-        <p className="mt-8 max-w-3xl leading-7 text-[#55453f]">Vous voulez d’abord repérer la difficulté ? Consultez gratuitement les <Link className="font-semibold underline" href="/cours/6e">fiches de 6e</Link> et les <Link className="font-semibold underline" href="/cours/4e">cours de 4e</Link>. Le paiement ponctuel ou récurrent est précisé avant la validation sur Stripe.</p>
+        <p className="mt-8 max-w-3xl leading-7 text-[#55453f]"><Link className="font-semibold underline" href="/cours/6e">Fiches de 6e</Link> · <Link className="font-semibold underline" href="/cours/4e">Cours de 4e</Link></p>
 
         <div className="mt-8 flex items-start gap-4 rounded-2xl border border-[#245447]/20 bg-[#f4fbf7] p-5 text-[#245447]">
           <ShieldCheck className="mt-0.5 shrink-0" size={22} />

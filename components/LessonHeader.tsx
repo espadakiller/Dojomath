@@ -16,10 +16,7 @@ export default function LessonHeader({ level }: { level?: string }) {
           {level ? <>Maths en <em>{level[0]}<sup>e</sup></em></>
             : <>Choisis <em>ta classe</em></>}
         </h1>
-        <p className={styles.description}>
-          {units ? `${units.length} chapitres et ${count} PDF à lire ou à télécharger sans compte.`
-            : "Fiches de cours, exercices et corrigés en accès libre, sans inscription."}
-        </p>
+        {units && <p className={styles.description}>{units.length} chapitres · {count} PDF</p>}
         <nav className={styles.levels} aria-label="Parcours par niveau">
           {courses.map(({ slug, label }) => (
             <Link href={`/cours/${slug}`} key={slug} aria-current={level === slug ? "page" : undefined}>
