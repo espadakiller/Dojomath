@@ -9,9 +9,9 @@ import Logo from "@/components/Logo";
 
 const links = [
   { href: "/", label: "Accueil" },
-  { href: "/cours", label: "Cours" },
-  { href: "/tarifs", label: "Tarifs" },
-  { href: "/ressources", label: "Ressources" },
+  { href: "/tarifs", label: "Cours particuliers" },
+  { href: "/cours", label: "Cours gratuits" },
+  { href: "/tester-son-niveau", label: "Tester son niveau" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -20,18 +20,24 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   function isActive(href: string) {
-    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+    if (href === "/cours" && pathname.startsWith("/annales/")) return true;
+    return pathname === href || pathname.startsWith(`${href}/`);
   }
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-[#b88a3b]/25 bg-[#f1e4d1]/92 backdrop-blur-xl">
+    <header className="fixed top-0 z-50 w-full border-b border-[#b88a3b]/25 bg-[#f1e4d1]/92 backdrop-blur-xl" onKeyDown={event => {
+      if (event.key === "Escape" && isOpen) {
+        event.currentTarget.querySelector<HTMLButtonElement>("[aria-controls='mobile-navigation']")?.focus();
+        setIsOpen(false);
+      }
+    }}>
       <nav
         className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8 lg:py-4"
         aria-label="Navigation principale"
       >
         <Logo />
 
-        <div className="hidden items-center gap-1.5 md:flex lg:gap-2">
+        <div className="hidden items-center gap-1 whitespace-nowrap lg:flex xl:gap-2">
           {links.map((link) => {
             const active = isActive(link.href);
 
@@ -40,7 +46,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-3 py-2.5 text-sm font-semibold transition duration-200 lg:px-4 lg:text-base ${
+                className={`rounded-full px-3 py-2.5 text-[.94rem] font-semibold transition duration-200 xl:px-4 xl:text-base ${
                   active
                     ? "text-[#6f1022] underline underline-offset-8 decoration-2"
                     : "text-[#4a3c36] hover:bg-[#fffaf3]/75 hover:text-[#6f1022]"
@@ -59,10 +65,10 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <Link href="/reservation" className="ml-auto mr-2 rounded-full bg-[#6f1022] px-3 py-3 text-sm font-semibold text-white md:hidden">Réserver</Link>
+        <Link href="/reservation" onClick={() => setIsOpen(false)} className="ml-auto mr-2 rounded-full bg-[#6f1022] px-3 py-3 text-sm font-semibold text-white lg:hidden">Réserver</Link>
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#b88a3b]/30 bg-[#fffaf3] text-[#171313] md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#b88a3b]/30 bg-[#fffaf3] text-[#171313] lg:hidden"
           onClick={() => setIsOpen((value) => !value)}
           aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={isOpen}
@@ -76,7 +82,7 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#b88a3b]/25 bg-[#f1e4d1] px-5 py-5 md:hidden"
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[#b88a3b]/25 bg-[#f1e4d1] px-5 py-4 lg:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-2">
             {links.map((link) => {
@@ -103,7 +109,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(false)}
               className="mt-2 inline-flex min-h-12 items-center justify-center rounded-full bg-[#6f1022] px-5 font-semibold text-[#fffaf3]"
             >
-              Réserver un cours
+              Réserver
             </Link>
           </div>
         </div>

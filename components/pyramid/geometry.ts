@@ -1,6 +1,8 @@
 type Point = [number, number, number];
 type Triangle = [Point, Point, Point];
-const gold = 0, wine = 1, pearl = 2;
+type UV = [number, number];
+const gold = 0, wine = 1, screen = 2, backWall = 3, inlay = 4;
+export const floatsPerVertex = 10;
 
 function mix(a: Point, b: Point, t: number): Point {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -20,9 +22,9 @@ export const height = 1.52;
 // central triangle. Rim, bevel, and enamel are separate facets of the mesh.
 export function pyramidMesh() {
   const vertices: number[] = [];
-  function facet(tri: Triangle, finish: number, light: Point) {
+  function facet(tri: Triangle, finish: number, light: Point, uv?: [UV, UV, UV]) {
     const n = normal(tri);
-    tri.forEach((v, i) => vertices.push(...v, ...n, finish, light[i]));
+    tri.forEach((v, i) => vertices.push(...v, ...n, finish, light[i], uv?.[i][0] ?? 0, uv?.[i][1] ?? 0));
   }
 
   function frame(a: Point[], b: Point[], outside: number, inside: number, finish = gold) {
@@ -61,15 +63,23 @@ export function pyramidMesh() {
     if (leaf) {
       const wall = level >= 4 ? inner : inset(width + 0.019, 0.053);
       if (level < 4) frame(inner, wall, 0.78, 0.42);
-      const glass = well && level === 1;
-      const tip = inset(1, glass ? 0.74 : 0.43)[0];
+      const dojo = well && level === 1;
+      const tip = inset(1, dojo ? 0.74 : 0.43)[0];
       for (let i = 0; i < 3; i++) {
         const panel: Triangle = [wall[i], wall[(i + 1) % 3], tip];
-        if (glass) {
+        if (dojo) {
           const middle = mix(mix(panel[0], panel[1], 0.5), tip, 1 / 3);
           const pane = panel.map(p => mix(p, middle, 0.029)) as Triangle;
           frame(panel, pane, 0.72, 1.17);
-          facet(pane, pearl, [0.65, 0.92, 1.16]);
+          // Both side screens run from the interior corner outwards. The
+          // upper panel spans the full width of the recess behind the label.
+          if (i === 2) {
+            facet(pane, backWall, [0.9, 0.84, 1.03], [[1, 0], [-1, 0], [0, 1]]);
+          } else {
+            facet(pane, screen, [0.82, 0.92, 1], i === 0
+              ? [[1, 0], [0, 1], [0, 0]]
+              : [[0, 1], [1, 0], [0, 0]]);
+          }
         } else {
           facet(panel, wine, [0.68, 0.98, 0.48]);
         }
@@ -100,11 +110,11 @@ export function pyramidMesh() {
       return [edge(high, -1), edge(low, -1), edge(low, 1), edge(high, 1)];
     }
     const edge = panel(0, 0.008), rim = panel(0.013, 0.021), inner = panel(0.024, 0.013);
-    frame(edge, rim, 0.56, 1.2, 3);
-    frame(rim, inner, 1.12, 0.45, 3);
+    frame(edge, rim, 0.56, 1.2, inlay);
+    frame(rim, inner, 1.12, 0.45, inlay);
     const center: Point = [x, 0.231, 1 - 0.231 / height + 0.006];
     for (let i = 0; i < inner.length; i++) {
-      facet([inner[i], inner[(i + 1) % inner.length], center], 4, [0.61, 0.78, 0.94]);
+      facet([inner[i], inner[(i + 1) % inner.length], center], inlay + wine, [0.61, 0.78, 0.94]);
     }
   }
   return new Float32Array(vertices);

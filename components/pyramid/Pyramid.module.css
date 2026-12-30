@@ -2,8 +2,8 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  flex-direction: column-reverse;
-  width: min(100%, 83svh, 42rem);
+  flex-direction: column;
+  width: min(100%, max(29rem, 76svh), 42rem);
   margin: 0 auto;
   container-type: inline-size;
   scroll-margin-top: 6rem;
@@ -46,7 +46,7 @@
 .menu {
   position: relative;
   isolation: isolate;
-  margin-top: 1.75cqw;
+  margin-bottom: 1.5cqw;
 }
 .menu::before {
   content: "";
@@ -132,7 +132,7 @@
 .reset:hover { background: #6f102210; }
 .choices a {
   left: 50%;
-  top: 59.7%;
+  top: 60.8%;
   width: 29%;
   height: 15%;
   transform: translate(-50%, -50%);
@@ -142,8 +142,8 @@
   letter-spacing: -.025em;
   transition: color .22s, text-shadow .22s;
 }
-.choices a:nth-last-child(2) { left: 28.95%; top: 82%; }
-.choices a:last-child { left: 71.05%; top: 82%; }
+.choices[data-count="3"] a:nth-child(2) { left: 28.95%; top: 82%; }
+.choices[data-count="3"] a:last-child { left: 71.05%; top: 82%; }
 .choices a[aria-label="Probabilités"] { font-size: 4cqw; }
 .choices[data-count="4"] a {
   font-family: Georgia, "Times New Roman", serif;
@@ -152,13 +152,15 @@
   font-size: 6.85cqw;
 }
 .choices[data-count="4"] a:first-child { top: 35.1%; }
-.choices[data-count="4"] a:nth-last-child(-n+2) { top: 78%; }
+.choices[data-count="4"] a:nth-child(2) { left: 28.95%; top: 78%; }
+.choices[data-count="4"] a:nth-child(3) { left: 71.05%; top: 78%; }
+.choices[data-count="4"] a:last-child { font-size: 7.65cqw; }
 .choices sup { font-size: .54em; top: -.68em; margin-left: .03em; }
 .choices a:is(:hover, :focus-visible) {
   color: #fffae5;
   text-shadow: 0 1px 1px #461204, 0 0 .35em #ffcd7f;
 }
-.choices[data-count="4"] a:nth-child(2), .choices[data-count="3"] a:first-child {
+.choices[data-count="4"] a:last-child, .choices[data-count="3"] a:first-child {
   color: #651524;
   text-shadow: 0 1px 1px #fff3d4, 0 -1px 0 #47180555;
 }
@@ -173,7 +175,7 @@
 }
 
 @media (max-width: 899px) {
-  .pyramid { width: min(100%, 31rem); margin-block: .6rem 2rem; }
+  .pyramid { width: min(100%, 30rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .choices { animation: reveal .24s ease-out .53s backwards; }

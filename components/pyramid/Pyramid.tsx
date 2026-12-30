@@ -39,7 +39,7 @@ export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
       }}
     >
       <div className={styles.menu}>
-        <p className={styles.caption}>Choisissez votre parcours</p>
+        <p className={styles.caption}>Choisis ton parcours</p>
         <div className={styles.controls} ref={controls}>
           {faces.map(({ title }, index) => (
             <button

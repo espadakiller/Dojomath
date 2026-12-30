@@ -13,7 +13,7 @@ export const pricingPlans = [
     badge: "À la séance",
     price: "30 €/h",
     description: "Une séance simple et flexible, sans engagement.",
-    duration: "1h",
+    duration: "1 h",
     features: [
       "1h de cours en ligne",
       "Objectif ciblé",
@@ -28,7 +28,7 @@ export const pricingPlans = [
     badge: "Suivi renforcé",
     price: "110 €/mois",
     description: "4 h par mois, soit 27,50 € par heure. Vous économisez 10 € par rapport à quatre séances à l’unité.",
-    duration: "4h par mois",
+    duration: "4 h par mois",
     features: [
       "4h de cours par mois",
       "Suivi renforcé des points à consolider",
@@ -46,7 +46,7 @@ export const pricingPlans = [
     price: "75 €",
     description:
       "Une séance intensive de 3h uniquement pendant les vacances scolaires.",
-    duration: "3h",
+    duration: "3 h",
     features: [
       "Séance de 3h",
       "Révisions ciblées",

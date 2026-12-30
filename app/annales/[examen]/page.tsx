@@ -1,16 +1,16 @@
 import { notFound } from "next/navigation";
 import UpcomingLevel, { upcomingMetadata } from "@/components/UpcomingLevel";
-import { exams } from "@/lib/learning";
+import { examSections } from "@/lib/learning";
 
 type Props = { params: Promise<{ examen: string }> };
 
 export function generateStaticParams() {
-  return exams.map(({ slug }) => ({ examen: slug }));
+  return examSections.map(({ slug }) => ({ examen: slug }));
 }
 
 async function getExam({ params }: Props) {
   const { examen } = await params;
-  return exams.find(item => item.slug === examen) ?? notFound();
+  return examSections.find(item => item.slug === examen) ?? notFound();
 }
 
 export async function generateMetadata(props: Props) {

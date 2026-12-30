@@ -64,10 +64,15 @@ export const exams = [
   },
 ] as const;
 
+export const examSections = [
+  ...exams,
+  { slug: "methode", label: "Méthode", title: "Méthode pour les épreuves de maths" },
+] as const;
+
 export const faces = (["Collège", "Lycée", "Annales", "Supérieur"] as const).map(title => ({
   title,
   links: title === "Annales"
-    ? exams.map(({ label, slug }) => ({ label, href: `/annales/${slug}` }))
+    ? examSections.map(({ label, slug }) => ({ label, href: `/annales/${slug}` }))
     : catalog.filter(course => course.group === title)
       .map(({ label, slug }) => ({ label, href: `/cours/${slug}` })),
 }));

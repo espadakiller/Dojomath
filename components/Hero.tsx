@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck } from "lucide-react";
+import { BookOpen, CalendarDays, Gamepad2 } from "lucide-react";
 import { faces } from "@/lib/learning";
 import Pyramid from "./pyramid/Pyramid";
 import styles from "./Hero.module.css";
@@ -8,18 +8,28 @@ export default function Hero() {
   return (
     <section className={styles.hero} aria-label="Cours de mathématiques">
       <div className={styles.intro}>
-        <p className={styles.eyebrow}><BadgeCheck size={20} /> Professeur certifié · Cours en visio</p>
         <h1 className={styles.title}>
-          <span><b>Les maths,</b></span>{" "}
-          <span><em>enfin claires.</em></span>
+          <span>Deviens</span>{" "}
+          <span>ceinture noire</span>{" "}
+          <em>en mathématiques.</em>
         </h1>
-        <div className={styles.actions}>
-          <Link href="/reservation?plan=liberte">Voir les créneaux <ArrowRight size={20} /></Link>
-          <Link href="#revisions">Réviser gratuitement</Link>
-        </div>
-        <p className={styles.price}><strong>30 € pour 1 h</strong> · Sans engagement</p>
+        <p>Sur DojoMath, tu peux suivre des cours de maths en ligne avec un professeur certifié, à la séance, au mois ou en stage pendant les vacances.</p>
       </div>
       <Pyramid faces={faces} />
+      <nav className={styles.actions} aria-label="Accès rapides">
+        <Link href="/reservation">
+          <CalendarDays aria-hidden="true" />
+          <span>Réserver un créneau</span>
+        </Link>
+        <Link href="/cours">
+          <BookOpen aria-hidden="true" />
+          <span>Réviser gratuitement</span>
+        </Link>
+        <button type="button" disabled title="Bientôt disponible">
+          <Gamepad2 aria-hidden="true" />
+          <span>Apprendre en jouant</span>
+        </button>
+      </nav>
     </section>
   );
 }

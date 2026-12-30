@@ -1,7 +1,6 @@
 .home {
   overflow: clip;
 }
-
 .teacher {
   display: grid;
   align-items: center;
@@ -9,40 +8,98 @@
   gap: clamp(2rem, 6vw, 6rem);
   margin: auto;
   max-width: 1330px;
-  padding: clamp(3rem, 6vw, 6rem) 6% 1rem;
+  padding: clamp(3rem, 5vw, 5rem) 6% 0;
 }
 .label {
-  font-size: .85rem;
+  font-size: .82rem;
   font-weight: 650;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: #6f1022;
 }
 .teacher h2 {
-  margin-top: 1.4rem;
-  font-size: clamp(2.6rem, 5vw, 4.7rem);
+  margin-top: 1rem;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
   font-weight: 600;
   line-height: 1.04;
-  letter-spacing: -.065em;
+  letter-spacing: -.055em;
   text-wrap: balance;
 }
 .teacher em {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
   color: #6f1022;
-  letter-spacing: -.055em;
+}
+.teacher p:not(.label) {
+  color: #4a3935;
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.35vw, 1.1rem);
+  margin-top: 1.1rem;
 }
 
-.pricing { padding: clamp(4rem, 8vw, 8rem) 5% 0; }
-.teacher p:not(.label) { color: #55453f; line-height: 1.7; font-size: 1.1rem; margin-top: 1.25rem; }
+.practical {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  width: min(90%, 72rem);
+  margin: clamp(2.25rem, 4.5vw, 4rem) auto;
+  padding: clamp(1.3rem, 3vw, 2.5rem);
+  border: 1px solid #b88a3b4a;
+  border-radius: 1.5rem;
+  background: #fffbf3db;
+}
+.practical h2 {
+  font-weight: 620;
+  font-size: clamp(1.35rem, 2.04vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.pricing, .plans > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.pricing a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -7px;
+  gap: .45rem;
+  color: #6f1022;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.pricing a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.plans { margin-top: .8rem; }
+.plans > div {
+  border-top: 1px solid #b88a3b4a;
+  padding-block: .95rem;
+  font-weight: 560;
+}
+.plans dt span {
+  display: block;
+  font-size: .85rem;
+  font-weight: 420;
+  color: #64534c;
+}
+.plans dd {
+  font-weight: 640;
+  color: #6f1022;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
 @media (max-width: 760px) {
-  .teacher { grid-template-columns: 1fr; }
-  .teacher h2 { font-size: clamp(2.25rem, 9vw, 3.75rem); }
-  .pricing h2 { font-size: 2.45rem; }
+  .teacher, .practical { grid-template-columns: 1fr; }
+  .teacher h2 { font-size: clamp(2.25rem, 9vw, 3.25rem); }
+  .practical { gap: 1.4rem; }
+  .plans > div { padding-block: .65rem; }
+  .plans dd { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .teacher > div, .pricing h2 {
+    .teacher > div {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
