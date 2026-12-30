@@ -25,8 +25,6 @@ export default function TarifsPage() {
           ))}
         </div>
 
-        <p className="mt-8 max-w-3xl leading-7 text-[#55453f]"><Link className="font-semibold underline" href="/cours/6e">Fiches de 6e</Link> · <Link className="font-semibold underline" href="/cours/4e">Cours de 4e</Link></p>
-
         <div className="mt-8 flex items-start gap-4 rounded-2xl border border-[#245447]/20 bg-[#f4fbf7] p-5 text-[#245447]">
           <ShieldCheck className="mt-0.5 shrink-0" size={22} />
           <p className="leading-7"><strong>Paiement sécurisé :</strong> Stripe traite la carte bancaire. DojoMath ne reçoit pas les données complètes de la carte. Aucun prélèvement récurrent n’est créé sans indication et validation explicites sur la page de paiement.</p>

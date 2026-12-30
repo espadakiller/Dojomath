@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Hourglass } from "lucide-react";
+import { ArrowLeft, Hourglass } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { chapters } from "@/lib/chapters";
-import { courses } from "@/lib/learning";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./Lessons.module.css";
 
@@ -25,12 +23,6 @@ export default function UpcomingLevel({ group, label, href }: Props) {
         <Link className={styles.back} href="/cours"><ArrowLeft size={18} /> Tous les niveaux</Link>
         <span className={styles.seal} aria-hidden="true"><Hourglass strokeWidth={1.2} /></span>
       </header>
-      <nav className={styles.ready} aria-label="Déjà en ligne">
-        <h2>Déjà en ligne</h2>
-        {courses.filter(({ slug }) => chapters[slug]?.length).map(({ label, slug }) => (
-          <Link href={`/cours/${slug}`} key={slug}>Maths en {label} <ArrowUpRight size={17} /></Link>
-        ))}
-      </nav>
     </main>
   );
 }

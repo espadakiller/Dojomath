@@ -35,18 +35,6 @@
 
 .pricing { padding: clamp(4rem, 8vw, 8rem) 5% 0; }
 .teacher p:not(.label) { color: #55453f; line-height: 1.7; font-size: 1.1rem; margin-top: 1.25rem; }
-.teacher a {
-  margin-top: 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  color: #6f1022;
-  border-bottom: 1px solid;
-  padding-bottom: .35rem;
-  font-weight: 600;
-}
-
-.closing { padding: 3rem 5% 7rem; }
 @media (max-width: 760px) {
   .teacher { grid-template-columns: 1fr; }
   .teacher h2 { font-size: clamp(2.25rem, 9vw, 3.75rem); }
@@ -54,7 +42,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .teacher > div, .pricing h2, .closing > div {
+    .teacher > div, .pricing h2 {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;

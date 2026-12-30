@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 export const metadata = pageMetadata("Résoudre une équation du premier degré - fiche méthode", "Une fiche méthode gratuite avec un exemple guidé pour résoudre une équation du premier degré.", "/ressources/equations-premier-degre");
 
@@ -29,17 +28,6 @@ export default function EquationResourcePage() {
             <p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={19} /> Vérification</p>
             <p className="mt-2">3 × 5 + 5 = 15 + 5 = 20. La solution est correcte.</p>
           </div>
-        </section>
-
-        <aside className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-[#6f1022]" aria-label="Pour continuer">
-          <Link href="/ressources/calcul-fractions" className="underline underline-offset-4">Revoir le calcul des fractions</Link>
-          <Link href="/cours/4e" className="underline underline-offset-4">Calcul littéral en 4e</Link>
-          <Link href="/cours-maths-college-en-ligne" className="underline underline-offset-4">Découvrir les cours au collège</Link>
-        </aside>
-        <section className="mt-8 rounded-[2rem] bg-[#6f1022] p-8 text-center text-[#fffaf3] md:p-10">
-          <h2 className="text-3xl font-semibold tracking-[-0.04em]">Une étape reste floue ?</h2>
-          <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#fffaf3]/80">Une séance individuelle permet de reprendre précisément les erreurs et d’avancer sur les exercices de ton cours.</p>
-          <Link href="/reservation" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#fffaf3] px-6 font-semibold text-[#6f1022]">Voir les créneaux <ArrowRight size={17} /></Link>
         </section>
       </article>
     </main>

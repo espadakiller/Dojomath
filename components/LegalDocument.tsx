@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export default function LegalDocument({
   eyebrow,
   title,
@@ -19,9 +17,6 @@ export default function LegalDocument({
         <p className="mt-4 text-sm text-[#645c58]">Dernière mise à jour : {updated}</p>
         <div className="mt-10 space-y-9 text-[1.03rem] leading-8 text-[#554c47] [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.03em] [&_h2]:text-[#171313] [&_li]:ml-5 [&_li]:list-disc [&_a]:font-semibold [&_a]:text-[#6f1022] [&_a]:underline">
           {children}
-        </div>
-        <div className="mt-12 border-t border-[#b88a3b]/25 pt-7 text-sm text-[#645c58]">
-          Une question ? <Link className="font-semibold text-[#6f1022]" href="/contact">Contactez DojoMath</Link> avant tout paiement.
         </div>
       </article>
     </main>

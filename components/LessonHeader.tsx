@@ -27,14 +27,6 @@ export default function LessonHeader({ level }: { level?: string }) {
           ))}
         </nav>
       </header>
-      {level && (
-        <nav className={styles.focus} aria-label="Fiches méthode">
-          <Link href={level === "4e" ? "/ressources/theoreme-pythagore-4e" : "/ressources/fractions-6e"}>
-            {level === "4e" ? "Pythagore en 4e" : "Les fractions en 6e"} · Exercices corrigés <ArrowUpRight size={16} />
-          </Link>
-          <Link href="/ressources/calcul-fractions">Additionner des fractions <ArrowUpRight size={16} /></Link>
-        </nav>
-      )}
       {!level && (
         <nav className={styles.pathways} aria-label="Autres parcours">
           {faces.filter(face => face.title !== "Collège").map(({ title, links }) => (

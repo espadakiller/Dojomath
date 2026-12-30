@@ -106,12 +106,6 @@ export default async function ServicePage({ params }: Props) {
             </article>
           ))}
         </section>
-
-        <section className="mt-12 rounded-[2rem] bg-[#6f1022] p-8 text-center text-[#fffaf3] md:p-12">
-          <h2 className="text-4xl font-semibold tracking-[-0.05em]">Commencer avec un besoin précis</h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#fffaf3]/80">Choisissez un créneau, indiquez le niveau et le chapitre : la séance sera préparée autour de l’objectif réel de l’élève.</p>
-          <Link href="/reservation" className="mt-7 inline-flex min-h-14 items-center justify-center rounded-full bg-[#fffaf3] px-7 font-semibold text-[#6f1022]">Réserver une séance</Link>
-        </section>
       </div>
     </main>
   );

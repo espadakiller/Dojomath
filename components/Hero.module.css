@@ -90,20 +90,6 @@
 .actions a:hover svg { transform: translateX(4px); }
 .price { margin-top: 1.1rem; color: #66544a; font-size: .9rem; }
 .price strong { color: var(--ink); }
-.explore {
-  display: none;
-  align-items: center;
-  gap: .5rem;
-  position: absolute;
-  bottom: .75rem;
-  padding: .5rem 0;
-  font-size: .85rem;
-  font-weight: 550;
-  color: #695148;
-}
-@media (min-width: 900px) and (min-height: 770px) {
-  .explore { display: flex; }
-}
 
 @media (max-width: 899px) {
   .hero { display: block; padding: 78px 6% 0; }

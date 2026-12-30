@@ -5,7 +5,7 @@ type PricingCardProps = {
   price: string;
   description: string;
   features: string[];
-  link: string;
+  link?: string;
   highlighted?: boolean;
   badge?: string;
   ctaLabel?: string;
@@ -21,11 +21,13 @@ export default function PricingCard({
   badge,
   ctaLabel = "Voir les détails",
 }: PricingCardProps) {
-  const isExternalLink = link.startsWith("http");
+  const isExternalLink = link?.startsWith("http");
 
   return (
     <div
-      className={`group relative flex h-full min-h-[455px] flex-col rounded-[2rem] border bg-[#fffaf3]/95 p-8 text-[#171313] shadow-lg shadow-[#6f1022]/5 backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:border-[#b88a3b]/70 hover:bg-[#6f1022] hover:text-[#fffaf3] hover:shadow-xl hover:shadow-[#6f1022]/18 ${
+      className={`relative flex h-full flex-col rounded-[2rem] border bg-[#fffaf3]/95 p-8 text-[#171313] shadow-lg shadow-[#6f1022]/5 backdrop-blur-sm ${
+        link ? "group min-h-[455px] transition duration-300 hover:-translate-y-2 hover:border-[#b88a3b]/70 hover:bg-[#6f1022] hover:text-[#fffaf3] hover:shadow-xl hover:shadow-[#6f1022]/18" : ""
+      } ${
         highlighted
           ? "border-[#b88a3b]/70 ring-1 ring-[#b88a3b]/25"
           : "border-[#b88a3b]/25"
@@ -59,14 +61,16 @@ export default function PricingCard({
         ))}
       </ul>
 
-      <a
-        href={link}
-        target={isExternalLink ? "_blank" : undefined}
-        rel={isExternalLink ? "noopener noreferrer" : undefined}
-        className="mt-8 inline-block w-full rounded-full bg-[#6f1022] px-6 py-4 text-center text-sm font-semibold text-[#fffaf3] transition hover:scale-[1.03] group-hover:bg-[#b88a3b] group-hover:text-[#171313]"
-      >
-        {ctaLabel}
-      </a>
+      {link && (
+        <a
+          href={link}
+          target={isExternalLink ? "_blank" : undefined}
+          rel={isExternalLink ? "noopener noreferrer" : undefined}
+          className="mt-8 inline-block w-full rounded-full bg-[#6f1022] px-6 py-4 text-center text-sm font-semibold text-[#fffaf3] transition hover:scale-[1.03] group-hover:bg-[#b88a3b] group-hover:text-[#171313]"
+        >
+          {ctaLabel}
+        </a>
+      )}
     </div>
   );
 }

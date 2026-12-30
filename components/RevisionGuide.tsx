@@ -1,10 +1,9 @@
-import Link from "next/link";
-import { ArrowRight, BookOpen, FileDown } from "lucide-react";
+import { BookOpen, FileDown } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs";
 import RevisionFigure from "./RevisionFigure";
 import ShareLesson from "./ShareLesson";
 import { chapters } from "@/lib/chapters";
-import { guides, type Guide } from "@/lib/revisions";
+import { type Guide } from "@/lib/revisions";
 import { absoluteUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./Revisions.module.css";
@@ -23,7 +22,6 @@ export default function RevisionGuide({ guide }: { guide: Guide }) {
   const href = `/ressources/${slug}`;
   const files = chapters[grade]?.flatMap(c => c.documents) ?? [];
   const library = documents.map(id => files.find(file => file.href === `/fiches/${grade}/${id}.pdf`));
-  const others = guides.filter(other => other.slug !== slug);
   const lesson = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
@@ -77,23 +75,13 @@ export default function RevisionGuide({ guide }: { guide: Guide }) {
                 <FileDown size={19} /> {file.title} · {file.pages} p.
               </a>
             ))}
-            <Link href={`/cours/${grade}`} className={styles.inline}>Tous les chapitres de maths en {grade} <ArrowRight size={16} /></Link>
           </section>
         )}
         <aside className={styles.parents}>
           <h2>Pour les parents</h2>
           <p>{parentTip}</p>
-          <p>Si cette étape reste difficile, je peux la reprendre avec votre enfant en visio. Une séance individuelle coûte 30 € pour une heure.</p>
-          <div className={styles.more}>
-            <Link href={grade === "Collège" ? "/reservation" : `/reservation?niveau=${grade}`}>Voir les créneaux <ArrowRight size={16} /></Link>
-            <Link href="/tarifs">Comparer les tarifs</Link>
-          </div>
         </aside>
       </article>
-      <nav className={styles.more} aria-label="Autres fiches gratuites">
-        {others.map(item => <Link key={item.slug} href={`/ressources/${item.slug}`}>{item.title} <ArrowRight size={16} /></Link>)}
-        <Link href="/ressources/equations-premier-degre">Résoudre une équation <ArrowRight size={16} /></Link>
-      </nav>
     </main>
   );
 }

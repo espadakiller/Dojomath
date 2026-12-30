@@ -19,10 +19,6 @@ export default function RevisionShelf() {
           </Link>
         ))}
       </div>
-      <div className={styles.more}>
-        <Link href="/cours/6e">Tous les cours de 6e <ArrowUpRight size={16} /></Link>
-        <Link href="/cours/4e">Tous les cours de 4e <ArrowUpRight size={16} /></Link>
-      </div>
     </section>
   );
 }

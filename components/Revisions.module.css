@@ -65,8 +65,8 @@ main > div > .shelf { width: 100%; }
 .tile .diagram { margin: 1.15rem 0 .6rem; }
 .tile h3 { font-size: clamp(1.42rem, 2.2vw, 1.95rem); margin-bottom: 1.2rem; }
 .count { font-size: .95rem; color: var(--body); margin-top: auto; }
-.more, .share { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.7rem; margin-top: 1.25rem; }
-.more a, .inline, .download, .share button {
+.share { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.7rem; margin-top: 1.25rem; }
+.download, .share button {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -74,8 +74,7 @@ main > div > .shelf { width: 100%; }
   font-weight: 600;
   color: var(--wine);
 }
-.more a, .inline { text-decoration: underline; text-underline-offset: .3rem; }
-.more svg, .download svg { flex: none; }
+.download svg { flex: none; }
 .guide { max-width: 1030px; padding-block: 8rem 5rem; }
 .top { display: grid; grid-template-columns: 1.18fr 1fr; align-items: center; gap: 2rem; }
 .guide h1 { font-size: clamp(2.3rem, 4.1vw, 3.4rem); margin-block: 1rem; }
@@ -104,8 +103,6 @@ main > div > .shelf { width: 100%; }
 .download:hover { text-decoration: underline; }
 .parents { background: var(--wine); color: #fffaf3; }
 .guide .parents p:not(.eyebrow) { color: #fff5e3; margin-top: .8rem; }
-.parents a { color: #fffaf3; }
-.parents a:first-child { padding: .8rem 1.3rem; border-radius: 2rem; background: #fffaf3; color: var(--wine); text-decoration: none; }
 @media (max-width: 840px) {
   .grid { grid-template-columns: 1fr; gap: 1rem; }
   .tile { display: grid; grid-template-columns: 1fr 1.5fr; column-gap: 1.3rem; align-items: center; }
@@ -126,7 +123,6 @@ main > div > .shelf { width: 100%; }
   .paper details p { margin-left: 0; }
   .share { gap: .4rem; }
   .share button { gap: .35rem; font-size: .83rem; padding: .3rem .75rem; }
-  .more { gap: .25rem 1rem; }
 }
 @media print {
   :global(body):has(.guide) { background: white; }

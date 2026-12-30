@@ -23,13 +23,6 @@ export default function ResourcesPage() {
         <Link href="/ressources/equations-premier-degre" className="mt-6 flex items-center justify-between gap-5 rounded-3xl border border-[#b88a3b]/30 bg-[#fffaf3] p-6 text-xl font-semibold text-[#6f1022]">
           Résoudre une équation du premier degré <ArrowRight size={20} className="shrink-0" />
         </Link>
-        <section className="mt-12 border-t border-[#b88a3b]/30 pt-8">
-          <h2 className="text-2xl font-semibold">Cours particuliers</h2>
-          <div className="mt-5 flex flex-wrap gap-6 font-semibold text-[#6f1022]">
-            <Link href="/cours-maths-college-en-ligne" className="underline underline-offset-4">Cours de maths au collège</Link>
-            <Link href="/contact" className="underline underline-offset-4">Poser une question</Link>
-          </div>
-        </section>
       </div>
     </main>
   );
