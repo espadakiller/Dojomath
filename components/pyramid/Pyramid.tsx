@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { faces as learningFaces } from "@/lib/learning";
 import { animatePyramid } from "./animate";
 import styles from "./Pyramid.module.css";
 
+function subscribePalette(update: () => void) {
+  window.addEventListener("hashchange", update);
+  return () => window.removeEventListener("hashchange", update);
+}
+
 export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
+  const original = useSyncExternalStore(subscribePalette, () => window.location.hash === "#rouge-or", () => false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const links = useRef<HTMLDivElement>(null);
@@ -16,8 +22,8 @@ export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
   const face = selected === null ? null : faces[selected];
 
   useEffect(() => {
-    if (canvas.current) return animatePyramid(canvas.current, () => selection.current);
-  }, []);
+    if (canvas.current) return animatePyramid(canvas.current, () => selection.current, original);
+  }, [original]);
 
   function select(index: number | null) {
     selection.current = index;
@@ -32,6 +38,7 @@ export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
   return (
     <nav
       id="objectifs"
+      data-palette={original ? "rouge-or" : "vert-argent"}
       className={styles.pyramid}
       aria-label="Explorer les cours et les annales"
       onKeyDown={event => {
@@ -63,7 +70,7 @@ export default function Pyramid({ faces }: { faces: typeof learningFaces }) {
         </div>
       </div>
       <div className={styles.stage} data-active={!!face} data-inlays={!!face && face.links.length < 4}>
-        <canvas ref={canvas} aria-hidden="true" />
+        <canvas key={String(original)} ref={canvas} aria-hidden="true" />
         <div className={styles.poster} aria-hidden="true" />
         <div id="parcours" ref={links} aria-live="polite">
           {face && (

@@ -42,6 +42,9 @@
 .stage[data-active="true"] .poster { background-image: url("/pyramide-face.webp"); }
 
 .stage[data-inlays="true"] .poster { background-image: url("/pyramide-matieres.webp"); }
+.pyramid[data-palette="vert-argent"] .poster { background-image: url("/pyramide-verte.webp"); }
+.pyramid[data-palette="vert-argent"] .stage[data-active="true"] .poster { background-image: url("/pyramide-verte-face.webp"); }
+.pyramid[data-palette="vert-argent"] .stage[data-inlays="true"] .poster { background-image: url("/pyramide-verte-matieres.webp"); }
 
 .menu {
   position: relative;
@@ -163,6 +166,18 @@
 .choices[data-count="4"] a:last-child, .choices[data-count="3"] a:first-child {
   color: #651524;
   text-shadow: 0 1px 1px #fff3d4, 0 -1px 0 #47180555;
+}
+.pyramid[data-palette="vert-argent"] .choices a {
+  color: #eef6f4;
+  text-shadow: 0 2px 3px #001c16;
+}
+.pyramid[data-palette="vert-argent"] .choices[data-count="4"] a:last-child,
+.pyramid[data-palette="vert-argent"] .choices[data-count="3"] a:first-child {
+  color: #073e2c;
+  text-shadow: 0 1px 1px white;
+}
+.pyramid[data-palette="vert-argent"] .choices a:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 4px #a0ffcb);
 }
 .choices a:focus-visible {
   outline: 2px solid #fff4bf;

@@ -47,6 +47,8 @@ in vec2 surface;
 in vec2 panel;
 uniform float time;
 uniform vec3 gleam;
+uniform bool original;
+vec3 tone(vec3 green, vec3 red) { return original ? red : green; }
 out vec4 color;
 
 float sat(float v) { return clamp(v, 0., 1.); }
@@ -72,11 +74,11 @@ vec3 dojo(float light, float grain) {
   float joinery = 1. - smoothstep(-aa, aa, edge);
   float shadow = .17 * exp(-22. * max(frame, 0.)) + .065 * exp(-53. * max(grid, 0.));
   float glow = .22 * light + .12 * surface.y + .09 * grain;
-  vec3 paper = mix(vec3(.86,.61,.32), vec3(1.,.959,.795),
+  vec3 paper = mix(tone(vec3(.52,.67,.59), vec3(.86,.61,.32)), tone(vec3(.99,1.,.94), vec3(1.,.959,.795)),
     sat(.7 - .31 * p.x + glow + .14 * p.y));
   paper *= 1. - shadow - .23 * smoothstep(.78, 1., p.x + p.y);
   float bevel = 1. - smoothstep(0., .012 + aa, abs(edge + .004));
-  vec3 cedar = mix(vec3(.16,.055,.025), vec3(.71,.41,.19),
+  vec3 cedar = mix(tone(vec3(.038,.084,.069), vec3(.16,.055,.025)), tone(vec3(.52,.62,.56), vec3(.71,.41,.19)),
     sat(.13 + glow + .43 * bevel + .095 * grain));
   return mix(paper, cedar, joinery);
 }
@@ -98,12 +100,12 @@ void main() {
     l += gloss * 0.21 + 0.23 * sweep + 0.062 * r.x - 0.17 * beam(reflection + 0.23, .21);
     l -= 0.19 * beam(0.55 * point.x + point.y + r.x - .3, .46);
     l = sat(l * surface.y + 0.036 * grain);
-    finish = mix(vec3(.24,.105,.034), vec3(.82,.655,.43), sat(l * 1.44));
-    finish = mix(finish, vec3(1.,.95,.80), smoothstep(.57, 1., l));
+    finish = mix(tone(vec3(.074,.102,.107), vec3(.24,.105,.034)), tone(vec3(.715,.78,.79), vec3(.82,.655,.43)), sat(l * 1.44));
+    finish = mix(finish, tone(vec3(.99,1.,1.), vec3(1.,.95,.80)), smoothstep(.57, 1., l));
   } else if (surface.x < 1.5) {
     float shine = pow(sat(dot(light, r)), 15.);
-    finish = mix(vec3(.17,.028,.052), vec3(.57,.194,.201), sat(l)) * surface.y;
-    finish += vec3(.5,.32,.19) * (shine * .68 + .18 * gloss + .18 * sweep);
+    finish = mix(tone(vec3(.007,.074,.050), vec3(.17,.028,.052)), tone(vec3(.022,.45,.273), vec3(.57,.194,.201)), sat(l)) * surface.y;
+    finish += tone(vec3(.29,.57,.45), vec3(.5,.32,.19)) * (shine * .68 + .18 * gloss + .18 * sweep);
   } else {
     finish = dojo(l + .16 * sweep, grain);
   }
@@ -111,7 +113,7 @@ void main() {
 }
 `;
 
-export function createPyramid(canvas: HTMLCanvasElement) {
+export function createPyramid(canvas: HTMLCanvasElement, original: boolean) {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
   if (!gl) return null;
   const program = gl.createProgram();
@@ -133,6 +135,7 @@ export function createPyramid(canvas: HTMLCanvasElement) {
     return null;
   }
   gl.useProgram(program);
+  gl.uniform1i(gl.getUniformLocation(program, "original"), original ? 1 : 0);
   gl.enable(gl.DEPTH_TEST);
   gl.enable(gl.CULL_FACE);
   const buffer = gl.createBuffer();

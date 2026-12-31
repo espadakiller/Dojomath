@@ -5,7 +5,7 @@ const duration = 720;
 
 // Keep the four destinations attached to the same physical faces. Shortest
 // turns also let a new hover interrupt a rotation without jumping.
-export function animatePyramid(canvas: HTMLCanvasElement, selection: () => number | null) {
+export function animatePyramid(canvas: HTMLCanvasElement, selection: () => number | null, original: boolean) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let model: ReturnType<typeof createPyramid> | undefined;
   let frame = 0;
@@ -86,7 +86,7 @@ export function animatePyramid(canvas: HTMLCanvasElement, selection: () => numbe
       if (reduced.matches) delete canvas.dataset.live;
       return;
     }
-    if (model === undefined) model = createPyramid(canvas);
+    if (model === undefined) model = createPyramid(canvas, original);
     if (!model) return;
     const width = Math.min(1320, Math.round(canvas.clientWidth * Math.max(1.6, devicePixelRatio)));
     if (width !== canvas.width) {
