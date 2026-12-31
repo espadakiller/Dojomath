@@ -10,10 +10,8 @@ import Hero from "@/components/Hero";
 import { pricingPlans } from "@/lib/pricing";
 
 const chalk = localFont({
-  src: [
-    { path: "./fonts/caveat-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/caveat-latin-600-normal.woff2", weight: "600" },
-  ],
+  src: "./fonts/cabin-sketch/files/cabin-sketch-latin-700-normal.woff2",
+  weight: "700",
 });
 
 export const metadata = pageMetadata(

@@ -14,15 +14,25 @@
   width: min(91%, 75rem);
   margin: clamp(2rem, 4vw, 4rem) auto 0;
   padding: clamp(3rem, 6vw, 5rem) min(6vw, 5.5rem) clamp(4.5rem, 8.5vw, 7rem);
-  background: #204337;
-  border-radius: .45rem;
-  box-shadow: 0 12px 24px -13px #45230d70;
+  background: linear-gradient(#204337, #204337) center / 90% 94% no-repeat;
+  filter: drop-shadow(0 6px 5px #45230d30);
 }
 .teacher::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(-30 * var(--scale)) calc(-42 * var(--scale)) calc(-28 * var(--scale));
+  /* The tray projects beyond both uprights. Keep its two sloped ends
+     inside the fixed corners of the nine-slice frame. */
+  --side: calc(39 * var(--scale));
+  --joint: calc(100% - 58 * var(--scale));
+  --lip: calc(100% - 43 * var(--scale));
+  inset: calc(-27 * var(--scale)) calc(-17 * var(--scale)) calc(-25 * var(--scale));
+  clip-path: polygon(
+    var(--side) 0, calc(100% - var(--side)) 0,
+    calc(100% - var(--side)) var(--joint),
+    100% var(--lip), calc(100% - 2px) 100%,
+    2px 100%, 0 var(--lip), var(--side) var(--joint)
+  );
   border-image: url("/tableau-dojo.png") 82 96 118 fill / calc(82 * var(--scale)) calc(96 * var(--scale)) calc(118 * var(--scale)) stretch;
   filter: saturate(.72) brightness(.92);
 }
@@ -30,23 +40,23 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 3%;
+  inset: 6%;
   background: radial-gradient(ellipse 52% 62% at 73% 48%, #091d18a1, transparent);
 }
 .writing {
   color: #fffcf0;
   text-shadow: 0 1px 3px #14271e55;
-  font-weight: 500;
-  font-size: clamp(1.38rem, 2.12vw, 1.78rem);
-  line-height: 1.19;
+  font-weight: 700;
+  font-size: clamp(1.09rem, 1.72vw, 1.42rem);
+  line-height: 1.32;
   text-wrap: pretty;
 }
 .writing[data-waiting] { opacity: 0; }
 .writing h2 {
   font-family: inherit;
   font-size: 1.87em;
-  font-weight: 600;
-  line-height: 1.03;
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -.025em;
 }
 .writing h2 span { display: block; }
@@ -60,8 +70,8 @@
   }
   .teacher::after { background: radial-gradient(ellipse 64% 41% at 50% 71%, #091d18ae, transparent); }
   .teacher > div:first-child { width: min(100%, 22rem); }
-  .writing { font-size: clamp(1.28rem, 5vw, 1.6rem); }
-  .writing h2 { font-size: clamp(1.72rem, 7.8vw, 2.75rem); }
+  .writing { font-size: clamp(1.04rem, 4.65vw, 1.3rem); }
+  .writing h2 { font-size: clamp(1.45rem, 6.7vw, 2.4rem); }
 }
 
 .practical {
