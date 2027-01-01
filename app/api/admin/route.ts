@@ -23,6 +23,8 @@ import {
   readJsonBody,
 } from "@/lib/security";
 import { isPlanId } from "@/lib/stripe";
+import { hasSupabaseStorage } from "@/lib/supabase-store";
+import { assertPrivateStorage, deleteRaceData } from "@/lib/race/store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -155,6 +157,10 @@ async function handlePATCH(request: Request) {
       return jsonError("Compte introuvable.", 404);
     }
 
+    if (hasSupabaseStorage) {
+      await assertPrivateStorage();
+      await deleteRaceData(account.id);
+    }
     await deleteBookingsByAccount(account.id);
     await deleteAccount(account.id);
 

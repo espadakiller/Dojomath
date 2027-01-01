@@ -11,7 +11,13 @@ export default function ConfidentialitePage() {
     <LegalDocument eyebrow="Données personnelles" title="Politique de confidentialité">
       <section>
         <h2>Données collectées</h2>
-        <p>DojoMath collecte uniquement les informations nécessaires à la réponse aux demandes, à la création d’un compte, au paiement et à l’organisation des cours : identité du parent ou client, adresse électronique, nom et niveau de l’élève, objectif du cours, réservations et historique de compte.</p>
+        <p>DojoMath utilise les informations nécessaires aux demandes de contact, au compte, au paiement et aux cours. Elles comprennent l’identité du parent ou client, l’adresse électronique, le nom et le niveau de l’élève, l’objectif du cours, les réservations et l’historique de compte.</p>
+      </section>
+      <section>
+        <h2>La course du dojo</h2>
+        <p>Sans suivi, les réponses restent dans le navigateur le temps de la partie. Le suivi est facultatif. Pour l’activer, le parent, le représentant légal ou l’élève majeur se connecte et donne son accord.</p>
+        <p>À la fin de chaque course suivie, le nom et le prénom de l’élève, la date, les réponses, les questions passées et le bilan sont enregistrés dans un espace privé sur Supabase. L’historique du compte présente les 20 dernières courses. Le professeur peut consulter le rapport détaillé et en conserver une copie privée sur le Google Drive de DojoMath pour préparer les cours. L’estimation du niveau est indicative.</p>
+        <p>Vous pouvez arrêter le suivi dans « Ma progression ». Pour faire effacer des bilans déjà enregistrés, y compris les copies sur Drive, contactez DojoMath. Ces bilans sont conservés pour la durée du suivi et doivent être supprimés à la fermeture du compte.</p>
       </section>
       <section>
         <h2>Finalités et bases légales</h2>

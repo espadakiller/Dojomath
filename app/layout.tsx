@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "@id": absoluteUrl("/#organization"),
         name: siteConfig.name,
         url: siteConfig.url,
-        logo: absoluteUrl("/dojomath-logo-horizontal.png"),
+        logo: absoluteUrl("/icon.png"),
       },
       {
         "@type": "WebSite",

@@ -4,12 +4,14 @@ import { useMemo, useState } from "react";
 import {
   CalendarDays,
   Coins,
+  LogOut,
   RefreshCw,
   ShieldCheck,
   Trash2,
   UserRound,
 } from "lucide-react";
 
+import AdminRaceReports from "@/components/AdminRaceReports";
 import type { PublicAccount } from "@/lib/accounts";
 import type { BookingRecord, BookingStatus } from "@/lib/booking";
 import { formatDateLabel } from "@/lib/booking";
@@ -45,6 +47,11 @@ const statusLabels = {
 } satisfies Record<BookingStatus, string>;
 
 export default function AdminDashboard() {
+  const [session, setSession] = useState(0);
+  return <AdminSession key={session} onLogout={() => setSession((id) => id + 1)} />;
+}
+
+function AdminSession({ onLogout }: { onLogout: () => void }) {
   const [token, setToken] = useState("");
   const [data, setData] = useState<AdminData | null>(null);
   const [message, setMessage] = useState("");
@@ -66,17 +73,22 @@ export default function AdminDashboard() {
     [data],
   );
 
-  async function api<T>(init?: RequestInit) {
-    const response = await fetch("/api/admin", {
-      ...init,
-      headers: {
-        "Content-Type": "application/json",
-        "x-dojomath-admin-token": token,
-        ...(init?.headers ?? {}),
-      },
-      cache: "no-store",
-    });
-    return (await response.json()) as T;
+  async function api<T>(init?: RequestInit): Promise<T | AdminError> {
+    try {
+      const response = await fetch("/api/admin", {
+        ...init,
+        headers: {
+          "Content-Type": "application/json",
+          "x-dojomath-admin-token": token,
+          ...(init?.headers ?? {}),
+        },
+        cache: "no-store",
+      });
+      if (data && (response.status === 401 || response.status === 403)) onLogout();
+      return (await response.json()) as T;
+    } catch {
+      return { ok: false, message: "Impossible de joindre le serveur. Réessayez." };
+    }
   }
 
   async function loadAdminData() {
@@ -140,7 +152,7 @@ export default function AdminDashboard() {
 
   async function deleteAccountById(account: PublicAccount) {
     const confirmed = window.confirm(
-      `Supprimer le compte ${account.email} et ses réservations ?`,
+      `Supprimer le compte ${account.email}, ses réservations et ses bilans du site ? Pensez à supprimer aussi les éventuelles copies privées dans Drive.`,
     );
 
     if (!confirmed) {
@@ -180,23 +192,36 @@ export default function AdminDashboard() {
               Suivi des comptes, réservations, crédits et demandes clients.
             </p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[520px]">
-            <input
-              value={token}
-              onChange={(event) => setToken(event.target.value)}
-              type="password"
-              className="min-h-12 flex-1 rounded-full border border-[#b88a3b]/30 bg-[#fffaf6] px-5 outline-none focus:border-[#6f1022]"
-              placeholder="Token admin"
-            />
+          <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[520px] lg:justify-end">
+            {!data && (
+              <input
+                value={token}
+                onChange={(event) => setToken(event.target.value)}
+                type="password"
+                disabled={loading}
+                className="min-h-12 flex-1 rounded-full border border-[#b88a3b]/30 bg-[#fffaf6] px-5 outline-none focus:border-[#6f1022]"
+                placeholder="Token admin"
+              />
+            )}
             <button
               type="button"
               onClick={loadAdminData}
               disabled={!token || loading}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#6f1022] px-6 text-sm font-semibold text-[#fffaf3] disabled:opacity-50"
             >
-              <ShieldCheck size={17} />
-              Ouvrir
+              {data ? <RefreshCw size={17} /> : <ShieldCheck size={17} />}
+              {data ? "Actualiser" : "Ouvrir"}
             </button>
+            {data && (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/30 bg-[#fffaf6] px-5 text-sm font-semibold text-[#6f1022] hover:border-[#6f1022]"
+              >
+                <LogOut size={17} />
+                Se déconnecter
+              </button>
+            )}
           </div>
         </div>
 
@@ -281,6 +306,7 @@ export default function AdminDashboard() {
                   <p className="mt-2 text-sm font-semibold text-[#6f1022]">
                     {account.tokens} jeton{account.tokens > 1 ? "s" : ""}
                   </p>
+                  <AdminRaceReports accountId={account.id} token={token} onLogout={onLogout} />
                   <button
                     type="button"
                     onClick={() => deleteAccountById(account)}

@@ -16,7 +16,7 @@
   position: absolute;
   z-index: -1;
   inset: -10% -5% -10% 47%;
-  background: url("/dojomath-logo-mark.png") center right 23% / auto 100% no-repeat;
+  background: url("/dojomath-logo-mark.svg") center right 23% / auto 100% no-repeat;
   opacity: .065;
   transform: rotate(-12deg);
   pointer-events: none;
