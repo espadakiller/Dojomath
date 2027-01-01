@@ -10,7 +10,7 @@ export default function LessonHeader({ level }: { level?: string }) {
   return (
     <>
       <header className={styles.cover}>
-        <div className={styles.ribbon}>Tout est gratuit</div>
+        <div className={styles.ribbon}>Gratuit</div>
         <p className={styles.kicker}><BookOpen size={17} /> Collège</p>
         <h1 className={level ? styles.gradeTitle : undefined}>
           {level ? <>Maths en <em>{level[0]}<sup>e</sup></em></>

@@ -480,7 +480,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
   const currentStep = steps.find(step => !step.done);
 
   return (
-    <div className={styles.booking}>
+    <div className={styles.booking} data-connected={!!account}>
       <nav className={styles.progress} aria-label="Étapes de réservation">
         {steps.map((step, index) => (
           <a
@@ -506,7 +506,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                 type="button"
                 disabled={dayPage === 0}
                 onClick={() => setDayPage((current) => Math.max(current - 1, 0))}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b88a3b]/35 bg-[#fffaf6] text-[#6f1022] disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-(--metal)/35 bg-(--paper) text-(color:--accent) disabled:opacity-40"
                 aria-label="Semaine précédente"
               >
                 <ChevronLeft size={18} />
@@ -519,7 +519,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                     Math.min(current + 1, totalDayPages - 1),
                   )
                 }
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b88a3b]/35 bg-[#fffaf6] text-[#6f1022] disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-(--metal)/35 bg-(--paper) text-(color:--accent) disabled:opacity-40"
                 aria-label="Semaine suivante"
               >
                 <ChevronRight size={18} />
@@ -529,7 +529,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
 
           <label className="mb-4 block text-sm font-semibold">
             Formule de cours
-            <select className="mt-2 block w-full rounded-xl border border-[#b88a3b]/40 bg-white p-3 text-base" value={selectedPlanId} disabled={Boolean(reschedulingBooking)} onChange={event => selectPlan(event.target.value as PlanId)}>
+            <select className="mt-2 block w-full rounded-xl border border-(--metal)/40 bg-white p-3 text-base" value={selectedPlanId} disabled={Boolean(reschedulingBooking)} onChange={event => selectPlan(event.target.value as PlanId)}>
               {pricingPlans.map(plan => <option key={plan.id} value={plan.id}>{plan.title} · {plan.price} · {plan.duration}</option>)}
             </select>
           </label>
@@ -550,8 +550,8 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                   }}
                   className={`min-h-12 rounded-xl border px-1 py-2 text-left transition ${
                     active
-                      ? "border-[#6f1022] bg-[#6f1022] text-[#fffaf3]"
-                      : "border-[#b88a3b]/25 bg-[#fffaf6] text-[#171313] hover:border-[#b88a3b]/70"
+                      ? "border-(--accent) bg-(--accent) text-white"
+                      : "border-(--metal)/25 bg-(--paper) text-[#171313] hover:border-(--metal)/70"
                   } disabled:cursor-not-allowed disabled:opacity-35`}
                 >
                   <span className="block text-xs font-semibold sm:text-sm">
@@ -609,8 +609,8 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
           </div>
 
           {account && (
-            <div className="rounded-[1.2rem] border border-[#245447]/20 bg-white/80 p-5 text-[#171313]">
-              <div className="mb-4 inline-flex min-h-9 items-center gap-2 rounded-full bg-[#245447] px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#fffaf3]">
+            <div className="rounded-[1.2rem] border border-(--accent)/20 bg-white/80 p-5 text-[#171313]">
+              <div className="mb-4 inline-flex min-h-9 items-center gap-2 rounded-full bg-(--accent) px-4 text-xs font-semibold uppercase tracking-[0.14em] text-white">
                 <Check size={16} />
                 Connecté
               </div>
@@ -620,16 +620,16 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               <p className="mt-1 text-sm text-[#645c58]">{account.email}</p>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#245447]/15 bg-white/70 px-4 py-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#245447]">
+                <div className="rounded-xl border border-(--accent)/15 bg-white/70 px-4 py-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-(color:--accent)">
                     Solde
                   </p>
                   <p className="mt-1 text-lg font-semibold text-[#171313]">
                     {account.tokens} h
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#245447]/15 bg-white/70 px-4 py-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#245447]">
+                <div className="rounded-xl border border-(--accent)/15 bg-white/70 px-4 py-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-(color:--accent)">
                     Statut
                   </p>
                   <p className="mt-1 text-lg font-semibold text-[#171313]">
@@ -642,8 +642,8 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                 <p
                   className={`mt-4 rounded-xl border px-4 py-3 text-sm font-semibold ${
                     authNotice.type === "error"
-                      ? "border-[#d14f72]/25 bg-[#fffaf6] text-[#6f1022]"
-                      : "border-[#245447]/20 bg-white/70 text-[#245447]"
+                      ? "border-[#d14f72]/25 bg-[#fff4f5] text-[#89132a]"
+                      : "border-(--accent)/20 bg-white/70 text-(color:--accent)"
                   }`}
                 >
                   {authNotice.message}
@@ -653,7 +653,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               <button
                 type="button"
                 onClick={logout}
-                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#245447]/25 bg-white/70 px-5 text-sm font-semibold text-[#245447] transition hover:border-[#245447]"
+                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-(--accent)/25 bg-white/70 px-5 text-sm font-semibold text-(color:--accent) transition hover:border-(--accent)"
               >
                 <LogOut size={16} />
                 Déconnexion
@@ -692,7 +692,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                       maxLength={80}
                       value={firstName}
                       onChange={(event) => setFirstName(event.target.value)}
-                      className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
+                      className="w-full rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-(--accent)"
                       placeholder="Prénom"
                     />
                   </label>
@@ -706,7 +706,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                       maxLength={80}
                       value={lastName}
                       onChange={(event) => setLastName(event.target.value)}
-                      className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
+                      className="w-full rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-(--accent)"
                       placeholder="Nom"
                     />
                   </label>
@@ -725,7 +725,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                     maxLength={254}
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
+                    className="w-full rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-(--accent)"
                     placeholder="parent@email.fr"
                   />
                 </label>
@@ -742,7 +742,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                     maxLength={128}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
+                    className="w-full rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-(--accent)"
                     placeholder="8 caractères minimum"
                   />
                 </label>
@@ -752,8 +752,8 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                 <p
                   className={`mt-4 rounded-xl border px-4 py-3 text-sm font-semibold ${
                     authNotice.type === "error"
-                      ? "border-[#d14f72]/25 bg-[#fffaf6] text-[#6f1022]"
-                      : "border-[#245447]/20 bg-[#f4fbf7] text-[#245447]"
+                      ? "border-[#d14f72]/25 bg-[#fff4f5] text-[#89132a]"
+                      : "border-(--accent)/20 bg-(--tint) text-(color:--accent)"
                   }`}
                 >
                   {authNotice.message}
@@ -838,8 +838,8 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
           </div>
 
           {reschedulingBooking && (
-            <div className="mb-5 rounded-[1.15rem] border border-[#245447]/20 bg-[#f4fbf7] p-4">
-              <p className="text-sm font-semibold text-[#245447]">
+            <div className="mb-5 rounded-[1.15rem] border border-(--accent)/20 bg-(--tint) p-4">
+              <p className="text-sm font-semibold text-(color:--accent)">
                 Déplacement en cours
               </p>
               <p className="mt-1 text-sm leading-6 text-[#645c58]">
@@ -855,7 +855,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                   setSelectedSlot("");
                   setMessage("");
                 }}
-                className="mt-3 inline-flex min-h-9 items-center justify-center rounded-full border border-[#245447]/25 bg-white px-4 text-xs font-semibold text-[#245447]"
+                className="mt-3 inline-flex min-h-9 items-center justify-center rounded-full border border-(--accent)/25 bg-white px-4 text-xs font-semibold text-(color:--accent)"
               >
                 Annuler le déplacement
               </button>
@@ -863,22 +863,22 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
           )}
 
           <div className="mb-5 grid grid-cols-3 gap-2">
-            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6f1022]">
+            <div className="rounded-xl border border-(--metal)/25 bg-(--paper) px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-(color:--accent)">
                 Formule
               </p>
               <p className="mt-1 font-semibold text-[#171313]">{selectedPlan.title}</p>
             </div>
-            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6f1022]">
+            <div className="rounded-xl border border-(--metal)/25 bg-(--paper) px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-(color:--accent)">
                 Durée
               </p>
               <p className="mt-1 font-semibold text-[#171313]">
                 {selectedRule.durationHours} h
               </p>
             </div>
-            <div className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6f1022]">
+            <div className="rounded-xl border border-(--metal)/25 bg-(--paper) px-2 py-3 text-[.8rem] sm:px-4 sm:text-base">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-(color:--accent)">
                 Solde
               </p>
               <p className="mt-1 font-semibold text-[#171313]">
@@ -898,7 +898,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                 maxLength={80}
                 value={studentName}
                 onChange={(event) => setStudentName(event.target.value)}
-                className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
+                className="w-full rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-(--accent)"
                 placeholder="Nom de l'élève"
               />
             </label>
@@ -909,7 +909,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               <select
                 value={level}
                 onChange={(event) => setLevel(event.target.value)}
-                className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition focus:border-[#6f1022]"
+                className="w-full rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition focus:border-(--accent)"
               >
                 {levels.map((item) => (
                   <option key={item}>{item}</option>
@@ -927,7 +927,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               maxLength={160}
               value={topic}
               onChange={(event) => setTopic(event.target.value)}
-              className="w-full rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
+              className="w-full rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-(--accent)"
               placeholder="Contrôle, chapitre, brevet..."
             />
           </label>
@@ -941,7 +941,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
               rows={4}
-              className="w-full resize-none rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-[#6f1022]"
+              className="w-full resize-none rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-[#171313] outline-none transition placeholder:text-[#645c58]/60 focus:border-(--accent)"
               placeholder="Difficultés, disponibilités récurrentes, informations parents..."
             />
           </label>
@@ -950,8 +950,8 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
             <p
               className={`mt-4 rounded-xl px-4 py-3 text-sm font-semibold ${
                 status === "error"
-                  ? "border border-[#d14f72]/25 bg-[#fffaf6] text-[#6f1022]"
-                  : "border border-[#b88a3b]/25 bg-[#f4fbf7] text-[#245447]"
+                  ? "border border-[#d14f72]/25 bg-[#fff4f5] text-[#89132a]"
+                  : "border border-(--metal)/25 bg-(--tint) text-(color:--accent)"
               }`}
             >
               {message}
@@ -998,11 +998,11 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               {bookings.slice(0, 6).map((booking) => (
                 <article
                   key={booking.id}
-                  className="rounded-[1.15rem] border border-[#b88a3b]/25 bg-[#fffaf6] p-4"
+                  className="rounded-[1.15rem] border border-(--metal)/25 bg-(--paper) p-4"
                 >
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <p className="font-semibold text-[#171313]">{booking.planTitle}</p>
-                    <span className="rounded-full bg-[#6f1022] px-3 py-1 text-xs font-semibold text-[#fffaf3]">
+                    <span className="rounded-full bg-(--accent) px-3 py-1 text-xs font-semibold text-white">
                       {getBookingStatusLabel(booking.status)}
                     </span>
                   </div>
@@ -1018,7 +1018,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                     {booking.topic}
                   </p>
                   {cancellingBookingId === booking.id && (
-                    <div className="mt-4 rounded-xl border border-[#b88a3b]/30 bg-white p-3">
+                    <div className="mt-4 rounded-xl border border-(--metal)/30 bg-white p-3">
                       <label className="block">
                         <span className="mb-2 block text-xs font-semibold text-[#171313]">
                           Motif de l’annulation
@@ -1030,7 +1030,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                           }
                           rows={3}
                           maxLength={800}
-                          className="w-full resize-none rounded-lg border border-[#b88a3b]/30 bg-[#fffaf6] px-3 py-2 text-sm text-[#171313] outline-none transition focus:border-[#6f1022]"
+                          className="w-full resize-none rounded-lg border border-(--metal)/30 bg-(--paper) px-3 py-2 text-sm text-[#171313] outline-none transition focus:border-(--accent)"
                           placeholder="Expliquez brièvement votre demande..."
                         />
                       </label>
@@ -1042,7 +1042,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                             setCancellationReason("");
                             setChangeStatus(null);
                           }}
-                          className="min-h-10 rounded-full border border-[#b88a3b]/35 px-3 text-xs font-semibold text-[#645c58] transition hover:border-[#6f1022]"
+                          className="min-h-10 rounded-full border border-(--metal)/35 px-3 text-xs font-semibold text-[#645c58] transition hover:border-(--accent)"
                         >
                           Retour
                         </button>
@@ -1053,7 +1053,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                             status === "loading"
                           }
                           onClick={() => requestBookingCancellation(booking.id)}
-                          className="min-h-10 rounded-full bg-[#6f1022] px-3 text-xs font-semibold text-[#fffaf3] transition hover:bg-[#8a1730] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="min-h-10 rounded-full bg-(--accent) px-3 text-xs font-semibold text-white transition hover:bg-(--accent-hover) disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           Confirmer
                         </button>
@@ -1064,8 +1064,8 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                     <p
                       className={`mt-3 rounded-xl border px-3 py-2 text-xs font-semibold ${
                         changeStatus.type === "error"
-                          ? "border-[#d14f72]/25 bg-white text-[#6f1022]"
-                          : "border-[#245447]/20 bg-[#f4fbf7] text-[#245447]"
+                          ? "border-[#d14f72]/25 bg-white text-[#89132a]"
+                          : "border-(--accent)/20 bg-(--tint) text-(color:--accent)"
                       }`}
                     >
                       {changeStatus.message}
@@ -1078,7 +1078,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                       <button
                         type="button"
                         onClick={() => startReschedule(booking)}
-                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/35 bg-white px-3 text-xs font-semibold text-[#6f1022] transition hover:border-[#6f1022]"
+                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-(--metal)/35 bg-white px-3 text-xs font-semibold text-(color:--accent) transition hover:border-(--accent)"
                       >
                         <RefreshCw size={14} />
                         Déplacer
@@ -1090,7 +1090,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                           setCancellationReason("");
                           setChangeStatus(null);
                         }}
-                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#b88a3b]/35 bg-white px-3 text-xs font-semibold text-[#6f1022] transition hover:border-[#6f1022]"
+                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-(--metal)/35 bg-white px-3 text-xs font-semibold text-(color:--accent) transition hover:border-(--accent)"
                       >
                         <XCircle size={14} />
                         Annuler
@@ -1102,7 +1102,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
                       href={booking.videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#6f1022] px-4 text-sm font-semibold text-[#fffaf3] transition hover:scale-[1.02] hover:bg-[#8a1730]"
+                      className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-(--accent) px-4 text-sm font-semibold text-white transition hover:scale-[1.02] hover:bg-(--accent-hover)"
                     >
                       <Video size={16} />
                       Rejoindre la visio
@@ -1112,7 +1112,7 @@ export default function BookingEmbed({ initialPlan, initialLevel = "3e", initial
               ))}
             </div>
           ) : (
-            <p className="rounded-xl border border-[#b88a3b]/25 bg-[#fffaf6] px-4 py-3 text-sm text-[#645c58]">
+            <p className="rounded-xl border border-(--metal)/25 bg-(--paper) px-4 py-3 text-sm text-[#645c58]">
               {account ? "Aucune réservation pour ce compte." : "Après confirmation, votre cours apparaîtra ici."}
             </p>
           )}

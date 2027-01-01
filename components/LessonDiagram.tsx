@@ -1,6 +1,6 @@
-import type { Chapter } from "@/lib/chapters";
+import type { LessonNote } from "@/lib/chapters";
 
-type Diagram = NonNullable<Chapter["diagram"]>;
+type Diagram = NonNullable<LessonNote["diagram"]>;
 
 // The worked example below each diagram also gives the values in plain text.
 const figures = {

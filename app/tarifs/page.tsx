@@ -15,7 +15,15 @@ export default function TarifsPage() {
     <main className="px-5 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
         <Breadcrumbs items={[{ label: "Cours particuliers", href: "/tarifs" }]} />
-        <h1 className="sr-only">Cours particuliers de maths en ligne</h1>
+        <header className="mb-9 grid items-center gap-5 lg:grid-cols-[.9fr_1.1fr] lg:gap-12">
+          <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-.05em] sm:text-5xl lg:text-6xl">
+            Comment se passe <em className="font-serif font-normal text-[#6f1022]">un cours&nbsp;?</em>
+          </h1>
+          <div className="max-w-2xl space-y-3 text-base leading-relaxed text-[#493831] md:text-lg">
+            <p>Je donne des cours particuliers de maths en visio. Une séance dure une heure. On adapte le nombre d’heures et le rythme des cours à tes besoins.</p>
+            <p>Je t’envoie un lien Google Meet. À l’heure du cours, tu cliques dessus et on se retrouve en ligne. Je partage mon écran pour que tu puisses suivre chaque étape du calcul ou de la construction, comme au tableau.</p>
+          </div>
+        </header>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {pricingPlans.map((plan) => (

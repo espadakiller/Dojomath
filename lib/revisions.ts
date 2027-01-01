@@ -1,3 +1,11 @@
+import { chapters } from "@/lib/chapters";
+
+// A worksheet can be withdrawn independently of the revision guide.
+function availableFiles(grade: string, ids: string[]) {
+  const files = chapters[grade]?.flatMap(chapter => chapter.documents) ?? [];
+  return ids.filter(id => files.some(file => file.href === `/fiches/${grade}/${id}.pdf`));
+}
+
 export const guides = [
   {
     slug: "fractions-6e",
@@ -20,7 +28,7 @@ export const guides = [
       ["Lequel est le plus grand, 2/3 ou 2/5 ?", "Pour une même unité, un tiers est plus grand qu’un cinquième. Prendre deux parts de chaque donne donc 2/3 > 2/5."],
       ["Est-ce que 3/4 et 6/8 sont égaux ?", "Oui. Découpe chaque quart en deux parts égales. Les trois quarts deviennent six huitièmes. On a multiplié le numérateur et le dénominateur par 2."],
     ],
-    documents: ["03-du-partage-au-quotient", "03-placer-des-fractions-sur-une-demi-droite", "03-reconnaitre-des-fractions-egales"],
+    documents: availableFiles("6e", ["03-du-partage-au-quotient", "03-placer-des-fractions-sur-une-demi-droite", "03-reconnaitre-des-fractions-egales"]),
     parentTip: "Demandez à votre enfant de dessiner deux bandes de même longueur, puis de colorier cinq quarts. Son dessin doit montrer une bande entière et un quart de la seconde.",
   },
   {
@@ -69,7 +77,7 @@ export const guides = [
       ["Une échelle de 5 m est posée à 3 m du mur. À quelle hauteur arrive-t-elle ?", "Le mur et le sol sont perpendiculaires. L’échelle est l’hypoténuse. La hauteur h vérifie h² = 5² − 3² = 16. L’échelle atteint 4 m."],
       ["Les côtés de l’angle droit mesurent 4 cm et 7 cm. Quelle hypoténuse au millimètre près ?", "Son carré vaut 4² + 7² = 65. L’hypoténuse mesure exactement √65 cm, soit environ 8,1 cm au millimètre près."],
     ],
-    documents: ["02-theoreme-de-pythagore-et-racines-carrees", "02-calculer-une-longueur-et-resoudre-des-problemes", "02-solutions-detaillees-des-problemes-de-longueurs"],
+    documents: availableFiles("4e", ["02-theoreme-de-pythagore-et-racines-carrees", "02-calculer-une-longueur-et-resoudre-des-problemes", "02-solutions-detaillees-des-problemes-de-longueurs"]),
     parentTip: "Tournez la feuille d’un quart de tour et demandez à votre enfant de montrer l’hypoténuse. Il doit pouvoir la retrouver en cherchant le côté opposé à l’angle droit.",
   },
 ] as const;

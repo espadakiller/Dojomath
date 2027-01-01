@@ -1,10 +1,34 @@
-.booking {
-  --forest: #245447;
-  --mint: #f4fbf7;
-  --green-border: #24544738;
+.reservation {
+  --accent: #6f1022;
+  --accent-hover: #54101d;
+  --metal: #b88a3b;
   --paper: #fffaf3;
-  --gold-border: #b88a3b45;
-  --wine: #6f1022;
+  --tint: #fcf1e7;
+  --soft: #f3e3d6;
+  --muted: #eedbcf;
+  --edge: color-mix(in srgb, var(--metal) 36%, transparent);
+  --focus: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.reservation:has(.booking[data-connected="true"]),
+body:has(.booking[data-connected="true"]) > header a[href="/reservation"] {
+  --accent: #074432;
+  --accent-hover: #032e22;
+  --metal: #829594;
+  --paper: #f9fcfb;
+  --tint: #edf5f2;
+  --soft: #dcebe5;
+  --muted: #d4e2df;
+}
+body:has(.booking[data-connected="true"]) > header a[href="/reservation"] {
+  background-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--metal);
+}
+body:has(.booking[data-connected="true"]) > header a[href="/reservation"]:hover {
+  background-color: var(--accent-hover);
+}
+.reservation .info {
+  border: 1px solid var(--edge);
+  background: var(--paper);
 }
 .progress {
   display: grid;
@@ -12,8 +36,8 @@
   gap: .75rem;
   margin-bottom: 1.25rem;
   padding: .6rem;
-  border: 1px solid var(--gold-border);
-  background: #fffaf3eb;
+  border: 1px solid var(--edge);
+  background: var(--paper);
   border-radius: 1.35rem;
 }
 .progress a {
@@ -33,27 +57,27 @@
   place-items: center;
   width: 1.85rem;
   height: 1.85rem;
-  background: #f1e4d1;
-  color: var(--wine);
+  background: var(--soft);
+  color: var(--accent);
   border-radius: 50%;
   font-size: .88rem;
 }
 .progress a:is([data-done="true"], :hover) {
-  color: var(--forest);
-  background: #e9f4ed;
-  border-color: var(--green-border);
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--edge);
 }
 .progress [data-done="true"] span, .progress a[aria-current] {
-  background: var(--forest);
+  background: var(--accent);
   color: white;
 }
 .progress a[aria-current] span {
-  background: var(--mint);
-  color: var(--forest);
+  background: var(--tint);
+  color: var(--accent);
 }
 .card {
   padding: clamp(1.05rem, 2vw, 1.85rem);
-  border: 1px solid var(--gold-border);
+  border: 1px solid var(--edge);
   border-radius: 1.5rem;
   background: var(--paper);
   box-shadow: 0 10px 24px #53290909;
@@ -69,7 +93,7 @@
 .icon {
   display: grid;
   place-items: center;
-  background: var(--wine);
+  background: var(--accent);
   color: white;
   width: 2.75rem;
   height: 2.75rem;
@@ -77,27 +101,25 @@
   flex: none;
 }
 .account {
-  background: var(--mint);
-  border-color: var(--green-border);
+  background: var(--tint);
+  border-color: var(--edge);
 }
-.account .title { color: var(--forest); }
-.account .icon { background: var(--forest); }
+.account .title { color: var(--accent); }
 .account h3, .account p { overflow-wrap: anywhere; }
 .card input, .card textarea, .card select {
   background-color: #fff;
-  border-color: #bea57c94;
+  border-color: var(--edge);
   font-size: 1rem;
   min-width: 0;
   max-width: 100%;
 }
-.account input { border-color: #24544750; }
 .card :is(input, select, textarea):focus {
   outline: 0;
-  border-color: var(--forest);
-  box-shadow: 0 0 0 3px #24544719;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus);
 }
 .booking :is(a,button):focus-visible {
-  outline: 3px solid #bd8833;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 .booking button:not(:disabled) { cursor: pointer; }
@@ -105,8 +127,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: .28rem;
-  background: #e1efe8;
-  border: 1px solid #24544724;
+  background: var(--soft);
+  border: 1px solid var(--edge);
   border-radius: 1rem;
   margin-bottom: 1.3rem;
 }
@@ -116,15 +138,15 @@
   line-height: 1.15;
   font-size: .9rem;
   font-weight: 600;
-  color: var(--forest);
+  color: var(--accent);
   border-radius: .75rem;
 }
 .tabs button[aria-pressed="true"], .action {
   color: white;
-  background: var(--forest);
-  box-shadow: 0 2px 6px #24544719;
+  background: var(--accent);
+  box-shadow: 0 2px 6px var(--focus);
 }
-.tabs button[aria-pressed="false"]:hover { background: var(--mint); }
+.tabs button[aria-pressed="false"]:hover { background: var(--tint); }
 .action {
   display: flex;
   width: 100%;
@@ -138,10 +160,10 @@
   border-radius: .95rem;
   transition: background .2s;
 }
-.action:hover { background: #12392e; }
+.action:hover { background: var(--accent-hover); }
 .action:disabled {
-  color: #385e50;
-  background: #d4e6dc;
+  color: var(--accent);
+  background: var(--muted);
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -153,14 +175,14 @@
   font-size: .95rem;
   font-weight: 650;
   min-height: 3rem;
-  color: var(--forest);
-  border: 1px solid var(--green-border);
+  color: var(--accent);
+  border: 1px solid var(--edge);
   border-radius: .85rem;
-  background: var(--mint);
+  background: var(--tint);
   transition: background .2s;
 }
-.slot:hover { background: #dceee4; }
-.slot[aria-pressed="true"] { background: var(--forest); color: white; }
+.slot:hover { background: var(--soft); }
+.slot[aria-pressed="true"] { background: var(--accent); color: white; }
 .slot small { font-size: .82rem; font-weight: 500; }
 @media (max-width: 640px) {
   .progress { gap: .2rem; padding: .35rem; border-radius: 1rem; }

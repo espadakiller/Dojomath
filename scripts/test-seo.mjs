@@ -16,7 +16,10 @@ function load(filename) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText, {
     exports, URL, process: { env: {} },
-    require(name) { return name.startsWith("@/") ? load(`${name.slice(2)}.ts`) : require(name); },
+    require(name) {
+      if (name.endsWith(".json")) return { default: createRequire(filename)(name) };
+      return name.startsWith("@/") ? load(`${name.slice(2)}.ts`) : require(name);
+    },
   }, { filename });
   return exports;
 }
@@ -25,6 +28,18 @@ const { pageMetadata } = load("lib/metadata.ts");
 const { publicPages, siteConfig } = load("lib/site.ts");
 const { guides, revisionSeason } = load("lib/revisions.ts");
 const { chapters } = load("lib/chapters.ts");
+for (const [grade, units] of Object.entries(chapters)) {
+  const urls = new Set();
+  for (const chapter of units) {
+    for (const file of chapter.documents) {
+      assert.ok(file.href.startsWith(`/fiches/${grade}/${String(chapter.number).padStart(2, "0")}-`));
+      assert.ok(!urls.has(file.href), file.href);
+      assert.ok(["Cours", "Fiche", "Activité", "Exercices", "Quiz", "Corrigé"].includes(file.kind));
+      assert.ok(fs.existsSync(`public${file.href}`) && file.pages > 0, file.href);
+      urls.add(file.href);
+    }
+  }
+}
 assert.equal(revisionSeason(new Date("2027-01-03T22:59Z")), "Avant la reprise du 4 janvier");
 assert.equal(revisionSeason(new Date("2027-01-03T23:00Z")), "Reprendre le rythme en janvier");
 assert.equal(revisionSeason(new Date("2027-03-01T10:00Z")), "Révisions au collège");

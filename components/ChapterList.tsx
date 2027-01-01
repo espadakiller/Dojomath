@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Bookmark, ChevronDown, Download, Search } from "lucide-react";
-import type { Chapter } from "@/lib/chapters";
+import { ArrowUpRight, Bookmark, BookOpen, ChevronDown, Download, PencilLine, Search } from "lucide-react";
+import type { Chapter, LessonFile } from "@/lib/chapters";
 import LessonDiagram from "./LessonDiagram";
 import styles from "./Lessons.module.css";
 
@@ -10,17 +10,78 @@ function normalize(text: string) {
   return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
 }
 
+function isLesson(file: LessonFile) {
+  return file.kind === "Cours" || file.kind === "Fiche";
+}
+
+function Files({ files }: { files: LessonFile[] }) {
+  if (!files.length) return null;
+  return (
+    <ul className={styles.files}>
+      {files.map(({ title, href, pages, kind }) => (
+        <li key={href}>
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            <span>
+              <small>{kind} · PDF · {pages} page{pages > 1 ? "s" : ""}</small>
+              {title}
+            </span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
+          <a href={href} download aria-label={`Télécharger le PDF – ${title}`} title="Télécharger le PDF">
+            <Download size={18} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ChapterContent({ chapter }: { chapter: Chapter }) {
+  const { note, reading, documents } = chapter;
+  const lessons = documents.filter(isLesson);
+  const exercises = documents.filter(file => !isLesson(file));
+  return (
+    <div className={styles.body}>
+      {note && (
+        <section className={styles.note}>
+          <h3><Bookmark size={19} aria-hidden="true" /> À retenir</h3>
+          <h4>{note.method}</h4>
+          <p>{note.lesson}</p>
+          <figure className={styles.example}>
+            {note.diagram && <LessonDiagram diagram={note.diagram} />}
+            <figcaption>{note.formula}</figcaption>
+          </figure>
+          <p>{note.example}</p>
+          <p className={styles.caution}><strong>À surveiller</strong> {note.caution}</p>
+        </section>
+      )}
+      <section className={styles.column}>
+        <h3><BookOpen size={20} aria-hidden="true" /> Leçon</h3>
+        {reading && <p className={styles.reading}>{reading}</p>}
+        <Files files={lessons} />
+        {!reading && !lessons.length && <p className={styles.reading}>Leçon à venir.</p>}
+      </section>
+      <section className={styles.column}>
+        <h3><PencilLine size={19} aria-hidden="true" /> Exercices</h3>
+        <Files files={exercises} />
+        {!exercises.length && <p className={styles.reading}>Exercices à venir.</p>}
+      </section>
+    </div>
+  );
+}
+
 export default function ChapterList({ chapters }: { chapters: Chapter[] }) {
   const [query, setQuery] = useState("");
   const term = normalize(query);
   const words = term.split(/\s+/);
-  const items = chapters.map((chapter, index) => {
-    const documents = !term ? chapter.documents : chapter.documents.filter(file => {
-      const text = normalize(`${chapter.title} ${file.kind} ${file.title}`);
-      return words.every(word => text.includes(word));
-    });
-    return { ...chapter, index, documents };
-  }).filter(chapter => chapter.documents.length > 0);
+  // Keep the corresponding lesson visible even when the search matches a single exercise.
+  const items = chapters.filter(chapter => {
+    if (!term) return true;
+    const files = chapter.documents.map(file => `${isLesson(file) ? "leçon" : "exercices"} ${file.kind} ${file.title}`);
+    const text = normalize([chapter.title, chapter.note?.method, chapter.reading, ...files].join(" "));
+    return words.every(word => text.includes(word));
+  });
 
   return (
     <section className={styles.library} aria-label="Sommaire des chapitres">
@@ -37,44 +98,15 @@ export default function ChapterList({ chapters }: { chapters: Chapter[] }) {
           Aucun document trouvé. <button onClick={() => setQuery("")}>Afficher tous les chapitres</button>
         </div>
       )}
-      {items.map(({ index, title, method, lesson, diagram, formula, example, caution, documents }) => (
-        <details className={styles.chapter} key={title + term} open={!!term || index === 0}>
+      {items.map(chapter => (
+        <details className={styles.chapter} key={chapter.number + "-" + term} open={!!term}>
           <summary>
-            <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
-            <span>{title}</span>
-            <small>{documents.length} PDF</small>
+            <span className={styles.number}>{String(chapter.number).padStart(2, "0")}</span>
+            <span>{chapter.title}</span>
+            <small>{chapter.documents.length} PDF</small>
             <ChevronDown size={20} aria-hidden="true" />
           </summary>
-          <div className={styles.body}>
-            <div className={styles.note}>
-              <p className={styles.kicker}><Bookmark size={15} aria-hidden="true" /> À retenir</p>
-              <h3>{method}</h3>
-              <p>{lesson}</p>
-              <figure className={styles.example}>
-                {diagram && <LessonDiagram diagram={diagram} />}
-                <figcaption>{formula}</figcaption>
-              </figure>
-              <p>{example}</p>
-              <p className={styles.caution}><strong>À surveiller</strong> {caution}</p>
-            </div>
-            <ul className={styles.files}>
-              {documents.map(({ title, href, pages, kind }) => (
-                <li key={href}>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    <span>
-                      <small>{kind} · PDF · {pages} page{pages > 1 ? "s" : ""}</small>
-                      {title}
-                    </span>
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                    <span className="sr-only"> (nouvel onglet)</span>
-                  </a>
-                  <a href={href} download aria-label={`Télécharger le PDF – ${title}`} title="Télécharger le PDF">
-                    <Download size={18} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ChapterContent chapter={chapter} />
         </details>
       ))}
     </section>
